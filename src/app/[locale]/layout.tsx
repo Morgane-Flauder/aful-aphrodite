@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+
+import "./globals.css";
+
+import { NextIntlClientProvider, useMessages } from "next-intl";
+
+import Footer from "@/src/components/layout/Footer";
+import Header from "@/src/components/layout/Header";
+import cn from "@/src/lib/utils";
+
+import Favicon from "/public/favicon.ico";
+
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Aphrodite Demo",
+  description: "Next demo",
+  icons: [{ rel: "icon", url: Favicon.src }],
+};
+
+export default function RootLayout({
+  children,
+  params: { locale },
+}: Readonly<{
+  children: React.ReactNode;
+  params: { locale: string };
+}>) {
+  const messages = useMessages();
+
+  return (
+    <html lang={locale}>
+      <body
+        className={cn(
+          inter.className,
+          //"transition-colors duration-700 ease-in-out",
+        )}
+      >
+        <NextIntlClientProvider messages={messages}>
+          <Header />
+          <div className="mx-auto flex min-h-screen w-full flex-col items-center justify-between pt-20">
+            <div className="max-w-screen-lg px-5 py-8 sm:px-8 sm:py-10">
+              {children}
+            </div>
+            <Footer />
+          </div>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

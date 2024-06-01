@@ -1,0 +1,21 @@
+{
+  "Hero": {
+    "title": "Aphrodite Village",
+    "subtitle": "Welcome!"
+  },
+  "Navigation": {
+    "blog": "Blog",
+    "about": {
+      "title": "The village",
+      "introduction": "Introduction",
+      "gallery": "Photo gallery"
+    },
+    "contact": "Contact"
+  },
+  "Contact": {
+    "title": "Contact",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "Hero": {
+    "title": "Aphrodite Village",
+    "subtitle": "Bienvenue sur le site de l'AFUL d'Aphrodite Village !"
+  },
+  "Navigation": {
+    "blog": "Blog",
+    "about": {
+      "title": "Le village",
+      "introduction": "Présentation",
+      "gallery": "Galerie photo"
+    },
+    "contact": "Contact"
+  },
+  "Contact": {
+    "title": "Contact",
+    "phone": "Téléphone",
+    "email": "Email",
+    "address": "Adresse"
+  }
+}
