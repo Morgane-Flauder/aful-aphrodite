@@ -66,13 +66,13 @@ export default function Header() {
       {/* Mobile Menu */}
       <div
         className={cn(
-          mobileMenuIsOpen ? "h-screen" : "h-0",
-          "transition-height text-nowrap duration-700 ease-in-out",
-          "scrollbar-none flex w-screen flex-col justify-between overflow-y-scroll bg-base-100",
+          mobileMenuIsOpen ? "h-screen opacity-100" : "h-0 opacity-0",
+          "transition-height-opacity text-nowrap duration-700 ease-in-out",
+          "flex w-screen flex-col justify-between overflow-y-scroll bg-base-200 scrollbar-none",
         )}
       >
         <Navbar device="mobile" closeMobileMenu={toggleMobileMenu} />
-        <div className="flex self-start p-6 pb-32">
+        <div className="transition-height-opacity flex self-start p-6 pb-32">
           <LocaleSwitcher top />
           <ThemeSwitcher />
         </div>
