@@ -117,7 +117,9 @@ function MenuSubmenu({ navigationSubMenu, device, onClick }: MenuSubmenuProps) {
     </Menu.Item>
   ) : (
     <div className="flex flex-col gap-4">
-      <div>{navigationSubMenu.title}</div>
+      <Link href={navigationSubMenu.links[0].href} onClick={onClick}>
+        {navigationSubMenu.title}
+      </Link>
       <div className="flex flex-col gap-4 pl-4">
         {navigationSubMenu.links.map((navigationLink) => (
           <MenuLink
