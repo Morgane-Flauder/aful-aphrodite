@@ -1,6 +1,6 @@
 import { useLocale } from "next-intl";
 
-import Dropdown, { DropdownProps } from "@/src/components/action/Dropdown";
+import Dropdown, { DropdownProps } from "@/src/components/ui/Dropdown";
 import { localeFlags } from "@/src/lib/locales";
 import { usePathname, useRouter } from "@/src/navigation";
 
