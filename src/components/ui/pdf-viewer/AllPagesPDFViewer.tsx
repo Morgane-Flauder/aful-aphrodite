@@ -10,10 +10,11 @@ import "./pdfViewerStyles.css";
 import LoadingDots from "@/src/components/ui/LoadingDots";
 import { SM_SCREEN_WIDTH } from "@/src/lib/constants";
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-  "pdfjs-dist/build/pdf.worker.min.mjs",
-  import.meta.url,
-).toString();
+// pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+//   "pdfjs-dist/build/pdf.worker.min.mjs",
+//   import.meta.url,
+// ).toString();
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 type AllPagesProps = {
   pdf: string;
