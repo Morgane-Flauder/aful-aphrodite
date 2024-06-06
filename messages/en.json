@@ -8,8 +8,10 @@
     "about": {
       "title": "The village",
       "introduction": "Introduction",
-      "gallery": "Photo gallery"
+      "gallery": "Photo gallery",
+      "documents": "Files"
     },
+    "coOwners": "Organization chart",
     "contact": "Contact"
   },
   "Contact": {

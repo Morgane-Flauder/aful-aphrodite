@@ -1,8 +1,13 @@
+"use client";
+
 import React from "react";
-import { useTranslations } from "next-intl";
+import { useQuery } from "@tanstack/react-query";
+import { useLocale, useTranslations } from "next-intl";
+import queryString from "query-string";
 import { Menu } from "react-daisyui";
 
-import Dropdown from "@/src/components/action/Dropdown";
+import Dropdown from "@/src/components/ui/Dropdown";
+import LoadingDots from "@/src/components/ui/LoadingDots";
 import { Link } from "@/src/navigation";
 
 type NavigationLink = {
@@ -21,8 +26,9 @@ type NavbarProps = {
 };
 export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
   const t = useTranslations("Navigation");
+  const locale = useLocale();
 
-  const navigationMenu: (NavigationLink | NavigationSubMenu)[] = [
+  const initialMenu = [
     { title: t("blog"), href: "/blog" },
     {
       title: t("about.title"),
@@ -33,6 +39,45 @@ export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
     },
     { title: t("contact"), href: "/contact" },
   ];
+
+  const { data, isPending, isError } = useQuery({
+    queryKey: ["navigation", locale],
+    queryFn: async (): Promise<
+      {
+        title: string;
+        slug: string;
+      }[]
+    > => {
+      const response = await fetch(
+        queryString.stringifyUrl(
+          {
+            url: "/api/navigation",
+            query: {
+              locale: locale,
+            },
+          },
+          { skipNull: true },
+        ),
+      );
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+      const data = await response.json();
+      return JSON.parse(data.data);
+    },
+  });
+
+  if (isPending || isError) {
+    return <LoadingDots />;
+  }
+
+  const navigationMenu: (NavigationLink | NavigationSubMenu)[] =
+    initialMenu.concat({
+      title: t("about.documents"),
+      links: data.map((d) => {
+        return { ...d, href: `/documents/${d.slug}` };
+      }),
+    });
 
   return device === "desktop" ? (
     <Menu horizontal className="p-0">

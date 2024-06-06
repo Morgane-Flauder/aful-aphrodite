@@ -11,16 +11,6 @@ import ThemeSwitcher from "@/src/components/layout/ThemeSwitcher";
 import cn from "@/src/lib/utils";
 import { Link } from "@/src/navigation";
 
-type NavigationLink = {
-  title: string;
-  href: string;
-};
-
-type NavigationSubMenu = {
-  title: string;
-  links: NavigationLink[];
-};
-
 export default function Header() {
   const t = useTranslations("Navigation");
   const [mobileMenuIsOpen, setMobileMenuIsOpen] = useState(false);
