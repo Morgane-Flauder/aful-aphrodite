@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { useTranslations } from "next-intl";
 import { Divider } from "react-daisyui";
 
 import BurgerMenu from "@/src/components/layout/BurgerMenu";
@@ -12,7 +11,6 @@ import cn from "@/src/lib/utils";
 import { Link } from "@/src/navigation";
 
 export default function Header() {
-  const t = useTranslations("Navigation");
   const [mobileMenuIsOpen, setMobileMenuIsOpen] = useState(false);
 
   const closeMenu = () => {
@@ -28,7 +26,7 @@ export default function Header() {
   const toggleMobileMenu = () => (mobileMenuIsOpen ? closeMenu() : openMenu());
 
   return (
-    <div className="fixed left-0 right-0 flex flex-col bg-base-100">
+    <div className="fixed left-0 right-0 z-50 flex flex-col bg-base-100">
       <div className="mx-auto flex w-full max-w-screen-xl flex-row items-center justify-between p-5 sm:px-8">
         {/* Logo */}
         <div className="flex sm:grow sm:basis-0">
@@ -57,12 +55,12 @@ export default function Header() {
       <div
         className={cn(
           mobileMenuIsOpen ? "h-screen opacity-100" : "h-0 opacity-0",
-          "transition-height-opacity text-nowrap duration-700 ease-in-out",
+          "text-nowrap transition-height-opacity duration-700 ease-in-out",
           "flex w-screen flex-col justify-between overflow-y-scroll bg-base-200 scrollbar-none",
         )}
       >
         <Navbar device="mobile" closeMobileMenu={toggleMobileMenu} />
-        <div className="transition-height-opacity flex self-start p-6 pb-32">
+        <div className="flex self-start p-6 pb-32 transition-height-opacity">
           <LocaleSwitcher top />
           <ThemeSwitcher />
         </div>

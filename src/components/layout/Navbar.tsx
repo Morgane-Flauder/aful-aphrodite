@@ -4,10 +4,9 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import queryString from "query-string";
-import { Menu } from "react-daisyui";
+import { Loading, Menu } from "react-daisyui";
 
 import Dropdown from "@/src/components/ui/Dropdown";
-import LoadingDots from "@/src/components/ui/LoadingDots";
 import { Link } from "@/src/navigation";
 
 type NavigationLink = {
@@ -17,7 +16,7 @@ type NavigationLink = {
 
 type NavigationSubMenu = {
   title: string;
-  links: NavigationLink[];
+  links: Array<NavigationLink>;
 };
 
 type NavbarProps = {
@@ -43,10 +42,10 @@ export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
   const { data, isPending, isError } = useQuery({
     queryKey: ["navigation", locale],
     queryFn: async (): Promise<
-      {
+      Array<{
         title: string;
         slug: string;
-      }[]
+      }>
     > => {
       const response = await fetch(
         queryString.stringifyUrl(
@@ -68,10 +67,10 @@ export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
   });
 
   if (isPending || isError) {
-    return <LoadingDots />;
+    return <Loading variant="dots" />;
   }
 
-  const navigationMenu: (NavigationLink | NavigationSubMenu)[] =
+  const navigationMenu: Array<NavigationLink | NavigationSubMenu> =
     initialMenu.concat({
       title: t("about.documents"),
       links: data.map((d) => {
