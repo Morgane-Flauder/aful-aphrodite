@@ -100,7 +100,7 @@ export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
       })}
     </Menu>
   ) : (
-    <div className="flex flex-col gap-4 p-6 text-xl">
+    <div className="flex flex-col gap-4 overflow-y-scroll bg-base-200 p-6 text-xl scrollbar-none">
       {navigationMenu.map((navigationElement) => {
         if ("href" in navigationElement) {
           return (

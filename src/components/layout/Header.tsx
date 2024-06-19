@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Divider } from "react-daisyui";
 
 import BurgerMenu from "@/src/components/layout/BurgerMenu";
@@ -8,10 +8,17 @@ import LocaleSwitcher from "@/src/components/layout/LocaleSwitcher";
 import Navbar from "@/src/components/layout/Navbar";
 import ThemeSwitcher from "@/src/components/layout/ThemeSwitcher";
 import cn from "@/src/lib/utils";
-import { Link } from "@/src/navigation";
+import { Link, usePathname } from "@/src/navigation";
 
 export default function Header() {
+  const pathname = usePathname();
   const [mobileMenuIsOpen, setMobileMenuIsOpen] = useState(false);
+  const [closeFromBurgerMenu, setCloseFromBurgerMenu] = useState(false);
+
+  useEffect(() => {
+    setMobileMenuIsOpen(false); // When the dynamic route change close the menu
+    setCloseFromBurgerMenu(false);
+  }, [pathname]);
 
   const closeMenu = () => {
     document.body.classList.remove("overflow-y-hidden");
@@ -38,7 +45,10 @@ export default function Header() {
         <div className="sm:hidden">
           <BurgerMenu
             expanded={mobileMenuIsOpen}
-            toggleMenu={toggleMobileMenu}
+            toggleMenu={() => {
+              toggleMobileMenu();
+              if (mobileMenuIsOpen) setCloseFromBurgerMenu(true);
+            }}
           />
         </div>
         {/* Desktop Menu */}
@@ -54,13 +64,16 @@ export default function Header() {
       {/* Mobile Menu */}
       <div
         className={cn(
-          mobileMenuIsOpen ? "h-screen opacity-100" : "h-0 opacity-0",
-          "text-nowrap transition-height-opacity duration-700 ease-in-out",
-          "flex w-screen flex-col justify-between overflow-y-scroll bg-base-200 scrollbar-none",
+          mobileMenuIsOpen
+            ? "h-dvh opacity-100 duration-500 ease-out"
+            : "h-0 opacity-0",
+          closeFromBurgerMenu && "duration-300 ease-in",
+          "text-nowrap transition-height-opacity",
+          "fixed top-20 z-50 flex w-screen flex-col justify-between bg-base-200",
         )}
       >
-        <Navbar device="mobile" closeMobileMenu={toggleMobileMenu} />
-        <div className="flex self-start p-6 pb-32 transition-height-opacity">
+        <Navbar device="mobile" closeMobileMenu={closeMenu} />
+        <div className="flex self-start p-6 pb-32">
           <LocaleSwitcher top />
           <ThemeSwitcher />
         </div>
