@@ -6,8 +6,14 @@ import { useLocale, useTranslations } from "next-intl";
 import queryString from "query-string";
 import { Loading, Menu } from "react-daisyui";
 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/src/components/ui/accordion";
 import Dropdown from "@/src/components/ui/Dropdown";
-import { Link } from "@/src/navigation";
+import { Link, usePathname } from "@/src/navigation";
 
 type NavigationLink = {
   title: string;
@@ -16,36 +22,30 @@ type NavigationLink = {
 
 type NavigationSubMenu = {
   title: string;
-  links: Array<NavigationLink>;
+  links: NavigationLink[];
 };
 
 type NavbarProps = {
   device: "desktop" | "mobile";
-  closeMobileMenu?: () => void;
 };
-export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
+export default function Navbar({ device }: NavbarProps) {
   const t = useTranslations("Navigation");
   const locale = useLocale();
+  const pathname = usePathname();
 
-  const initialMenu = [
-    { title: t("blog"), href: "/blog" },
-    {
-      title: t("about.title"),
-      links: [
-        { title: t("about.introduction"), href: "/about" },
-        { title: t("about.gallery"), href: "/about/photos" },
-      ],
-    },
+  const initialMenu: (NavigationLink | NavigationSubMenu)[] = [
+    { title: t("news"), href: "/actualites" },
+    { title: t("about"), href: "/presentation" },
     { title: t("contact"), href: "/contact" },
   ];
 
   const { data, isPending, isError } = useQuery({
     queryKey: ["navigation", locale],
     queryFn: async (): Promise<
-      Array<{
+      {
         title: string;
         slug: string;
-      }>
+      }[]
     > => {
       const response = await fetch(
         queryString.stringifyUrl(
@@ -70,16 +70,16 @@ export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
     return <Loading variant="dots" />;
   }
 
-  const navigationMenu: Array<NavigationLink | NavigationSubMenu> =
+  const navigationMenu: (NavigationLink | NavigationSubMenu)[] =
     initialMenu.concat({
-      title: t("about.documents"),
+      title: t("documents"),
       links: data.map((d) => {
         return { ...d, href: `/documents/${d.slug}` };
       }),
     });
 
   return device === "desktop" ? (
-    <Menu horizontal className="p-0">
+    <Menu horizontal className="gap-1 p-0">
       {navigationMenu.map((navigationElement) => {
         if ("href" in navigationElement) {
           return (
@@ -100,14 +100,18 @@ export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
       })}
     </Menu>
   ) : (
-    <div className="flex flex-col gap-4 p-6 text-xl">
+    <div className="flex flex-col gap-4 overflow-y-scroll bg-base-200 p-6 text-xl scrollbar-none">
       {navigationMenu.map((navigationElement) => {
         if ("href" in navigationElement) {
           return (
             <MenuLink
               key={navigationElement.title}
               navigationLink={navigationElement}
-              onClick={closeMobileMenu}
+              onClick={() => {
+                if (pathname === navigationElement.href) {
+                  window.location.reload(); // If staying on same page, reload the page to force to reset state
+                }
+              }}
             />
           );
         }
@@ -117,7 +121,6 @@ export default function Navbar({ device, closeMobileMenu }: NavbarProps) {
               key={navigationElement.title}
               navigationSubMenu={navigationElement}
               device="mobile"
-              onClick={closeMobileMenu}
             />
           );
         }
@@ -147,7 +150,9 @@ type MenuSubmenuProps = {
   device: "mobile" | "desktop";
   onClick?: () => void;
 };
-function MenuSubmenu({ navigationSubMenu, device, onClick }: MenuSubmenuProps) {
+function MenuSubmenu({ navigationSubMenu, device }: MenuSubmenuProps) {
+  const pathname = usePathname();
+
   return device === "desktop" ? (
     <Menu.Item>
       <Dropdown menu label={navigationSubMenu.title}>
@@ -160,19 +165,25 @@ function MenuSubmenu({ navigationSubMenu, device, onClick }: MenuSubmenuProps) {
       </Dropdown>
     </Menu.Item>
   ) : (
-    <div className="flex flex-col gap-4">
-      <Link href={navigationSubMenu.links[0].href} onClick={onClick}>
-        {navigationSubMenu.title}
-      </Link>
-      <div className="flex flex-col gap-4 pl-4">
-        {navigationSubMenu.links.map((navigationLink) => (
-          <MenuLink
-            key={navigationLink.title}
-            navigationLink={navigationLink}
-            onClick={onClick}
-          />
-        ))}
-      </div>
-    </div>
+    <Accordion type="single" collapsible>
+      <AccordionItem value="item-1">
+        <AccordionTrigger>{navigationSubMenu.title}</AccordionTrigger>
+        <AccordionContent>
+          <div className="flex flex-col gap-4 pl-4">
+            {navigationSubMenu.links.map((navigationLink) => (
+              <MenuLink
+                key={navigationLink.title}
+                navigationLink={navigationLink}
+                onClick={() => {
+                  if (pathname === navigationLink.href) {
+                    window.location.reload(); // If staying on same page, reload the page to force to reset state
+                  }
+                }}
+              />
+            ))}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }

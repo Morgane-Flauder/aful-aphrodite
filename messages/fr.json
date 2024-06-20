@@ -4,15 +4,10 @@
     "subtitle": "Bienvenue sur le site de l'AFUL d'Aphrodite Village !"
   },
   "Navigation": {
-    "blog": "Blog",
-    "about": {
-      "title": "Le village",
-      "introduction": "Présentation",
-      "gallery": "Galerie photo",
-      "documents": "Documents"
-    },
-    "coOwners": "Organigramme",
-    "contact": "Contact"
+    "about": "Présentation",
+    "news": "Actualités",
+    "contact": "Contact",
+    "documents": "Documents"
   },
   "Contact": {
     "title": "Contact",

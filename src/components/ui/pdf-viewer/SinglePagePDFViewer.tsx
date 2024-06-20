@@ -11,7 +11,7 @@ import "./pdfViewerStyles.css";
 import { Badge, Button, Loading } from "react-daisyui";
 
 import { SM_SCREEN_WIDTH } from "@/src/lib/constants";
-import cn from "@/src/lib/utils";
+import { cn } from "@/src/lib/utils";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
