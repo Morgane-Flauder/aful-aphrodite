@@ -25,7 +25,7 @@ export default function ContactCard({
       <Card.Body>
         <Icon className="icon-primary-xl" />
         <Card.Title>{title}</Card.Title>
-        <p>{description}</p>
+        <p className="whitespace-pre-wrap">{description}</p>
       </Card.Body>
     </Card>
   );

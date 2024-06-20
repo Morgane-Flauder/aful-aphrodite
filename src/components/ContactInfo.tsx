@@ -12,23 +12,23 @@ export default function ContactInfo() {
   const t = useTranslations("Contact");
 
   const contactDetails: ContactDetail[] = [
-    { title: t("phone"), description: "01.23.45.67.89", icon: FiPhone },
-    { title: t("email"), description: "contact@support.com", icon: FiMail },
+    { title: t("phone"), description: "04 68 40 74 94", icon: FiPhone },
+    {
+      title: t("email"),
+      description: "afulaphrodite@hotmail.com",
+      icon: FiMail,
+    },
     {
       title: t("address"),
-      description: "1234 Lorem Ipsum St, 12345, Miami, EEUU",
+      description: "Aphrodite Village\n3, rue de la Nature\n11370 Leucate",
       icon: FiMapPin,
     },
   ];
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="flex w-full flex-col justify-center gap-3 sm:flex-row">
       {contactDetails.map((contactDetail) => (
-        <ContactCard
-          key={contactDetail.title}
-          className="w-full sm:w-1/3"
-          {...contactDetail}
-        />
+        <ContactCard key={contactDetail.title} {...contactDetail} />
       ))}
     </div>
   );
