@@ -21,5 +21,13 @@ export async function getDocumentPages({ locale }: { locale?: string }) {
      "slug": slug.current,
   } | order(title asc)`;
 
-  return await client.fetch<DocumentPage[]>(query);
+  return await client.fetch<DocumentPage[]>(
+    query,
+    {},
+    {
+      next: {
+        revalidate: 3600, // look for updates to revalidate cache every hour
+      },
+    },
+  );
 }
