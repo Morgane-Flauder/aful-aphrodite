@@ -7,27 +7,30 @@ import BurgerMenu from "@/src/components/layout/BurgerMenu";
 import LocaleSwitcher from "@/src/components/layout/LocaleSwitcher";
 import Navbar from "@/src/components/layout/Navbar";
 import ThemeSwitcher from "@/src/components/layout/ThemeSwitcher";
-import cn from "@/src/lib/utils";
+import { cn } from "@/src/lib/utils";
 import { Link, usePathname } from "@/src/navigation";
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuIsOpen, setMobileMenuIsOpen] = useState(false);
   const [closeFromBurgerMenu, setCloseFromBurgerMenu] = useState(false);
+  const [mobileMenuIsInDom, setMobileMenuIsInDom] = useState(false);
 
   useEffect(() => {
-    setMobileMenuIsOpen(false); // When the dynamic route change close the menu
-    setCloseFromBurgerMenu(false);
+    setCloseFromBurgerMenu(false); // When the dynamic route change close the menu
+    closeMenu();
   }, [pathname]);
 
   const closeMenu = () => {
     document.body.classList.remove("overflow-y-hidden");
     setMobileMenuIsOpen(false);
+    setTimeout(() => setMobileMenuIsInDom(false), 300); // Allow time for animation before removing menu from DOM
   };
 
   const openMenu = () => {
     document.body.classList.add("overflow-y-hidden");
-    setMobileMenuIsOpen(true);
+    setMobileMenuIsInDom(true);
+    setTimeout(() => setMobileMenuIsOpen(true), 0);
   };
 
   const toggleMobileMenu = () => (mobileMenuIsOpen ? closeMenu() : openMenu());
@@ -62,22 +65,25 @@ export default function Header() {
       </div>
       <Divider className="m-0 h-1 w-screen p-0" />
       {/* Mobile Menu */}
-      <div
-        className={cn(
-          mobileMenuIsOpen
-            ? "h-dvh opacity-100 duration-500 ease-out"
-            : "h-0 opacity-0",
-          closeFromBurgerMenu && "duration-300 ease-in",
-          "text-nowrap transition-height-opacity",
-          "fixed top-20 z-50 flex w-screen flex-col justify-between bg-base-200",
-        )}
-      >
-        <Navbar device="mobile" closeMobileMenu={closeMenu} />
-        <div className="flex self-start p-6 pb-32">
-          <LocaleSwitcher top />
-          <ThemeSwitcher />
+      {mobileMenuIsInDom && ( // Removing menu from DOM when closing it reset its state (close accordions)
+        <div
+          className={cn(
+            mobileMenuIsOpen
+              ? "h-dvh opacity-100 transition-height-opacity duration-500 ease-out"
+              : "h-0 overflow-hidden opacity-0",
+            closeFromBurgerMenu &&
+              "transition-height-opacity duration-300 ease-in",
+            "text-nowrap",
+            "fixed top-20 z-50 flex w-screen flex-col justify-between bg-base-200",
+          )}
+        >
+          <Navbar device="mobile" />
+          <div className="flex self-start p-6 pb-32">
+            <LocaleSwitcher top />
+            <ThemeSwitcher />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

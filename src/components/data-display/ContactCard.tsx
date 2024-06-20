@@ -1,8 +1,8 @@
 import React from "react";
 import { Card } from "react-daisyui";
-import { IconType } from "rocketicons";
+import type { IconType } from "rocketicons";
 
-import cn from "@/src/lib/utils";
+import { cn } from "@/src/lib/utils";
 
 export type ContactDetail = {
   title: string;

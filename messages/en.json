@@ -4,15 +4,10 @@
     "subtitle": "Welcome!"
   },
   "Navigation": {
-    "blog": "Blog",
-    "about": {
-      "title": "The village",
-      "introduction": "Introduction",
-      "gallery": "Photo gallery",
-      "documents": "Files"
-    },
-    "coOwners": "Organization chart",
-    "contact": "Contact"
+    "about": "Presentation",
+    "news": "News",
+    "contact": "Contact",
+    "documents": "Documents"
   },
   "Contact": {
     "title": "Contact",
