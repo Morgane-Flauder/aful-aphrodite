@@ -19,7 +19,7 @@ export default function Footer() {
               target="_blank"
               href="https://www.linkedin.com/in/morgane-f-055b9541/"
             >
-              <FiLinkedin className="sm:icon-base-content-base icon-base-content-sm" />
+              <FiLinkedin className="icon-base-content-sm sm:icon-base-content-base" />
             </Button>
             <Button
               color="ghost"
@@ -28,7 +28,7 @@ export default function Footer() {
               target="_blank"
               href="https://github.com/Morgane-Flauder"
             >
-              <FiGithub className="sm:icon-base-content-base icon-base-content-sm" />
+              <FiGithub className="icon-base-content-sm sm:icon-base-content-base" />
             </Button>
           </div>
           <div className="flex items-center gap-1 sm:gap-2">

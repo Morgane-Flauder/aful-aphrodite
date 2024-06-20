@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import queryString from "query-string";
 import { Loading, Menu } from "react-daisyui";
 
+import { DocumentPage } from "@/sanity/queries/getDocumentPages";
 import {
   Accordion,
   AccordionContent,
@@ -61,8 +62,8 @@ export default function Navbar({ device }: NavbarProps) {
       if (!response.ok) {
         throw new Error("Network response was not ok");
       }
-      const data = await response.json();
-      return JSON.parse(data.data);
+      const data = (await response.json()) as string;
+      return JSON.parse(data) as DocumentPage[];
     },
   });
 
