@@ -1,4 +1,4 @@
-import { type SchemaTypeDefinition } from "sanity";
+import type { SchemaTypeDefinition } from "sanity";
 
 import documentPage from "@/sanity/schemas/documentPage";
 import { localeString } from "@/sanity/schemas/localeString";
