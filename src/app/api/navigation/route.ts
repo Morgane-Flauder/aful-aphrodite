@@ -10,6 +10,5 @@ export async function GET(request: NextRequest) {
     locale: locale ?? "fr",
   });
 
-  const data = JSON.stringify(res);
-  return Response.json({ data });
+  return Response.json(JSON.stringify(res));
 }

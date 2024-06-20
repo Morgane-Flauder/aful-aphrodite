@@ -6,11 +6,13 @@ import { locales } from "@/src/lib/locales";
 
 export default getRequestConfig(async ({ locale }) => {
   // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale as any)) notFound();
+  if (!locales.includes(locale)) notFound();
 
-  const userMessages = (await import(`../messages/${locale}.json`)).default;
-  const defaultMessages = (await import(`../messages/fr.json`)).default;
-  const messages = deepmerge(defaultMessages, userMessages);
+  const defaultMessages = await import(`../messages/fr.json`);
+  const userMessages = (await import(
+    `../messages/${locale}.json`
+  )) as typeof defaultMessages;
+  const messages = deepmerge(defaultMessages.default, userMessages.default);
 
   return {
     messages,
