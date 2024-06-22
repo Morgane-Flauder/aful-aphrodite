@@ -42,7 +42,7 @@ export default function RootLayout({
           <ReactQueryProvider>
             <Header />
             <div className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-20">
-              <main className="w-full max-w-screen-lg px-5 py-8 sm:px-8 sm:py-10">
+              <main className="w-full max-w-screen-xl px-5 py-8 sm:px-8 sm:py-10">
                 {children}
               </main>
               <Footer />
