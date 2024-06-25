@@ -26,7 +26,7 @@ export async function getDocumentPages({ locale }: { locale?: string }) {
     {},
     {
       next: {
-        revalidate: 3600, // look for updates to revalidate cache every hour
+        revalidate: 300, // look for updates to revalidate cache every 5min
       },
     },
   );
