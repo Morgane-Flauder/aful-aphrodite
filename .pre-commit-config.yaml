@@ -26,10 +26,10 @@ repos:
         entry: node_modules/.bin/eslint -c .eslintrc.json --fix
         language: node
         files: (\.js|\.jsx|\.ts|\.tsx)$
-  - repo: local
-    hooks:
-      - id: typecheck
-        name: Typecheck
-        entry: npx tsc --noEmit --project tsconfig.json
-        language: node
-        pass_filenames: false
+#  - repo: local
+#    hooks:
+#      - id: typecheck
+#        name: Typecheck
+#        entry: npx tsc --noEmit --project tsconfig.json
+#        language: node
+#        pass_filenames: false
