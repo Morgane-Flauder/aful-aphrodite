@@ -29,6 +29,12 @@ export default defineType({
       of: [{ type: "file" }],
     }),
     defineField({
+      name: "images",
+      title: "Images",
+      type: "array",
+      of: [{ type: "image" }],
+    }),
+    defineField({
       name: "slug",
       title: "slug",
       type: "slug",
