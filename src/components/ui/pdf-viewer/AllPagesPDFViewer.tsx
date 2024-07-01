@@ -41,7 +41,7 @@ export default function AllPagesPDFViewer({ pdf }: AllPagesProps) {
         <Page
           key={`page_${index + 1}`}
           pageNumber={index + 1}
-          scale={isOnDesktop ? 1 : 0.4}
+          scale={isOnDesktop ? 1 : 0.5}
           className="mb-5 shadow-md shadow-neutral [&_.react-pdf\_\_Page\_\_textContent]:!border-neutral-content"
         />
       ))}

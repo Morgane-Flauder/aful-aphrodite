@@ -1,6 +1,6 @@
 import { defineField, defineType } from "sanity";
 
-import { defaultLanguage } from "@/sanity/schemas/localeString";
+import { defaultLanguage } from "@/sanity/schemas/localeObject";
 
 export default defineType({
   name: "documentPage",
@@ -23,16 +23,16 @@ export default defineType({
       },
     }),
     defineField({
-      name: "files",
-      title: "Documents",
-      type: "array",
-      of: [{ type: "file" }],
-    }),
-    defineField({
       name: "images",
       title: "Images",
       type: "array",
-      of: [{ type: "image" }],
+      of: [{ type: "localeImage" }],
+    }),
+    defineField({
+      name: "files",
+      title: "Documents",
+      type: "array",
+      of: [{ type: "localeFile" }],
     }),
     defineField({
       name: "slug",

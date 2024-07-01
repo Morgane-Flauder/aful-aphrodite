@@ -2,11 +2,12 @@ import { getLocale } from "next-intl/server";
 import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
-import { defaultLanguage } from "@/sanity/schemas/localeString";
+import { defaultLanguage } from "@/sanity/schemas/localeObject";
 
 export type DocumentPage = {
   title: string;
-  files: { url: string; mimeType: string }[];
+  files?: { url: string; mimeType: string }[];
+  images?: { url: string }[];
 };
 
 export async function getDocumentPage({ slug }: { slug: string }) {
@@ -18,7 +19,22 @@ export async function getDocumentPage({ slug }: { slug: string }) {
       title.${currentLocale} == null => title.${defaultLanguage.id},
       title.${currentLocale}
       ),
-      "files": files[].asset->{url, mimeType}
+    "files": files[]{
+                      "url": select(
+                          ${currentLocale} == null => ${defaultLanguage.id}.asset->url,
+                          ${currentLocale}.asset->url
+                          ),
+                      "mimeType": select(
+                          ${currentLocale} == null => ${defaultLanguage.id}.asset->mimeType,
+                          ${currentLocale}.asset->mimeType
+                          )
+                     },
+    "images": images[]{
+                        "url": select(
+                          ${currentLocale} == null => ${defaultLanguage.id}.asset->url,
+                          ${currentLocale}.asset->url
+                          )
+                      },
   }`;
 
   return await client.fetch<DocumentPage>(query);
