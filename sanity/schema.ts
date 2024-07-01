@@ -1,8 +1,12 @@
 import type { SchemaTypeDefinition } from "sanity";
 
 import documentPage from "@/sanity/schemas/documentPage";
-import { localeString } from "@/sanity/schemas/localeString";
+import {
+  localeFile,
+  localeImage,
+  localeString,
+} from "@/sanity/schemas/localeObject";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [localeString, documentPage],
+  types: [localeString, localeImage, localeFile, documentPage],
 };

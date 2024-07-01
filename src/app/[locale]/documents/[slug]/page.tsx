@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 import { getDocumentPage } from "@/sanity/queries/getDocumentPage";
 
@@ -25,16 +26,31 @@ export default async function documentPage({
       <h1 className="text-center text-5xl tracking-tighter sm:text-6xl">
         {documentPage.title}
       </h1>
-      {documentPage.files.length === 1 ? (
-        <AllPagesPDFViewer
-          key={documentPage.files[0].url}
-          pdf={documentPage.files[0].url}
-        />
-      ) : (
-        documentPage.files.map((file) => (
-          <SinglePagePDFViewer key={file.url} pdf={file.url} />
-        ))
+      {documentPage.images && documentPage.images.length > 0 && (
+        <div className="flex flex-col items-center gap-5">
+          {documentPage.images.map((image) => (
+            <Image
+              key={image.url}
+              src={image.url}
+              alt={image.url}
+              width={800}
+              height={800}
+              className="rounded-md border-[1px] border-neutral-content shadow-md shadow-neutral"
+            />
+          ))}
+        </div>
       )}
+      {documentPage.files &&
+        (documentPage.files.length === 1 ? (
+          <AllPagesPDFViewer
+            key={documentPage.files[0].url}
+            pdf={documentPage.files[0].url}
+          />
+        ) : (
+          documentPage.files.map((file) => (
+            <SinglePagePDFViewer key={file.url} pdf={file.url} />
+          ))
+        ))}
     </div>
   );
 }

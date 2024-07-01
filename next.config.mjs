@@ -9,7 +9,15 @@ const nextConfig = {
        config.resolve.alias.canvas = false;
        return config;
      },
-
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'cdn.sanity.io',
+        port: '',
+      },
+    ],
+  },
 };
 
 export default withNextIntl(nextConfig);

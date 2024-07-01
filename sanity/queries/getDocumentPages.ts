@@ -2,7 +2,7 @@ import { getLocale } from "next-intl/server";
 import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
-import { defaultLanguage } from "@/sanity/schemas/localeString";
+import { defaultLanguage } from "@/sanity/schemas/localeObject";
 
 export type DocumentPage = {
   title: string;
