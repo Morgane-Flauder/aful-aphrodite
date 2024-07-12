@@ -2,17 +2,20 @@ import { useState } from "react";
 import { Dropdown as DaisyDropdown, Menu } from "react-daisyui";
 
 import { useOutsideClick } from "@/src/lib/hooks";
+import { cn } from "@/src/lib/utils";
 
 export type DropdownProps = {
   label: string;
   menu?: boolean;
   top?: boolean;
+  color?: string;
   children: React.ReactNode[];
 };
 export default function Dropdown({
   label,
   menu,
   top,
+  color,
   children,
 }: DropdownProps) {
   const [open, setOpen] = useState(false);
@@ -26,6 +29,10 @@ export default function Dropdown({
         open={open}
         label={label}
         onClick={toggleOpen}
+        className={cn(
+          "btn no-animation btn-sm font-normal",
+          color ? `btn-${color}` : "btn-ghost",
+        )}
       >
         {children}
       </Menu.Dropdown>
@@ -47,9 +54,20 @@ export default function Dropdown({
 
   return (
     <StyledDropdown>
-      <DaisyDropdown.Menu className="absolute bg-base-300">
+      <DaisyDropdown.Menu
+        className={cn("absolute z-50", color ? `bg-base-300` : "bg-base-300")}
+      >
         {children.map((child, index) => (
-          <Menu.Item key={index}>{child}</Menu.Item>
+          <div
+            className={cn(
+              "btn no-animation btn-sm my-1 justify-start",
+              color ? `btn-${color}` : "btn-ghost",
+              "w-fit font-normal sm:w-auto sm:text-nowrap",
+            )}
+            key={index}
+          >
+            {child}
+          </div>
         ))}
       </DaisyDropdown.Menu>
     </StyledDropdown>

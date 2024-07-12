@@ -102,3 +102,26 @@ export const localeFile = defineType({
     },
   },
 });
+
+export const localeBlockContent = defineType({
+  title: "Contenu avec traduction",
+  name: "localeBlockContent",
+  type: "object",
+  fieldsets: [
+    {
+      title: "Traductions",
+      name: "translations",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
+  fields: supportedLanguages.map((lang) =>
+    defineField({
+      title: lang.title,
+      name: lang.id,
+      type: "array",
+      of: [{ type: "block" }, { type: "image" }, { type: "file" }],
+      fieldset: lang.isDefault ? undefined : "translations",
+      validation: lang.isDefault ? (Rule) => Rule.required() : undefined,
+    }),
+  ),
+});

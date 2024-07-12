@@ -16,10 +16,12 @@ import { cn } from "@/src/lib/utils";
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 type SinglePagePDFViewerProps = {
-  pdf: string;
+  pdfUrl: string;
 };
 
-export default function SinglePagePDFViewer({ pdf }: SinglePagePDFViewerProps) {
+export default function SinglePagePDFViewer({
+  pdfUrl,
+}: SinglePagePDFViewerProps) {
   const [numPages, setNumPages] = useState<number | null>(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [isOnDesktop, setIsOnDesktop] = useState<boolean | undefined>();
@@ -49,9 +51,9 @@ export default function SinglePagePDFViewer({ pdf }: SinglePagePDFViewerProps) {
   ) : (
     // We set a minHeight equal to the page height to prevent display "jumping" when loading a new page
     // because the div is empty
-    <div className="relative" style={{ minHeight: pageHeight }}>
+    <div className="relative mx-auto w-fit" style={{ minHeight: pageHeight }}>
       <Document
-        file={pdf}
+        file={pdfUrl}
         loading={<Loading />}
         onLoadSuccess={onDocumentLoadSuccess}
         className="!max-w-full"

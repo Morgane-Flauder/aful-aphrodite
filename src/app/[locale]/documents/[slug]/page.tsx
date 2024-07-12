@@ -48,7 +48,7 @@ export default async function documentPage({
           />
         ) : (
           documentPage.files.map((file) => (
-            <SinglePagePDFViewer key={file.url} pdf={file.url} />
+            <SinglePagePDFViewer key={file.url} pdfUrl={file.url} />
           ))
         ))}
     </div>
