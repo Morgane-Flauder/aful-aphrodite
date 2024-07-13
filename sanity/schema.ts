@@ -1,6 +1,5 @@
 import type { SchemaTypeDefinition } from "sanity";
 
-import documentPage from "./schemas/documentPage";
 import {
   localeBlockContent,
   localeFile,
@@ -16,7 +15,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     localeImage,
     localeFile,
     localeBlockContent,
-    documentPage,
     staticPage,
     menuCategory,
   ],
