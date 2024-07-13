@@ -35,7 +35,7 @@ export default function AllPagesPDFViewer({ pdfUrl }: AllPagesProps) {
       file={pdfUrl}
       loading={<Loading />}
       onLoadSuccess={onDocumentLoadSuccess}
-      className="!-z-10 !max-w-full"
+      className="mx-auto w-fit"
     >
       {Array.from(new Array(numPages), (_, index) => (
         <Page
