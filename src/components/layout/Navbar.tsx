@@ -116,11 +116,13 @@ export default function Navbar() {
           <MenuElement key={menuItem.title} menuItem={menuItem} />
         ))}
       </div>
-      <div className="flex flex-col gap-4 md:flex-row md:gap-2 lg:gap-4">
-        {navigationMenuLoggedIn.map((menuItem) => (
-          <MenuElement key={menuItem.title} menuItem={menuItem} />
-        ))}
-      </div>
+      {navigationMenuLoggedIn.length > 0 && (
+        <div className="flex flex-col gap-4 md:flex-row md:gap-2 lg:gap-4">
+          {navigationMenuLoggedIn.map((menuItem) => (
+            <MenuElement key={menuItem.title} menuItem={menuItem} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
