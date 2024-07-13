@@ -29,7 +29,7 @@ export async function getDocumentPages({ locale }: { locale?: string }) {
     {},
     {
       next: {
-        revalidate: 30, // look for updates to revalidate cache every 5min
+        revalidate: 60, // look for updates to revalidate cache every min
       },
     },
   );
