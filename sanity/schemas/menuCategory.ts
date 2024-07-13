@@ -1,0 +1,40 @@
+import { defineField, defineType } from "sanity";
+
+import { defaultLanguage } from "./localeObject";
+
+export default defineType({
+  name: "menuCategory",
+  type: "document",
+  title: "Catégorie du menu",
+  fields: [
+    defineField({
+      name: "title",
+      title: "Titre de la catégorie",
+      type: "localeString",
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "visibility",
+      title: "Visibilité",
+      type: "string",
+      options: {
+        list: ["tous", "copropriétaire", "comité"],
+        layout: "radio",
+      },
+    }),
+    defineField({
+      name: "slug",
+      title: "slug",
+      type: "slug",
+      options: {
+        source: `title.${defaultLanguage.id}`,
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+  ],
+  preview: {
+    select: {
+      title: `title.${defaultLanguage.id}`,
+    },
+  },
+});
