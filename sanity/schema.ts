@@ -1,14 +1,14 @@
 import type { SchemaTypeDefinition } from "sanity";
 
-import documentPage from "@/sanity/schemas/documentPage";
+import documentPage from "./schemas/documentPage";
 import {
   localeBlockContent,
   localeFile,
   localeImage,
   localeString,
-} from "@/sanity/schemas/localeObject";
-import menuCategory from "@/sanity/schemas/menuCategory";
-import staticPage from "@/sanity/schemas/staticPage";
+} from "./schemas/localeObject";
+import menuCategory from "./schemas/menuCategory";
+import staticPage from "./schemas/staticPage";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [

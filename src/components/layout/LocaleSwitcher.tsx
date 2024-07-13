@@ -1,29 +1,39 @@
+import React from "react";
 import { useLocale } from "next-intl";
 
-import Dropdown, { DropdownProps } from "@/src/components/ui/Dropdown";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/src/components/ui/dropdown-menu";
 import { localeFlags } from "@/src/lib/locales";
 import { usePathname, useRouter } from "@/src/navigation";
 
-export default function LocaleSwitcher({
-  ...props
-}: Omit<DropdownProps, "label" | "children">) {
+export default function LocaleSwitcher() {
   const pathname = usePathname();
   const router = useRouter();
   const currentLocale = useLocale();
 
   return (
-    <Dropdown {...props} label={localeFlags[currentLocale]}>
-      {Object.entries(localeFlags)
-        .filter(([locale, _]) => locale !== currentLocale)
-        .map(([locale, flag]) => (
-          <button
-            key={locale}
-            onClick={() => router.replace(pathname, { locale })}
-            className="text-xl"
-          >
-            {flag}
-          </button>
-        ))}
-    </Dropdown>
+    <DropdownMenu>
+      <DropdownMenuTrigger size="md">
+        {localeFlags[currentLocale]}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        {Object.entries(localeFlags)
+          .filter(([locale, _]) => locale !== currentLocale)
+          .map(([locale, flag]) => (
+            <DropdownMenuItem
+              key={locale}
+              size="md"
+              className="justify-center"
+              onClick={() => router.replace(pathname, { locale })}
+            >
+              {flag}
+            </DropdownMenuItem>
+          ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

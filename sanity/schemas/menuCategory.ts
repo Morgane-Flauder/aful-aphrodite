@@ -1,6 +1,6 @@
 import { defineField, defineType } from "sanity";
 
-import { defaultLanguage } from "@/sanity/schemas/localeObject";
+import { defaultLanguage } from "./localeObject";
 
 export default defineType({
   name: "menuCategory",

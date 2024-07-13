@@ -36,7 +36,7 @@ export default function RootLayout({
         <NextIntlClientProvider messages={messages}>
           <ReactQueryProvider>
             <Header />
-            <div className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-20">
+            <div className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-24 md:pt-32">
               <main className="w-full max-w-screen-xl px-5 py-8 sm:px-8 sm:py-16">
                 {children}
               </main>

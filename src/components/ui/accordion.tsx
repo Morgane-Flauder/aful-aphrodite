@@ -4,9 +4,16 @@ import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 
+import { DaisyuiColors } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 
-const Accordion = AccordionPrimitive.Root;
+const Accordion = React.forwardRef<
+  React.ElementRef<typeof AccordionPrimitive.Root>,
+  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root>
+>(({ className, ...props }, ref) => (
+  <AccordionPrimitive.Root ref={ref} className={cn(className)} {...props} />
+));
+Accordion.displayName = "Accordion";
 
 const AccordionItem = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Item>,
@@ -18,13 +25,16 @@ AccordionItem.displayName = "AccordionItem";
 
 const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> & {
+    color?: DaisyuiColors;
+  }
+>(({ className, color, children, ...props }, ref) => (
   <AccordionPrimitive.Header className="flex">
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex flex-1 items-center justify-between transition-all [&[data-state=open]>svg]:rotate-180",
+        "btn no-animation btn-sm flex flex-1 items-center justify-between text-base font-normal transition-all [&[data-state=open]>svg]:rotate-180",
+        color ? `btn-${color}` : "btn-ghost",
         className,
       )}
       {...props}
@@ -45,7 +55,9 @@ const AccordionContent = React.forwardRef<
     className="overflow-hidden text-base transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
     {...props}
   >
-    <div className={cn("py-4", className)}>{children}</div>
+    <div className={cn("flex flex-col gap-2 py-2 pl-4", className)}>
+      {children}
+    </div>
   </AccordionPrimitive.Content>
 ));
 
