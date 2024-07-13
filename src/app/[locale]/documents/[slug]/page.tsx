@@ -44,7 +44,7 @@ export default async function documentPage({
         (documentPage.files.length === 1 ? (
           <AllPagesPDFViewer
             key={documentPage.files[0].url}
-            pdf={documentPage.files[0].url}
+            pdfUrl={documentPage.files[0].url}
           />
         ) : (
           documentPage.files.map((file) => (

@@ -14,9 +14,9 @@ import { SM_SCREEN_WIDTH } from "@/src/lib/constants";
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 type AllPagesProps = {
-  pdf: string;
+  pdfUrl: string;
 };
-export default function AllPagesPDFViewer({ pdf }: AllPagesProps) {
+export default function AllPagesPDFViewer({ pdfUrl }: AllPagesProps) {
   const [numPages, setNumPages] = useState<number | null>(null);
   const [isOnDesktop, setIsOnDesktop] = useState<boolean | undefined>();
 
@@ -32,7 +32,7 @@ export default function AllPagesPDFViewer({ pdf }: AllPagesProps) {
     <Loading />
   ) : (
     <Document
-      file={pdf}
+      file={pdfUrl}
       loading={<Loading />}
       onLoadSuccess={onDocumentLoadSuccess}
       className="!-z-10 !max-w-full"

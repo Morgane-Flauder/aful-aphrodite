@@ -11,8 +11,8 @@ import { dataset, projectId } from "@/sanity/env";
 import SanityImage from "@/src/components/ui/SanityImage";
 import { Link } from "@/src/navigation";
 
-const SinglePagePDFViewer = dynamic(
-  () => import("@/src/components/ui/pdf-viewer/SinglePagePDFViewer"),
+const AllPagesPDFViewer = dynamic(
+  () => import("@/src/components/ui/pdf-viewer/AllPagesPDFViewer"),
   { ssr: false },
 );
 
@@ -24,7 +24,7 @@ export const customPortableTextComponents: PortableTextComponents = {
     file: ({ value }: { value: SanityFileSource }) => {
       const file = getFile(value, { projectId, dataset });
       if (file.asset.extension === "pdf") {
-        return <SinglePagePDFViewer pdfUrl={file.asset.url} />;
+        return <AllPagesPDFViewer pdfUrl={file.asset.url} />;
       }
     },
   },
