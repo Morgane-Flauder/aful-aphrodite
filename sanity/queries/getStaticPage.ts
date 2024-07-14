@@ -3,7 +3,8 @@ import { getLocale } from "next-intl/server";
 import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
-import { getLocalizedField } from "@/sanity/queries/groqUtils";
+
+import { getLocalizedField } from "./groqUtils";
 
 export type StaticPage = {
   title: string;
@@ -18,7 +19,7 @@ export async function getStaticPage({ slug }: { slug: string }) {
   {
     "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
     "blockContent": ${getLocalizedField({ field: "blockContent", locale: currentLocale })},
-    "menuCategorySlug": category->slug.current,
+    "menuCategorySlug": *[_type == "menuCategory" && references(^._id)][0]{slug}.slug.current,
   }`;
 
   return await client.fetch<StaticPage | null>(query);

@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import queryString from "query-string";
 import { Loading } from "react-daisyui";
 
-import { NavigationItemInfo } from "@/sanity/queries/getNavigationItemsInfos";
+import { NavigationItemInfo } from "@/sanity/queries/getCategoryInfos";
 import {
   Accordion,
   AccordionContent,
@@ -78,44 +78,21 @@ export default function Navbar() {
     return <Loading variant="dots" />;
   }
 
-  const allNavigationItems: NavigationItem[] = initialNavigationItems.concat(
-    navigationItemsInfos.reduce(
-      (navigationItems: NavigationItem[], navigationItemInfo) => {
-        if (navigationItemInfo.menuCategory) {
-          for (const navigationItem of navigationItems) {
-            if (
-              "links" in navigationItem &&
-              navigationItem.title === navigationItemInfo.menuCategory.title
-            ) {
-              navigationItem.links.push({
-                title: navigationItemInfo.title,
-                href: `/${navigationItemInfo.menuCategory.slug}/${navigationItemInfo.slug}`,
-              });
-              return navigationItems;
-            }
-          }
-          navigationItems.push({
-            title: navigationItemInfo.menuCategory.title,
-            slug: navigationItemInfo.menuCategory.slug,
-            links: [
-              {
-                title: navigationItemInfo.title,
-                href: `/${navigationItemInfo.menuCategory.slug}/${navigationItemInfo.slug}`,
-              },
-            ],
-            visibility: navigationItemInfo.menuCategory.visibility,
-          });
-          return navigationItems;
-        } else {
-          navigationItems.push({
-            title: navigationItemInfo.title,
-            href: `/${navigationItemInfo.slug}`,
-          });
-          return navigationItems;
-        }
-      },
-      [],
-    ),
+  const allNavigationItems = initialNavigationItems.concat(
+    navigationItemsInfos.map((navigationItemInfo) => {
+      return {
+        title: navigationItemInfo.title,
+        slug: navigationItemInfo.slug,
+        visibility: navigationItemInfo.visibility,
+        links: navigationItemInfo.staticPages.map((staticPage) => {
+          return {
+            title: staticPage.title,
+            href: `/${navigationItemInfo.slug}/${staticPage.slug}`,
+            visibility: navigationItemInfo.visibility,
+          };
+        }),
+      };
+    }),
   );
 
   const navigationItemsGeneral = allNavigationItems.filter(

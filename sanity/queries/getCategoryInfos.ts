@@ -8,24 +8,23 @@ import { Visibility } from "@/src/lib/types";
 export type NavigationItemInfo = {
   title: string;
   slug: string;
-  menuCategory: { title: string; slug: string; visibility?: Visibility } | null;
+  visibility?: Visibility;
+  staticPages: { title: string; slug: string }[];
 };
 
-export async function getNavigationItemsInfos({
-  locale,
-}: { locale?: string } = {}) {
+export async function getCategoryInfos({ locale }: { locale?: string } = {}) {
   const currentLocale = locale ? locale : await getLocale();
 
-  const query = groq`*[_type == "staticPage"]
+  const query = groq`*[_type == "menuCategory" && count(staticPages) > 0]
   {
     "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
-     "slug": slug.current,
-     "menuCategory": category->{
+    "slug": slug.current,
+    visibility,
+    "staticPages": staticPages[]->{
                                  "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
                                  "slug": slug.current,
-                                 visibility,
-                                }
-  } | order(title asc)`;
+                                },
+  }`;
 
   return await client.fetch<NavigationItemInfo[]>(
     query,

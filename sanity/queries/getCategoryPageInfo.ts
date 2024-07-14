@@ -24,11 +24,10 @@ export async function getCategoryPageInfo({
   const query = groq`*[_type == "menuCategory" && slug.current == "${slug}"][0]
   {
     "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
-    "staticPages": *[_type == "staticPage" && references(^._id)]
-                   {
-                      "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
-                      "slug": slug.current,
-                   } | order(title asc)
+    "staticPages": staticPages[]->{
+                                 "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
+                                 "slug": slug.current,
+                                },
   }`;
 
   return await client.fetch<CategoryPageInfo | null>(

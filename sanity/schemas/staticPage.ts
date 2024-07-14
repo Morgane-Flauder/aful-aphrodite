@@ -14,12 +14,6 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: "category",
-      title: "Catégorie (optionnelle)",
-      type: "reference",
-      to: [{ type: "menuCategory" }],
-    }),
-    defineField({
       name: "blockContent",
       title: "Contenu de la page",
       type: "localeBlockContent",

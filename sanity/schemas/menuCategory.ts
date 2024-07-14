@@ -23,6 +23,13 @@ export default defineType({
       },
     }),
     defineField({
+      name: "staticPages",
+      title: "Pages de la catégorie",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "staticPage" }] }],
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
       name: "slug",
       title: "slug",
       type: "slug",
