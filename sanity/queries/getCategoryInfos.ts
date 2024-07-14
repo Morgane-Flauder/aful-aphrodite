@@ -15,7 +15,7 @@ export type NavigationItemInfo = {
 export async function getCategoryInfos({ locale }: { locale?: string } = {}) {
   const currentLocale = locale ? locale : await getLocale();
 
-  const query = groq`*[_type == "menuCategory"]
+  const query = groq`*[_type == "menuCategory" && count(staticPages) > 0]
   {
     "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
     "slug": slug.current,
