@@ -2,7 +2,7 @@ import { getLocale } from "next-intl/server";
 import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
-import { defaultLanguage } from "@/sanity/schemas/localeObject";
+import { getLocalizedField } from "@/sanity/queries/groqUtils";
 import { Visibility } from "@/src/lib/types";
 
 export type DocumentPage = {
@@ -11,15 +11,12 @@ export type DocumentPage = {
   visibility?: Visibility;
 };
 
-export async function getDocumentPages({ locale }: { locale?: string }) {
+export async function getDocumentPages({ locale }: { locale?: string } = {}) {
   const currentLocale = locale ? locale : await getLocale();
 
   const query = groq`*[_type == "documentPage"]
   {
-    "title": select(
-      title.${currentLocale} == null => title.${defaultLanguage.id},
-      title.${currentLocale}
-      ),
+    "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
      "slug": slug.current,
      visibility,
   } | order(title asc)`;

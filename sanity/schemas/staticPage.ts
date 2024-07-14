@@ -23,6 +23,7 @@ export default defineType({
       name: "blockContent",
       title: "Contenu de la page",
       type: "localeBlockContent",
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "slug",

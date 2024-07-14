@@ -1,12 +1,12 @@
 import type { NextRequest } from "next/server";
 
-import { getStaticPagesMenuItems } from "@/sanity/queries/getStaticPagesMenuItems";
+import { getNavigationItemsInfos } from "@/sanity/queries/getNavigationItemsInfos";
 
 export async function GET(request: NextRequest) {
   const URLSearchParams = request.nextUrl.searchParams;
   const locale = URLSearchParams.get("locale");
 
-  const res = await getStaticPagesMenuItems({
+  const res = await getNavigationItemsInfos({
     locale: locale ?? "fr",
   });
 

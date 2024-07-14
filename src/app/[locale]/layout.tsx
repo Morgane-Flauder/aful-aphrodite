@@ -16,8 +16,8 @@ import Favicon from "/public/favicon.ico";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Aphrodite Demo",
-  description: "Next demo",
+  title: "Aphrodite",
+  description: "Site de l'AFUL d'Aphrodite Village",
   icons: [{ rel: "icon", url: Favicon.src }],
 };
 

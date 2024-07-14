@@ -3,11 +3,12 @@ import { getLocale } from "next-intl/server";
 import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
-import { defaultLanguage } from "@/sanity/schemas/localeObject";
+import { getLocalizedField } from "@/sanity/queries/groqUtils";
 
 export type StaticPage = {
   title: string;
   blockContent: PortableTextBlock[];
+  menuCategorySlug?: string;
 };
 
 export async function getStaticPage({ slug }: { slug: string }) {
@@ -15,15 +16,10 @@ export async function getStaticPage({ slug }: { slug: string }) {
 
   const query = groq`*[_type == "staticPage" && slug.current == "${slug}"][0]
   {
-    "title": select(
-      title.${currentLocale} == null => title.${defaultLanguage.id},
-      title.${currentLocale}
-      ),
-    "blockContent": select(
-        blockContent.${currentLocale} == null => blockContent.${defaultLanguage.id},
-        blockContent.${currentLocale}
-        ),
+    "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
+    "blockContent": ${getLocalizedField({ field: "blockContent", locale: currentLocale })},
+    "menuCategorySlug": category->slug.current,
   }`;
 
-  return await client.fetch<StaticPage>(query);
+  return await client.fetch<StaticPage | null>(query);
 }
