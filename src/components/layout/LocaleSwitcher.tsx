@@ -26,8 +26,7 @@ export default function LocaleSwitcher() {
           .map(([locale, flag]) => (
             <DropdownMenuItem
               key={locale}
-              size="md"
-              className="justify-center"
+              className="btn btn-ghost btn-md justify-center text-base outline-none"
               onClick={() => router.replace(pathname, { locale })}
             >
               {flag}

@@ -2,6 +2,7 @@ import { getLocale } from "next-intl/server";
 import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
+import { getLocalizedField } from "@/sanity/queries/groqUtils";
 import { defaultLanguage } from "@/sanity/schemas/localeObject";
 
 export type DocumentPage = {
@@ -15,10 +16,7 @@ export async function getDocumentPage({ slug }: { slug: string }) {
 
   const query = groq`*[_type == "documentPage" && slug.current == "${slug}"][0]
   {
-    "title": select(
-      title.${currentLocale} == null => title.${defaultLanguage.id},
-      title.${currentLocale}
-      ),
+    "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
     "files": files[]{
                       "url": select(
                           ${currentLocale} == null => ${defaultLanguage.id}.asset->url,

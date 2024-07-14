@@ -22,8 +22,9 @@ const DropdownMenuTrigger = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger> & {
     color?: DaisyuiColors;
     size?: DaisyuiSizes;
+    selected?: boolean;
   }
->(({ className, color, size, children, ...props }, ref) => (
+>(({ className, color, size, selected, children, ...props }, ref) => (
   <DropdownMenuPrimitive.Trigger
     ref={ref}
     className={cn(
@@ -32,6 +33,7 @@ const DropdownMenuTrigger = React.forwardRef<
       size
         ? `btn-${size} text-${size === "md" ? "base" : size}`
         : "btn-sm text-sm",
+      selected && "outline outline-2 outline-offset-2",
       className,
     )}
     {...props}
@@ -104,18 +106,12 @@ const DropdownMenuItem = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
     inset?: boolean;
-    color?: DaisyuiColors;
-    size?: DaisyuiSizes;
   }
->(({ className, inset, color, size, ...props }, ref) => (
+>(({ className, inset, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      "btn relative flex cursor-pointer select-none items-center justify-start rounded-md px-2 py-1.5 font-normal outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      color ? `btn-${color}` : "btn-ghost",
-      size
-        ? `btn-${size} text-${size === "md" ? "base" : size}`
-        : "btn-sm text-sm",
+      "relative flex cursor-pointer select-none items-center justify-start rounded-md px-2 py-1 font-normal transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       inset && "pl-8",
       className,
     )}

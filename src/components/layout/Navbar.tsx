@@ -1,12 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { forwardRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import queryString from "query-string";
 import { Loading } from "react-daisyui";
 
-import { StaticPageMenuItem } from "@/sanity/queries/getStaticPagesMenuItems";
+import { NavigationItemInfo } from "@/sanity/queries/getNavigationItemsInfos";
 import {
   Accordion,
   AccordionContent,
@@ -15,7 +15,7 @@ import {
 } from "@/src/components/ui/accordion";
 import { Visibility } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
-import { Link } from "@/src/navigation";
+import { Link, usePathname } from "@/src/navigation";
 
 import {
   DropdownMenu,
@@ -30,23 +30,31 @@ type NavigationLink = {
   visibility?: Visibility;
 };
 
-type NavigationItem = {
+type NavigationCategory = {
   title: string;
   visibility?: Visibility;
-} & ({ href: string } | { links: NavigationLink[] });
+  slug: string;
+  links: NavigationLink[];
+};
+
+type NavigationItem = NavigationLink | NavigationCategory;
 
 export default function Navbar() {
   const t = useTranslations("Navigation");
   const locale = useLocale();
 
-  const initialMenu: NavigationItem[] = [
+  const initialNavigationItems: NavigationItem[] = [
     { title: t("news"), href: "/actualites" },
     { title: t("contact"), href: "/contact" },
   ];
 
-  const { data, isPending, isError } = useQuery({
+  const {
+    data: navigationItemsInfos,
+    isPending,
+    isError,
+  } = useQuery({
     queryKey: ["navigation", locale],
-    queryFn: async (): Promise<StaticPageMenuItem[]> => {
+    queryFn: async (): Promise<NavigationItemInfo[]> => {
       const response = await fetch(
         queryString.stringifyUrl(
           {
@@ -62,7 +70,7 @@ export default function Navbar() {
         throw new Error("Network response was not ok");
       }
       const data = (await response.json()) as string;
-      return JSON.parse(data) as StaticPageMenuItem[];
+      return JSON.parse(data) as NavigationItemInfo[];
     },
   });
 
@@ -70,40 +78,52 @@ export default function Navbar() {
     return <Loading variant="dots" />;
   }
 
-  const navigationMenu: NavigationItem[] = initialMenu.concat(
-    data.reduce((items: NavigationItem[], item) => {
-      if (item.menuCategory) {
-        for (const menuItem of items) {
-          if (
-            "links" in menuItem &&
-            menuItem.title === item.menuCategory.title
-          ) {
-            menuItem.links.push({
-              title: item.title,
-              href: `/${item.slug}`,
-            });
-            return items;
+  const allNavigationItems: NavigationItem[] = initialNavigationItems.concat(
+    navigationItemsInfos.reduce(
+      (navigationItems: NavigationItem[], navigationItemInfo) => {
+        if (navigationItemInfo.menuCategory) {
+          for (const navigationItem of navigationItems) {
+            if (
+              "links" in navigationItem &&
+              navigationItem.title === navigationItemInfo.menuCategory.title
+            ) {
+              navigationItem.links.push({
+                title: navigationItemInfo.title,
+                href: `/${navigationItemInfo.menuCategory.slug}/${navigationItemInfo.slug}`,
+              });
+              return navigationItems;
+            }
           }
+          navigationItems.push({
+            title: navigationItemInfo.menuCategory.title,
+            slug: navigationItemInfo.menuCategory.slug,
+            links: [
+              {
+                title: navigationItemInfo.title,
+                href: `/${navigationItemInfo.menuCategory.slug}/${navigationItemInfo.slug}`,
+              },
+            ],
+            visibility: navigationItemInfo.menuCategory.visibility,
+          });
+          return navigationItems;
+        } else {
+          navigationItems.push({
+            title: navigationItemInfo.title,
+            href: `/${navigationItemInfo.slug}`,
+          });
+          return navigationItems;
         }
-        items.push({
-          title: item.menuCategory.title,
-          links: [{ title: item.title, href: `/${item.slug}` }],
-          visibility: item.menuCategory.visibility,
-        });
-        return items;
-      } else {
-        items.push({ title: item.title, href: `/${item.slug}` });
-        return items;
-      }
-    }, []),
+      },
+      [],
+    ),
   );
 
-  const navigationMenuAll = navigationMenu.filter(
+  const navigationItemsGeneral = allNavigationItems.filter(
     (menuItem) =>
       menuItem.visibility === "tous" || menuItem.visibility === undefined,
   );
 
-  const navigationMenuLoggedIn = navigationMenu.filter(
+  const navigationItemsLoggedIn = allNavigationItems.filter(
     (menuItem) =>
       menuItem.visibility === "copropriétaire" ||
       menuItem.visibility === "comité",
@@ -112,14 +132,14 @@ export default function Navbar() {
   return (
     <div className="flex flex-col gap-5 p-5 px-4 md:items-center md:py-0">
       <div className="flex flex-col gap-4 md:flex-row md:gap-2 lg:gap-4">
-        {navigationMenuAll.map((menuItem) => (
-          <MenuElement key={menuItem.title} menuItem={menuItem} />
+        {navigationItemsGeneral.map((menuItem) => (
+          <NavigationElement key={menuItem.title} navigationItem={menuItem} />
         ))}
       </div>
-      {navigationMenuLoggedIn.length > 0 && (
+      {navigationItemsLoggedIn.length > 0 && (
         <div className="flex flex-col gap-4 md:flex-row md:gap-2 lg:gap-4">
-          {navigationMenuLoggedIn.map((menuItem) => (
-            <MenuElement key={menuItem.title} menuItem={menuItem} />
+          {navigationItemsLoggedIn.map((menuItem) => (
+            <NavigationElement key={menuItem.title} navigationItem={menuItem} />
           ))}
         </div>
       )}
@@ -127,31 +147,33 @@ export default function Navbar() {
   );
 }
 
-type MenuElementProps = {
-  menuItem: NavigationItem;
+type NavigationElementProps = {
+  navigationItem: NavigationItem;
 };
 
-function MenuElement({ menuItem }: MenuElementProps) {
-  if ("href" in menuItem) {
-    return <MenuLink navigationLink={menuItem} />;
+function NavigationElement({ navigationItem }: NavigationElementProps) {
+  const pathname = usePathname();
+
+  if ("href" in navigationItem) {
+    return <MenuLink navigationLink={navigationItem} />;
   } else {
     return (
       <>
         <div className="hidden md:flex">
           <DropdownMenu>
             <DropdownMenuTrigger
-              color={getColorFromVisibility(menuItem.visibility)}
+              color={getColorFromVisibility(navigationItem.visibility)}
+              selected={pathname.startsWith(`/${navigationItem.slug}`)}
             >
-              {menuItem.title}
+              {navigationItem.title}
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-              {menuItem.links.map((link) => (
-                <DropdownMenuItem
-                  key={link.title}
-                  color={getColorFromVisibility(menuItem.visibility)}
-                  asChild
-                >
-                  <Link href={link.href}>{link.title}</Link>
+              {navigationItem.links.map((link) => (
+                <DropdownMenuItem key={link.title} asChild>
+                  <MenuLink
+                    navigationLink={link}
+                    visibility={navigationItem.visibility}
+                  />
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
@@ -161,16 +183,17 @@ function MenuElement({ menuItem }: MenuElementProps) {
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger
-                color={getColorFromVisibility(menuItem.visibility)}
+                color={getColorFromVisibility(navigationItem.visibility)}
+                selected={pathname.startsWith(`/${navigationItem.slug}`)}
               >
-                {menuItem.title}
+                {navigationItem.title}
               </AccordionTrigger>
               <AccordionContent>
-                {menuItem.links.map((link) => (
+                {navigationItem.links.map((link) => (
                   <MenuLink
                     key={link.title}
                     navigationLink={link}
-                    visibility={menuItem.visibility}
+                    visibility={navigationItem.visibility}
                     className="w-full"
                   />
                 ))}
@@ -183,31 +206,37 @@ function MenuElement({ menuItem }: MenuElementProps) {
   }
 }
 
-type NavigationLinkProps = {
+type MenuLinkProps = {
   navigationLink: NavigationLink;
   visibility?: Visibility;
   className?: string;
 };
 
-function MenuLink({
-  navigationLink,
-  visibility,
-  className,
-}: NavigationLinkProps) {
+const MenuLink = forwardRef<
+  React.ElementRef<typeof Link>,
+  Omit<React.ComponentPropsWithoutRef<typeof Link>, "href"> & MenuLinkProps
+>(({ navigationLink, visibility, className, ...props }, ref) => {
+  const pathname = usePathname();
+
   return (
     <Link
-      key={navigationLink.title}
-      href={navigationLink.href}
+      ref={ref}
+      {...props}
       className={cn(
-        "btn btn-sm flex justify-start text-base font-normal md:text-sm lg:text-base",
+        "btn btn-sm flex items-center justify-start text-base font-normal md:text-sm lg:text-base",
         visibility ? `btn-${getColorFromVisibility(visibility)}` : "btn-ghost",
+        pathname === navigationLink.href
+          ? "outline outline-2 outline-offset-2"
+          : "outline-none",
         className,
       )}
+      href={navigationLink.href}
     >
       {navigationLink.title}
     </Link>
   );
-}
+});
+MenuLink.displayName = "MenuLink";
 
 function getColorFromVisibility(visibility?: Visibility) {
   return visibility === "copropriétaire"

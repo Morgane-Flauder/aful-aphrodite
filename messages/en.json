@@ -14,5 +14,6 @@
     "phone": "Phone",
     "email": "Email",
     "address": "Address"
-  }
+  },
+  "NotFound": "Page not found"
 }

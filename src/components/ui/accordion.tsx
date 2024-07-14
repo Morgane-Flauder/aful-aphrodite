@@ -27,14 +27,16 @@ const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> & {
     color?: DaisyuiColors;
+    selected?: boolean;
   }
->(({ className, color, children, ...props }, ref) => (
+>(({ className, color, selected, children, ...props }, ref) => (
   <AccordionPrimitive.Header className="flex">
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
         "btn no-animation btn-sm flex flex-1 items-center justify-between text-base font-normal transition-all [&[data-state=open]>svg]:rotate-180",
         color ? `btn-${color}` : "btn-ghost",
+        selected && "outline outline-2 outline-offset-2",
         className,
       )}
       {...props}
@@ -52,10 +54,10 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="overflow-hidden text-base transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    className="overflow-hidden pt-1 text-base transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
     {...props}
   >
-    <div className={cn("flex flex-col gap-2 py-2 pl-4", className)}>
+    <div className={cn("flex flex-col gap-2 py-2 pl-4 pr-1", className)}>
       {children}
     </div>
   </AccordionPrimitive.Content>
