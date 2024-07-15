@@ -64,7 +64,7 @@ export default function SinglePagePDFViewer({
           onLoadSuccess={() => setPageHeight(pageRef.current?.offsetHeight)}
           inputRef={pageRef}
           scale={isOnDesktop ? 1 : 0.5}
-          className="!z-10 shadow-md shadow-neutral [&_.react-pdf\_\_Page\_\_textContent]:!border-neutral-content"
+          className="img-shadow !z-10 shadow-md [&_.react-pdf\_\_Page\_\_textContent]:img-shadow"
         />
       </Document>
       {numPages && numPages > 1 && (
