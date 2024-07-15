@@ -1,18 +1,13 @@
-import { getArticles } from "@/sanity/queries/getArticles";
+import { ArticleInfos } from "@/sanity/queries/getArticles";
 import ArticleCard from "@/src/components/blog/ArticleCard";
 import { cn } from "@/src/lib/utils";
 
 type ArticleListProps = {
-  numberOfArticles?: number;
+  articles: ArticleInfos[];
   className?: string;
 };
 
-export default async function ArticleGrid({
-  numberOfArticles,
-  className,
-}: ArticleListProps) {
-  const articles = await getArticles({ numberOfArticles });
-
+export default function ArticleGrid({ articles, className }: ArticleListProps) {
   return (
     <div
       className={cn(

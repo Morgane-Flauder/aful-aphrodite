@@ -1,18 +1,16 @@
-import { getArticles } from "@/sanity/queries/getArticles";
+import { ArticleInfos } from "@/sanity/queries/getArticles";
 import ArticleCard from "@/src/components/blog/ArticleCard";
 import { cn } from "@/src/lib/utils";
 
 type ArticleListProps = {
-  numberOfArticles?: number;
+  articles: ArticleInfos[];
   className?: string;
 };
 
-export default async function ArticleHorizontalScrollList({
-  numberOfArticles,
+export default function ArticleHorizontalScrollList({
+  articles,
   className,
 }: ArticleListProps) {
-  const articles = await getArticles({ numberOfArticles });
-
   return (
     <div
       className={cn(
