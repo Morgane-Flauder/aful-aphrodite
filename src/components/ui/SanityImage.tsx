@@ -24,10 +24,7 @@ export default function SanityImage({
       alt={imageProps.src}
       layout="responsive"
       sizes="(max-width: 800px) 100vw, 800px"
-      className={cn(
-        "rounded-md border-[1px] border-neutral-content shadow-md shadow-neutral",
-        className,
-      )}
+      className={cn("img-shadow rounded-md border-[1px] shadow-md", className)}
     />
   );
 }

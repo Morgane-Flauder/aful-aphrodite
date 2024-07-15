@@ -15,5 +15,10 @@
     "email": "Email",
     "address": "Adresse"
   },
+  "Blog": {
+    "title": "Les actualités du village",
+    "lastArticles": "Nos derniers articles",
+    "seeAll": "Tout voir"
+  },
   "NotFound": "Cette page n'existe pas"
 }

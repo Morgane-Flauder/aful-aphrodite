@@ -15,5 +15,10 @@
     "email": "Email",
     "address": "Address"
   },
+  "Blog": {
+    "title": "News",
+    "lastArticles": "Our last articles",
+    "seeAll": "See all"
+  },
   "NotFound": "Page not found"
 }

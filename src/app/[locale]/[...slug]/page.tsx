@@ -24,7 +24,7 @@ export default async function StaticPage({
     }
 
     return (
-      <div className="flex flex-col items-center gap-10 sm:gap-16">
+      <main className="flex flex-col items-center gap-10 sm:gap-16">
         <Title>{categoryPageInfo.title}</Title>
         <div className=" flex flex-col gap-2">
           {categoryPageInfo.staticPages.map((staticPage) => (
@@ -37,7 +37,7 @@ export default async function StaticPage({
             </Link>
           ))}
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -46,9 +46,9 @@ export default async function StaticPage({
   }
 
   return (
-    <div className="flex flex-col items-center gap-10 sm:gap-16">
+    <main className="flex flex-col items-center gap-10 sm:gap-16">
       <Title>{staticPage.title}</Title>
       <CustomPortableText blockContent={staticPage.blockContent} />
-    </div>
+    </main>
   );
 }

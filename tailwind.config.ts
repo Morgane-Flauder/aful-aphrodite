@@ -1,3 +1,4 @@
+import daisyuiThemes from "daisyui/src/theming/themes";
 import icons from "rocketicons/tailwind";
 import type { Config } from "tailwindcss";
 
@@ -43,7 +44,30 @@ const config: Config = {
     icons,
   ],
   daisyui: {
-    themes: ["light", "dark", "night", "winter"],
+    themes: [
+      "light",
+      "dark",
+      {
+        night: {
+          ...daisyuiThemes["night"],
+          ".img-shadow": {
+            "--tw-shadow-color": "#030712",
+            "--tw-shadow": "var(--tw-shadow-colored)",
+            "border-color": "#030712",
+          },
+        },
+      },
+      {
+        winter: {
+          ...daisyuiThemes["winter"],
+          ".img-shadow": {
+            "--tw-shadow-color": "#9ca3af",
+            "--tw-shadow": "var(--tw-shadow-colored)",
+            "border-color": "#9ca3af",
+          },
+        },
+      },
+    ],
   },
 };
 export default config;
