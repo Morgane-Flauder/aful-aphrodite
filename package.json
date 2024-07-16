@@ -10,6 +10,7 @@
     "check-updates": "npx npm-check-updates --interactive --format group"
   },
   "dependencies": {
+    "@clerk/nextjs": "^5.2.3",
     "@portabletext/react": "^3.1.0",
     "@portabletext/types": "^2.0.13",
     "@radix-ui/react-accordion": "^1.2.0",

@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import React from "react";
+import { ClerkProvider } from "@clerk/nextjs";
 import { NextIntlClientProvider, useMessages } from "next-intl";
 
 import Footer from "@/src/components/layout/Footer";
@@ -31,20 +32,34 @@ export default function RootLayout({
   const messages = useMessages();
 
   return (
-    <html lang={locale}>
-      <body className={cn(inter.className)}>
-        <NextIntlClientProvider messages={messages}>
-          <ReactQueryProvider>
-            <Header />
-            <div className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-24 md:pt-32">
-              <main className="w-full max-w-screen-xl px-5 py-8 sm:px-8 sm:py-16">
-                {children}
+    <ClerkProvider
+      afterSignOutUrl="/"
+      // TODO: adapt Clerk components to daisyUI theme
+      // appearance={{
+      //   elements: {
+      //     card: "bg-info",
+      //     headerTitle: "text-info-content",
+      //     headerSubtitle: "text-info-content",
+      //     //button__google: "bg-white",
+      //     // formButtonPrimary: "bg-slate-500 hover:bg-slate-400 text-sm",
+      //   },
+      // }}
+    >
+      <html lang={locale}>
+        <body className={cn(inter.className)}>
+          <NextIntlClientProvider messages={messages}>
+            <ReactQueryProvider>
+              <Header />
+              <main className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-24 md:pt-32">
+                <div className="w-full max-w-screen-xl px-5 py-8 sm:px-8 sm:py-16">
+                  {children}
+                </div>
+                <Footer />
               </main>
-              <Footer />
-            </div>
-          </ReactQueryProvider>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+            </ReactQueryProvider>
+          </NextIntlClientProvider>
+        </body>
+      </html>
+    </ClerkProvider>
   );
 }

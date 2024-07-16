@@ -26,8 +26,8 @@ export default function ThemeSwitcher() {
 
   return (
     <Swap
-      onElement={<FiMoon className="icon-base-content-lg" />}
-      offElement={<FiSun className="icon-base-content-lg" />}
+      onElement={<FiMoon className="icon-base-content-base" />}
+      offElement={<FiSun className="icon-base-content-base" />}
       onClick={toggleTheme}
       rotate
       className="btn btn-ghost"

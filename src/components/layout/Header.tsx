@@ -1,17 +1,28 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Divider } from "react-daisyui";
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  UserButton,
+  useUser,
+} from "@clerk/nextjs";
+import { Divider, Loading } from "react-daisyui";
+import { FiUser } from "rocketicons/fi";
 
 import BurgerMenu from "@/src/components/layout/BurgerMenu";
 import LocaleSwitcher from "@/src/components/layout/LocaleSwitcher";
 import Navbar from "@/src/components/layout/Navbar";
 import ThemeSwitcher from "@/src/components/layout/ThemeSwitcher";
+import { Visibility } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 import { Link, usePathname } from "@/src/navigation";
 
 export default function Header() {
   const pathname = usePathname();
+  const { isLoaded, user } = useUser();
+
   const [mobileMenuIsOpen, setMobileMenuIsOpen] = useState(false);
   const [closeFromBurgerMenu, setCloseFromBurgerMenu] = useState(false);
   const [mobileMenuIsInDom, setMobileMenuIsInDom] = useState(false);
@@ -35,6 +46,18 @@ export default function Header() {
 
   const toggleMobileMenu = () => (mobileMenuIsOpen ? closeMenu() : openMenu());
 
+  if (!isLoaded) {
+    return (
+      <div className="fixed left-0 right-0 z-50 flex flex-col bg-base-100">
+        <div className="mx-auto flex w-full max-w-screen-xl flex-row items-center justify-center p-5 md:px-8">
+          <Loading variant="dots" />
+        </div>
+      </div>
+    );
+  }
+
+  const visibility = (user ? user.publicMetadata.role : "tous") as Visibility;
+
   return (
     <div className="fixed left-0 right-0 z-50 flex flex-col bg-base-100">
       <div className="mx-auto flex w-full max-w-screen-xl flex-row items-center justify-between p-5 md:px-8">
@@ -53,7 +76,8 @@ export default function Header() {
           </Link>
         </div>
         {/* Mobile Burger button */}
-        <div className="md:hidden">
+        <div className="flex flex-row items-center gap-5 md:hidden">
+          <UserManagement />
           <BurgerMenu
             expanded={mobileMenuIsOpen}
             toggleMenu={() => {
@@ -64,11 +88,12 @@ export default function Header() {
         </div>
         {/* Desktop Menu */}
         <div className="hidden md:flex md:grow-[4] md:basis-0 md:justify-center">
-          <Navbar />
+          <Navbar visibility={visibility} />
         </div>
         <div className="hidden items-center gap-2 md:flex md:w-auto md:grow md:basis-0 md:justify-end">
           <LocaleSwitcher />
           <ThemeSwitcher />
+          <UserManagement />
         </div>
       </div>
       <Divider className="m-0 h-1 w-screen p-0" />
@@ -87,7 +112,7 @@ export default function Header() {
         >
           <div className="flex flex-col">
             <Divider className="m-0 h-1 w-screen p-0" />
-            <Navbar />
+            <Navbar visibility={visibility} />
           </div>
           <div className="flex items-center gap-2 self-start p-6 pb-32">
             <LocaleSwitcher />
@@ -96,5 +121,24 @@ export default function Header() {
         </div>
       )}
     </div>
+  );
+}
+
+function UserManagement() {
+  return (
+    <>
+      <SignedOut>
+        <SignInButton>
+          <button className="btn btn-ghost flex flex-col">
+            <FiUser className="icon-base-content" />
+          </button>
+        </SignInButton>
+      </SignedOut>
+      <SignedIn>
+        <div className="btn btn-ghost">
+          <UserButton />
+        </div>
+      </SignedIn>
+    </>
   );
 }

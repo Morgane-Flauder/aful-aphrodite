@@ -20,5 +20,12 @@
     "lastArticles": "Our last articles",
     "seeAll": "See all"
   },
-  "NotFound": "Page not found"
+  "Error": {
+    "notFound": "Page not found",
+    "unauthorizedCoowner": "Only for co-owners",
+    "unauthorizedCommittee": "Only for AFUL committee"
+  },
+  "UserManagement": {
+    "signIn": "Sign in"
+  }
 }
