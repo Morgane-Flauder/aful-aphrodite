@@ -36,7 +36,7 @@ const AccordionTrigger = React.forwardRef<
       className={cn(
         "btn no-animation btn-sm flex flex-1 items-center justify-between text-base font-normal transition-all [&[data-state=open]>svg]:rotate-180",
         color ? `btn-${color}` : "btn-ghost",
-        selected && "outline outline-2 outline-offset-2",
+        selected && "outline outline-1 outline-offset-2",
         className,
       )}
       {...props}
