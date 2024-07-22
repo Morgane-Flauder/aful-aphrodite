@@ -33,7 +33,7 @@ const DropdownMenuTrigger = React.forwardRef<
       size
         ? `btn-${size} text-${size === "md" ? "base" : size}`
         : "btn-sm text-sm",
-      selected && "outline outline-2 outline-offset-2",
+      selected && "outline outline-1 outline-offset-2",
       className,
     )}
     {...props}

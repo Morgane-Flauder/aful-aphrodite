@@ -203,8 +203,8 @@ const MenuLink = forwardRef<
         "btn btn-sm flex items-center justify-start text-base font-normal md:text-sm lg:text-base",
         visibility ? `btn-${getColorFromVisibility(visibility)}` : "btn-ghost",
         pathname === navigationLink.href
-          ? "outline outline-2 outline-offset-2"
-          : "outline-none",
+          ? "outline outline-1 outline-offset-2 hover:outline-1"
+          : "hover:outline-none",
         className,
       )}
       href={navigationLink.href}
