@@ -26,7 +26,7 @@ export default async function StaticPage({
     return (
       <main className="flex flex-col items-center gap-10 sm:gap-16">
         <Title>{categoryPageInfo.title}</Title>
-        <div className=" flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           {categoryPageInfo.staticPages.map((staticPage) => (
             <Link
               key={staticPage.slug}
