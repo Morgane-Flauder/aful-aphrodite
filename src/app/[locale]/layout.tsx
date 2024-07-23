@@ -60,7 +60,8 @@ export default function RootLayout({
         <body className={cn(inter.className)}>
           <NextIntlClientProvider messages={messages}>
             <ReactQueryProvider>
-              <ThemeProvider themes={["winter", "night"]} defaultTheme="winter">
+              <ThemeProvider themes={["winter", "night"]} defaultTheme="night">
+                {/* TODO: set default theme depending on system */}
                 <Header />
                 <main className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-24 md:pt-32">
                   <div className="w-full max-w-screen-xl px-5 py-8 sm:px-8 sm:py-16">
