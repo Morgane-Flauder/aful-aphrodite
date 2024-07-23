@@ -18,8 +18,6 @@ export async function getCategoryInfos({
 }: { locale?: string; visibility?: Visibility } = {}) {
   const currentLocale = locale ? locale : await getLocale();
 
-  console.log(visibility);
-
   const query = groq`*[_type == "menuCategory"
                                 && count(staticPages) > 0
                                 && (visibility == "tous"
