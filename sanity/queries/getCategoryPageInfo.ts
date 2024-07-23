@@ -2,10 +2,13 @@ import { getLocale } from "next-intl/server";
 import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
-import { getLocalizedField } from "@/sanity/queries/groqUtils";
+import { getLocalizedField, getVisibility } from "@/sanity/queries/groqUtils";
+import { Visibility } from "@/src/lib/types";
 
 export type CategoryPageInfo = {
   title: string;
+  visibility: Visibility;
+  slug: string;
   staticPages: {
     title: string;
     slug: string;
@@ -24,6 +27,8 @@ export async function getCategoryPageInfo({
   const query = groq`*[_type == "menuCategory" && slug.current == "${slug}"][0]
   {
     "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
+    "visibility": ${getVisibility()},
+    "slug": slug.current,
     "staticPages": staticPages[]->{
                                  "title": ${getLocalizedField({ field: "title", locale: currentLocale })},
                                  "slug": slug.current,

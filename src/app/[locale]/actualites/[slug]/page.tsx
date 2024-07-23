@@ -22,7 +22,7 @@ export default async function BlogArticle({
   }
 
   return (
-    <main className="flex flex-col items-center gap-10 sm:gap-16">
+    <div className="flex flex-col items-center gap-10 sm:gap-16">
       <Title>{article.title}</Title>
 
       <div className="flex w-full max-w-screen-md flex-col gap-10">
@@ -33,6 +33,6 @@ export default async function BlogArticle({
       </div>
 
       <CustomPortableText blockContent={article.blockContent} />
-    </main>
+    </div>
   );
 }

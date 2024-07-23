@@ -8,11 +8,9 @@ export default function Contact() {
   const t = useTranslations("Contact");
 
   return (
-    <main>
-      <div className="flex flex-col items-center gap-20">
-        <Title>{t("title")}</Title>
-        <ContactInfo />
-      </div>
-    </main>
+    <div className="flex flex-col items-center gap-20">
+      <Title>{t("title")}</Title>
+      <ContactInfo />
+    </div>
   );
 }

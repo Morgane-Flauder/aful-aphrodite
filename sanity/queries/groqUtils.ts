@@ -12,3 +12,10 @@ export function getLocalizedField({
       ${field}.${locale}
       )`;
 }
+
+export function getVisibility(): string {
+  return `select(
+      visibility == null => "tous",
+      visibility
+      )`;
+}

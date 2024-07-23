@@ -27,25 +27,29 @@ import {
 type NavigationLink = {
   title: string;
   href: string;
-  visibility?: Visibility;
+  visibility: Visibility;
 };
 
 type NavigationCategory = {
   title: string;
-  visibility?: Visibility;
+  visibility: Visibility;
   slug: string;
   links: NavigationLink[];
 };
 
 type NavigationItem = NavigationLink | NavigationCategory;
 
-export default function Navbar() {
+type NavbarProps = {
+  visibility: Visibility;
+};
+
+export default function Navbar({ visibility }: NavbarProps) {
   const t = useTranslations("Navigation");
   const locale = useLocale();
 
   const initialNavigationItems: NavigationItem[] = [
-    { title: t("news"), href: "/actualites" },
-    { title: t("contact"), href: "/contact" },
+    { title: t("news"), href: "/actualites", visibility: "tous" },
+    { title: t("contact"), href: "/contact", visibility: "tous" },
   ];
 
   const {
@@ -53,7 +57,7 @@ export default function Navbar() {
     isPending,
     isError,
   } = useQuery({
-    queryKey: ["navigation", locale],
+    queryKey: ["navigation", locale, visibility],
     queryFn: async (): Promise<NavigationItemInfo[]> => {
       const response = await fetch(
         queryString.stringifyUrl(
@@ -61,6 +65,7 @@ export default function Navbar() {
             url: "/api/navigation",
             query: {
               locale: locale,
+              visibility: visibility,
             },
           },
           { skipNull: true },
@@ -96,8 +101,7 @@ export default function Navbar() {
   );
 
   const navigationItemsGeneral = allNavigationItems.filter(
-    (menuItem) =>
-      menuItem.visibility === "tous" || menuItem.visibility === undefined,
+    (menuItem) => menuItem.visibility === "tous",
   );
 
   const navigationItemsLoggedIn = allNavigationItems.filter(
@@ -108,7 +112,7 @@ export default function Navbar() {
 
   return (
     <div className="flex flex-col gap-5 p-5 px-4 md:items-center md:py-0">
-      <div className="flex flex-col gap-4 md:flex-row md:gap-2 lg:gap-4">
+      <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:justify-center md:gap-2 lg:gap-4">
         {navigationItemsGeneral.map((menuItem) => (
           <NavigationElement key={menuItem.title} navigationItem={menuItem} />
         ))}

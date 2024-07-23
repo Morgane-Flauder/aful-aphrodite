@@ -1,54 +1,53 @@
+import { RedirectType } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { getCategoryPageInfo } from "@/sanity/queries/getCategoryPageInfo";
 import { getStaticPage } from "@/sanity/queries/getStaticPage";
-import CustomPortableText from "@/src/components/ui/portable-text/CustomPortableText";
+import { CategoryPageInfo } from "@/src/app/[locale]/[...slug]/CategoryPageInfos";
+import ProtectedPage from "@/src/app/[locale]/[...slug]/ProtectedPage";
+import { StaticPage } from "@/src/app/[locale]/[...slug]/StaticPage";
 import Title from "@/src/components/ui/Title";
-import { Link, redirect } from "@/src/navigation";
+import { redirect } from "@/src/navigation";
 
-type StaticPageProps = {
+type PageProps = {
   params: { slug: string[] };
 };
-export default async function StaticPage({
-  params: { slug },
-}: StaticPageProps) {
-  const t = await getTranslations();
+export default async function Page({ params: { slug } }: PageProps) {
+  const t = await getTranslations("Error");
 
   const staticPage = await getStaticPage({ slug: slug[slug.length - 1] });
 
-  if (!staticPage) {
-    const categoryPageInfo = await getCategoryPageInfo({ slug: slug[0] });
-
-    if (!categoryPageInfo) {
-      return <Title className="text-error">{t("NotFound")}</Title>;
+  if (staticPage) {
+    if (
+      staticPage.menuCategorySlug &&
+      staticPage.menuCategorySlug !== slug[0]
+    ) {
+      redirect(
+        `/${staticPage.menuCategorySlug}/${slug[slug.length - 1]}`,
+        RedirectType.replace,
+      );
     }
 
     return (
-      <main className="flex flex-col items-center gap-10 sm:gap-16">
-        <Title>{categoryPageInfo.title}</Title>
-        <div className="flex flex-col gap-2">
-          {categoryPageInfo.staticPages.map((staticPage) => (
-            <Link
-              key={staticPage.slug}
-              href={`/${slug[0]}/${staticPage.slug}`}
-              className="link"
-            >
-              {staticPage.title}
-            </Link>
-          ))}
-        </div>
-      </main>
+      <ProtectedPage visibility={staticPage.visibility}>
+        <StaticPage staticPage={staticPage} />
+      </ProtectedPage>
     );
   }
 
-  if (staticPage.menuCategorySlug && staticPage.menuCategorySlug !== slug[0]) {
-    redirect(`/${staticPage.menuCategorySlug}/${slug[slug.length - 1]}`);
+  const categoryPageInfo = await getCategoryPageInfo({ slug: slug[0] });
+
+  if (!categoryPageInfo) {
+    return <Title className="text-error">{t("notFound")}</Title>;
+  }
+
+  if (slug.length > 1) {
+    redirect(`/${slug[0]}`, RedirectType.replace);
   }
 
   return (
-    <main className="flex flex-col items-center gap-10 sm:gap-16">
-      <Title>{staticPage.title}</Title>
-      <CustomPortableText blockContent={staticPage.blockContent} />
-    </main>
+    <ProtectedPage visibility={categoryPageInfo.visibility}>
+      <CategoryPageInfo categoryPageInfo={categoryPageInfo} />
+    </ProtectedPage>
   );
 }

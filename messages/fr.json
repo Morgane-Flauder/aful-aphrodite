@@ -20,5 +20,12 @@
     "lastArticles": "Nos derniers articles",
     "seeAll": "Tout voir"
   },
-  "NotFound": "Cette page n'existe pas"
+  "Error": {
+    "notFound": "Cette page n'existe pas",
+    "unauthorizedCoowner": "Réservé aux copropriétaires",
+    "unauthorizedCommittee": "Réservé au comité AFUL"
+  },
+  "UserManagement": {
+    "signIn": "Connexion"
+  }
 }

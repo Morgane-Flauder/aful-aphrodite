@@ -5,9 +5,9 @@ import Hero from "@/src/components/layout/Hero";
 
 export default function Home() {
   return (
-    <main className="flex flex-col gap-16">
+    <div className="flex flex-col gap-16">
       <Hero />
       <LastArticles />
-    </main>
+    </div>
   );
 }
