@@ -8,6 +8,8 @@ import {
   UserButton,
   useUser,
 } from "@clerk/nextjs";
+import { dark } from "@clerk/themes";
+import { useTheme } from "next-themes";
 import { Divider, Loading } from "react-daisyui";
 import { FiUser } from "rocketicons/fi";
 
@@ -125,6 +127,8 @@ export default function Header() {
 }
 
 function UserManagement() {
+  const { theme } = useTheme();
+
   return (
     <>
       <SignedOut>
@@ -136,7 +140,14 @@ function UserManagement() {
       </SignedOut>
       <SignedIn>
         <div className="btn btn-ghost">
-          <UserButton />
+          <UserButton
+            appearance={{
+              ...(theme === "night" && { baseTheme: dark }),
+            }}
+            userProfileProps={{
+              appearance: { ...(theme === "night" && { baseTheme: dark }) },
+            }}
+          />
         </div>
       </SignedIn>
     </>
