@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import React from "react";
+import { deDE, enUS, frFR } from "@clerk/localizations";
 import { ClerkProvider } from "@clerk/nextjs";
 import { NextIntlClientProvider, useMessages } from "next-intl";
 
@@ -34,6 +35,7 @@ export default function RootLayout({
   return (
     <ClerkProvider
       afterSignOutUrl="/"
+      localization={locale === "de" ? deDE : locale === "en" ? enUS : frFR}
       // TODO: adapt Clerk components to daisyUI theme
       // appearance={{
       //   elements: {

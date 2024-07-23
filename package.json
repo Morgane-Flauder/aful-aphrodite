@@ -10,6 +10,7 @@
     "check-updates": "npx npm-check-updates --interactive --format group"
   },
   "dependencies": {
+    "@clerk/localizations": "^2.4.8",
     "@clerk/nextjs": "^5.2.4",
     "@portabletext/react": "^3.1.0",
     "@portabletext/types": "^2.0.13",
