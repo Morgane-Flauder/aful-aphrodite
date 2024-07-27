@@ -5,10 +5,10 @@ import { Swap } from "react-daisyui";
 import { FiMoon, FiSun } from "rocketicons/fi";
 
 export default function ThemeSwitcher() {
-  const { theme, setTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
 
   const toggleTheme = () => {
-    const newTheme = theme === "night" ? "winter" : "night";
+    const newTheme = resolvedTheme === "dark" ? "light" : "dark";
     setTheme(newTheme);
   };
 

@@ -45,25 +45,23 @@ const config: Config = {
   ],
   daisyui: {
     themes: [
-      "light",
-      "dark",
       {
-        night: {
-          ...daisyuiThemes["night"],
-          ".img-shadow": {
-            "--tw-shadow-color": "#030712",
-            "--tw-shadow": "var(--tw-shadow-colored)",
-            "border-color": "#030712",
-          },
-        },
-      },
-      {
-        winter: {
+        light: {
           ...daisyuiThemes["winter"],
           ".img-shadow": {
             "--tw-shadow-color": "#9ca3af",
             "--tw-shadow": "var(--tw-shadow-colored)",
             "border-color": "#9ca3af",
+          },
+        },
+      },
+      {
+        dark: {
+          ...daisyuiThemes["night"],
+          ".img-shadow": {
+            "--tw-shadow-color": "#030712",
+            "--tw-shadow": "var(--tw-shadow-colored)",
+            "border-color": "#030712",
           },
         },
       },
