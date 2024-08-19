@@ -127,7 +127,7 @@ export default function Header() {
 }
 
 function UserManagement() {
-  const { theme } = useTheme();
+  const { resolvedTheme } = useTheme();
 
   return (
     <>
@@ -142,10 +142,12 @@ function UserManagement() {
         <div className="btn btn-ghost">
           <UserButton
             appearance={{
-              ...(theme === "night" && { baseTheme: dark }),
+              ...(resolvedTheme === "dark" && { baseTheme: dark }),
             }}
             userProfileProps={{
-              appearance: { ...(theme === "night" && { baseTheme: dark }) },
+              appearance: {
+                ...(resolvedTheme === "dark" && { baseTheme: dark }),
+              },
             }}
           />
         </div>

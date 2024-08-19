@@ -37,24 +37,42 @@ export default function RootLayout({
     <ClerkProvider
       afterSignOutUrl="/"
       localization={locale === "de" ? deDE : locale === "en" ? enUS : frFR}
-      // TODO: adapt Clerk components to daisyUI theme
-      appearance={
-        {
-          //variables: { colorPrimary: "red", colorBackground: "red" },
-          // elements: {
-          //   card: "bg-base-300",
-          //   userButtonPopoverMain: "bg-base-300",
-          //   headerTitle: "text-base-content",
-          //   headerSubtitle: "text-base-content",
-          //   button__google: "btn btn-neutral",
-          //   formFieldLabel: "text-base-content",
-          //   dividerText: "text-base-content",
-          //   dividerLine: "bg-base-content opacity-30",
-          //   formButtonPrimary: "btn btn-primary",
-          //   // formButtonPrimary: "bg-slate-500 hover:bg-slate-400 text-sm",
-          // },
-        }
-      }
+      appearance={{
+        elements: {
+          card: "bg-base-300",
+          userButtonPopoverMain: "bg-base-300",
+          headerTitle: "text-base-content",
+          headerSubtitle: "text-base-content",
+          button__google: "btn btn-neutral",
+          formFieldLabel: "text-base-content",
+          dividerText: "text-base-content",
+          dividerLine: "bg-base-content opacity-30",
+          formButtonPrimary: "btn btn-primary border-none btn-sm",
+          formButtonReset: "btn btn-ghost btn-sm",
+          scrollBox: "bg-base-300",
+          actionCard: "bg-base-200",
+          menuList: "bg-base-200",
+          page: "text-base-content",
+          navbar: {
+            background: "var(--fallback-b2,oklch(var(--b2)))",
+          },
+          userButtonPopoverFooter: {
+            "--tw-bg-opacity": 1,
+            background:
+              "var(--fallback-b2,oklch(var(--b2)/var(--tw-bg-opacity)))",
+          },
+          footer: {
+            "--tw-bg-opacity": 1,
+            background:
+              "var(--fallback-b2,oklch(var(--b2)/var(--tw-bg-opacity)))",
+          },
+          formFieldInput: {
+            "--tw-bg-opacity": 1,
+            background:
+              "var(--fallback-b2,oklch(var(--b2)/var(--tw-bg-opacity)))",
+          },
+        },
+      }}
     >
       <html lang={locale} suppressHydrationWarning>
         <body className={cn(inter.className)}>
