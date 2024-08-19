@@ -119,7 +119,12 @@ export const localeBlockContent = defineType({
       title: lang.title,
       name: lang.id,
       type: "array",
-      of: [{ type: "block" }, { type: "image" }, { type: "file" }],
+      of: [
+        { type: "block" },
+        { type: "image" },
+        { type: "file" },
+        { type: "fileLink" },
+      ],
       fieldset: lang.isDefault ? undefined : "translations",
       validation: lang.isDefault ? (Rule) => Rule.required() : undefined,
     }),

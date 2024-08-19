@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { PortableTextComponents } from "@portabletext/react";
 import {
-  getFile,
+  getFileAsset,
   SanityFileSource,
   SanityImageSource,
 } from "@sanity/asset-utils";
@@ -22,10 +22,22 @@ export const customPortableTextComponents: PortableTextComponents = {
       return <SanityImage sanityImageSource={value} />;
     },
     file: ({ value }: { value: SanityFileSource }) => {
-      const file = getFile(value, { projectId, dataset });
-      if (file.asset.extension === "pdf") {
-        return <AllPagesPDFViewer pdfUrl={file.asset.url} />;
+      const asset = getFileAsset(value, { projectId, dataset });
+      if (asset.extension === "pdf") {
+        return <AllPagesPDFViewer pdfUrl={asset.url} />;
       }
+    },
+    fileLink: ({
+      value,
+    }: {
+      value: { name: string; file: SanityFileSource };
+    }) => {
+      const asset = getFileAsset(value.file, { projectId, dataset });
+      return (
+        <Link href={asset.url} target="_blank" className="flex w-fit">
+          {value.name}
+        </Link>
+      );
     },
   },
   marks: {
