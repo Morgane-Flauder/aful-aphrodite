@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
   try {
     await clerkClient().invitations.createInvitation({
       emailAddress: email,
-      redirectUrl: `${request.nextUrl.origin}/inscription`,
+      redirectUrl: `${process.env.IS_PROD ? "https://aphrodite-aful.fr" : "https://clerk.aphrodite-aful.fr"}/inscription`,
       publicMetadata: {
         role: role,
       },
