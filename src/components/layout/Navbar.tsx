@@ -1,9 +1,9 @@
 "use client";
 
 import React, { forwardRef } from "react";
+import { useUser } from "@clerk/nextjs";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import queryString from "query-string";
 import { Loading } from "react-daisyui";
 
 import { NavigationItemInfo } from "@/sanity/queries/getCategoryInfos";
@@ -13,6 +13,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/src/components/ui/accordion";
+import { api } from "@/src/lib/api";
 import { Visibility } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 import { Link, usePathname } from "@/src/navigation";
@@ -39,13 +40,11 @@ type NavigationCategory = {
 
 type NavigationItem = NavigationLink | NavigationCategory;
 
-type NavbarProps = {
-  visibility: Visibility;
-};
-
-export default function Navbar({ visibility }: NavbarProps) {
+export default function Navbar() {
   const t = useTranslations("Navigation");
+  const tError = useTranslations("Error");
   const locale = useLocale();
+  const { isLoaded, user } = useUser();
 
   const initialNavigationItems: NavigationItem[] = [
     { title: t("news"), href: "/actualites", visibility: "tous" },
@@ -57,30 +56,29 @@ export default function Navbar({ visibility }: NavbarProps) {
     isPending,
     isError,
   } = useQuery({
-    queryKey: ["navigation", locale, visibility],
+    queryKey: ["navigation", locale, user],
     queryFn: async (): Promise<NavigationItemInfo[]> => {
-      const response = await fetch(
-        queryString.stringifyUrl(
+      return await api
+        .query(
           {
-            url: "/api/navigation",
-            query: {
-              locale: locale,
-              visibility: visibility,
-            },
+            locale,
+            visibility: user ? user.publicMetadata.role : "tous",
           },
-          { skipNull: true },
-        ),
-      );
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
-      const data = (await response.json()) as string;
-      return JSON.parse(data) as NavigationItemInfo[];
+          false,
+          true,
+        )
+        .get("/navigation")
+        .json((data: string) => JSON.parse(data) as NavigationItemInfo[]);
     },
+    enabled: isLoaded,
   });
 
-  if (isPending || isError) {
+  if (isPending) {
     return <Loading variant="dots" />;
+  }
+
+  if (isError) {
+    return <div className="text-sm text-error">{tError("loadingError")}</div>;
   }
 
   const allNavigationItems = initialNavigationItems.concat(

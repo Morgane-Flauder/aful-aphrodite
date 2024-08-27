@@ -18,7 +18,7 @@ export default async function LastArticles() {
 
   return (
     <div className="flex flex-col gap-10">
-      <SubTitle>{t("lastArticles")}</SubTitle>
+      <SubTitle className="sm:text-start">{t("lastArticles")}</SubTitle>
       <div className="block sm:hidden lg:block">
         <ArticleGrid articles={articles} />
       </div>

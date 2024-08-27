@@ -3,11 +3,10 @@ import { getTranslations } from "next-intl/server";
 
 import { getCategoryPageInfo } from "@/sanity/queries/getCategoryPageInfo";
 import { getStaticPage } from "@/sanity/queries/getStaticPage";
-import { CategoryPageInfo } from "@/src/app/[locale]/[...slug]/CategoryPageInfos";
-import ProtectedPage from "@/src/app/[locale]/[...slug]/ProtectedPage";
-import { StaticPage } from "@/src/app/[locale]/[...slug]/StaticPage";
-import Title from "@/src/components/ui/Title";
-import { redirect } from "@/src/navigation";
+import ErrorPage from "@/src/components/ui/ErrorPage";
+import CustomPortableText from "@/src/components/ui/portable-text/CustomPortableText";
+import ProtectedPage from "@/src/components/user-management/ProtectedPage";
+import { Link, redirect } from "@/src/navigation";
 
 type PageProps = {
   params: { slug: string[] };
@@ -29,8 +28,11 @@ export default async function Page({ params: { slug } }: PageProps) {
     }
 
     return (
-      <ProtectedPage visibility={staticPage.visibility}>
-        <StaticPage staticPage={staticPage} />
+      <ProtectedPage
+        title={staticPage.title}
+        visibility={staticPage.visibility}
+      >
+        <CustomPortableText blockContent={staticPage.blockContent} />
       </ProtectedPage>
     );
   }
@@ -38,7 +40,7 @@ export default async function Page({ params: { slug } }: PageProps) {
   const categoryPageInfo = await getCategoryPageInfo({ slug: slug[0] });
 
   if (!categoryPageInfo) {
-    return <Title className="text-error">{t("notFound")}</Title>;
+    return <ErrorPage errorMessage={t("notFound")} />;
   }
 
   if (slug.length > 1) {
@@ -46,8 +48,21 @@ export default async function Page({ params: { slug } }: PageProps) {
   }
 
   return (
-    <ProtectedPage visibility={categoryPageInfo.visibility}>
-      <CategoryPageInfo categoryPageInfo={categoryPageInfo} />
+    <ProtectedPage
+      title={categoryPageInfo.title}
+      visibility={categoryPageInfo.visibility}
+    >
+      <div className="flex flex-col gap-2">
+        {categoryPageInfo.staticPages.map((staticPage) => (
+          <Link
+            key={staticPage.slug}
+            href={`/${categoryPageInfo.slug}/${staticPage.slug}`}
+            className="link"
+          >
+            {staticPage.title}
+          </Link>
+        ))}
+      </div>
     </ProtectedPage>
   );
 }

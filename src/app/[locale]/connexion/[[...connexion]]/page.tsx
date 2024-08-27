@@ -2,14 +2,17 @@
 
 import { SignIn } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 
-export default function Page() {
+import Page from "@/src/components/ui/Page";
+
+export default function SignInPage() {
+  const t = useTranslations("UserManagement.signIn");
   const { resolvedTheme } = useTheme();
 
-  // TODO: button to request invitation
   return (
-    <div className="flex flex-col items-center gap-10 sm:gap-16">
+    <Page title={t("title")}>
       <SignIn
         appearance={{
           ...(resolvedTheme === "dark" && { baseTheme: dark }),
@@ -18,6 +21,6 @@ export default function Page() {
           },
         }}
       />
-    </div>
+    </Page>
   );
 }

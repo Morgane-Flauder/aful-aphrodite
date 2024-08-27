@@ -2,15 +2,14 @@ import React from "react";
 import { useTranslations } from "next-intl";
 
 import ContactInfo from "@/src/components/ContactInfo";
-import Title from "@/src/components/ui/Title";
+import Page from "@/src/components/ui/Page";
 
 export default function Contact() {
   const t = useTranslations("Contact");
 
   return (
-    <div className="flex flex-col items-center gap-20">
-      <Title>{t("title")}</Title>
+    <Page title={t("title")}>
       <ContactInfo />
-    </div>
+    </Page>
   );
 }

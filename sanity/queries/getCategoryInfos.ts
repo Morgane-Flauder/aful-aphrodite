@@ -21,8 +21,8 @@ export async function getCategoryInfos({
   const query = groq`*[_type == "menuCategory"
                                 && count(staticPages) > 0
                                 && (visibility == "tous"
-                                    ${visibility === "copropriétaire" || visibility === "comité" ? ` || visibility == "copropriétaire"` : ""}
-                                    ${visibility === "comité" ? ` || visibility == "comité"` : ""}
+                                    ${visibility === "copropriétaire" || visibility === "comité" || visibility === "admin" ? ` || visibility == "copropriétaire"` : ""}
+                                    ${visibility === "comité" || visibility === "admin" ? ` || visibility == "comité"` : ""}
                                     )
                               ]
   {

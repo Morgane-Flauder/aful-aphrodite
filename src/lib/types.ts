@@ -1,4 +1,4 @@
-export type Visibility = "tous" | "copropriétaire" | "comité";
+export type Visibility = "tous" | "copropriétaire" | "comité" | "admin";
 
 export type DaisyuiColors =
   | "neutral"

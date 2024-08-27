@@ -1,27 +1,22 @@
-import React from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm, type UseFormProps } from "react-hook-form";
+import type { ParseParams, ZodType } from "zod";
 
-export function useOutsideClick<Element extends HTMLElement>(
-  callback: () => void,
-) {
-  const ref = React.useRef<Element>(null);
+type Props<TSchema extends ZodType> = Omit<
+  UseFormProps<TSchema["_input"]>,
+  "resolver"
+> & {
+  schema: TSchema;
+  schemaOptions?: Partial<ParseParams>;
+};
 
-  React.useEffect(() => {
-    const handleClick = (event: MouseEvent) => {
-      if (
-        ref.current &&
-        event.target instanceof Node &&
-        !ref.current.contains(event.target)
-      ) {
-        callback();
-      }
-    };
-
-    document.addEventListener("click", handleClick);
-
-    return () => {
-      document.removeEventListener("click", handleClick);
-    };
-  }, [ref, callback]);
-
-  return ref;
+export function useZodForm<TSchema extends ZodType>({
+  schema,
+  schemaOptions,
+  ...props
+}: Props<TSchema>) {
+  return useForm<TSchema["_input"]>({
+    ...props,
+    resolver: zodResolver(schema, schemaOptions),
+  });
 }
