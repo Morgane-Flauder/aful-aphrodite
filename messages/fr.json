@@ -21,11 +21,70 @@
     "seeAll": "Tout voir"
   },
   "Error": {
+    "title": "Erreur",
     "notFound": "Cette page n'existe pas",
     "unauthorizedCoowner": "Réservé aux copropriétaires",
-    "unauthorizedCommittee": "Réservé au comité AFUL"
+    "unauthorizedCommittee": "Réservé au comité AFUL",
+    "unauthorizedAdmin": "Réservé aux administrateurs",
+    "loadingError": "Erreur de chargement"
   },
   "UserManagement": {
-    "signIn": "Connexion"
+    "role": {
+      "coowner": "Copropriétaire",
+      "committee": "Comité"
+    },
+    "signIn": {"title":  "Connexion"},
+    "signUp": {
+      "title": "Inscription",
+      "errorNoInvitation": "Vous devez avoir une invitation pour vous inscrire sur ce site"
+    },
+    "invitation": {
+      "title": "Invitations",
+      "status": {
+        "accepted": {"text": "Acceptée", "emoji": "✅"},
+        "pending": {"text": "En attente", "emoji": "⏳"},
+        "revoked": {"text": "Annulée", "emoji": "❌"}
+      },
+      "form": {
+        "title": "Envoyer une invitation",
+        "fields": {
+          "email": {
+            "title": "Email"
+          },
+          "role": {
+            "title": "Rôle",
+            "coowner": "Copropriétaire",
+            "committee": "Comité"
+          }
+        },
+        "button": {
+          "sendInvitation": "Envoyer une invitation"
+        },
+        "clerkApiError": {
+          "duplicate_record": "Erreur : une invitation a déjà été envoyée à {email}"
+        },
+        "invitationSentSuccessfully": "Invitation envoyée ! ✅"
+      },
+      "list": {
+        "title": "Toutes les invitations",
+        "table": {
+          "email": "Email",
+          "role": "Rôle",
+          "status": "Statut",
+          "sendDate": "Date d'envoi",
+          "actions": {
+            "title": "Actions",
+            "resend": "Renvoyer",
+            "cancel": "Annuler"
+          }
+        }
+      }
+    }
+  },
+  "Validation": {
+    "required": "Champs requis",
+    "email": {
+      "valid": "Email invalide"
+    }
   }
 }

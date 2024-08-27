@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { getArticles } from "@/sanity/queries/getArticles";
 import ArticleGrid from "@/src/components/blog/ArticleGrid";
-import Title from "@/src/components/ui/Title";
+import Page from "@/src/components/ui/Page";
 
 export default async function Blog() {
   const t = await getTranslations("Blog");
@@ -10,9 +10,8 @@ export default async function Blog() {
   const articles = await getArticles();
 
   return (
-    <div className="flex flex-col items-center gap-10 sm:gap-16">
-      <Title>{t("title")}</Title>
+    <Page title={t("title")}>
       <ArticleGrid articles={articles} />
-    </div>
+    </Page>
   );
 }

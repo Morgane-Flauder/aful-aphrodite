@@ -15,7 +15,7 @@ import { schema } from "./sanity/schema";
 export default defineConfig([
   {
     title: "Aphrodite Admin Production",
-    basePath: "/admin",
+    basePath: "/admin/production",
     projectId,
     dataset: "production",
     name: "production-workspace",
@@ -31,7 +31,7 @@ export default defineConfig([
   },
   {
     title: "Aphrodite Admin Staging",
-    basePath: "/staging",
+    basePath: "/admin/staging",
     projectId,
     dataset: "staging",
     name: "staging-workspace",

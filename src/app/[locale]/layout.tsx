@@ -47,29 +47,19 @@ export default function RootLayout({
           formFieldLabel: "text-base-content",
           dividerText: "text-base-content",
           dividerLine: "bg-base-content opacity-30",
-          formButtonPrimary: "btn btn-primary border-none btn-sm",
-          formButtonReset: "btn btn-ghost btn-sm",
           scrollBox: "bg-base-300",
           actionCard: "bg-base-200",
           menuList: "bg-base-200",
           page: "text-base-content",
+          formFieldInput: "bg-base-100",
           navbar: {
             background: "var(--fallback-b2,oklch(var(--b2)))",
           },
           userButtonPopoverFooter: {
-            "--tw-bg-opacity": 1,
-            background:
-              "var(--fallback-b2,oklch(var(--b2)/var(--tw-bg-opacity)))",
+            background: "var(--fallback-b2,oklch(var(--b2)))",
           },
           footer: {
-            "--tw-bg-opacity": 1,
-            background:
-              "var(--fallback-b2,oklch(var(--b2)/var(--tw-bg-opacity)))",
-          },
-          formFieldInput: {
-            "--tw-bg-opacity": 1,
-            background:
-              "var(--fallback-b2,oklch(var(--b2)/var(--tw-bg-opacity)))",
+            background: "var(--fallback-b2,oklch(var(--b2)))",
           },
         },
       }}
@@ -81,7 +71,7 @@ export default function RootLayout({
               <ThemeProvider themes={["dark", "light"]}>
                 <Header />
                 <main className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-24 md:pt-32">
-                  <div className="w-full max-w-screen-xl px-5 py-8 sm:px-8 sm:py-16">
+                  <div className="flex w-full max-w-screen-xl flex-col items-center px-5 py-8 sm:px-8 sm:py-16">
                     {children}
                   </div>
                   <Footer />

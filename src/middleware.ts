@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server";
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import createMiddleware from "next-intl/middleware";
 
@@ -10,14 +11,11 @@ const intlMiddleware = createMiddleware({
   defaultLocale,
 });
 
-const isProtectedRoute = createRouteMatcher([
-  "/:locale/historique(.*)",
-  "/:locale/comite-aful(.*)",
-]);
+const isApiRoute = createRouteMatcher(["/api/(.*)"]);
 
 export default clerkMiddleware((auth, req) => {
-  if (!auth().userId && isProtectedRoute(req)) {
-    return auth().redirectToSignIn();
+  if (isApiRoute(req)) {
+    return NextResponse.next();
   }
 
   return intlMiddleware(req);
@@ -26,7 +24,9 @@ export default clerkMiddleware((auth, req) => {
 export const config = {
   // Match only internationalized pathnames
   matcher: [
-    "/((?!api|_next|_vercel|admin|staging|.*\\..*).*)",
+    "/",
+    "/((?!_next|_vercel|admin|staging|.*\\..*).*)",
     "/(en|fr|de)/:path*",
+    "/api/(.*)",
   ],
 };

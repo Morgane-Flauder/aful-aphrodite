@@ -1,9 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { getArticle } from "@/sanity/queries/getArticle";
+import ErrorPage from "@/src/components/ui/ErrorPage";
+import Page from "@/src/components/ui/Page";
 import CustomPortableText from "@/src/components/ui/portable-text/CustomPortableText";
 import SanityImage from "@/src/components/ui/SanityImage";
-import Title from "@/src/components/ui/Title";
 import { formatArticleDate } from "@/src/lib/utils";
 
 type BlogArticleProps = {
@@ -18,13 +19,11 @@ export default async function BlogArticle({
   const article = await getArticle({ slug });
 
   if (!article) {
-    return <Title className="text-error">{t("NotFound")}</Title>;
+    return <ErrorPage errorMessage={t("NotFound")} />;
   }
 
   return (
-    <div className="flex flex-col items-center gap-10 sm:gap-16">
-      <Title>{article.title}</Title>
-
+    <Page title={article.title}>
       <div className="flex w-full max-w-screen-md flex-col gap-10">
         <div className="text-sm">
           {formatArticleDate({ date: article.date, locale })}
@@ -33,6 +32,6 @@ export default async function BlogArticle({
       </div>
 
       <CustomPortableText blockContent={article.blockContent} />
-    </div>
+    </Page>
   );
 }

@@ -21,11 +21,70 @@
     "seeAll": "See all"
   },
   "Error": {
+    "title": "Error",
     "notFound": "Page not found",
     "unauthorizedCoowner": "Only for co-owners",
-    "unauthorizedCommittee": "Only for AFUL committee"
+    "unauthorizedCommittee": "Only for AFUL committee",
+    "unauthorizedAdmin": "Only for admins",
+    "loadingError": "Loading error"
   },
   "UserManagement": {
-    "signIn": "Sign in"
+    "role": {
+      "coowner": "Coowner",
+      "committee": "Committee"
+    },
+    "signIn": {"title":  "Sign in"},
+    "signUp": {
+      "title": "Sign up",
+      "errorNoInvitation": "You need an invitation to sign up for this application"
+    },
+    "invitation": {
+      "title": "Invitation",
+      "status": {
+        "accepted": {"text": "Accepted", "emoji": "✅"},
+        "pending": {"text": "Pending", "emoji": "⏳"},
+        "revoked": {"text": "Revoked", "emoji": "❌"}
+      },
+      "form": {
+        "title": "Send an invitation",
+        "fields": {
+          "email": {
+            "title": "Email"
+          },
+          "role": {
+            "title": "Role",
+            "coowner": "Coowner",
+            "committee": "Committee"
+          }
+        },
+        "button": {
+          "sendInvitation": "Send invitation"
+        },
+        "clerkApiError": {
+          "duplicate_record": "Error: invitation already sent to {email}"
+        },
+        "invitationSentSuccessfully": "Invitation sent! ✅"
+      },
+      "list": {
+        "title": "All invitations",
+        "table": {
+          "email": "Email",
+          "role": "Role",
+          "status": "Status",
+          "sendDate": "Send date",
+          "actions": {
+            "title": "Actions",
+            "resend": "Resend",
+            "cancel": "Cancel"
+          }
+        }
+      }
+    }
+  },
+  "validation": {
+    "required": "Required",
+    "email": {
+      "valid": "Invalid email"
+    }
   }
 }
