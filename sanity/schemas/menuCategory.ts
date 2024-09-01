@@ -17,6 +17,7 @@ export default defineType({
       name: "visibility",
       title: "Visibilité",
       type: "string",
+      initialValue: "all",
       options: {
         list: [
           { title: "Tous", value: "all" },
@@ -26,6 +27,7 @@ export default defineType({
         ],
         layout: "radio",
       },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "staticPages",
