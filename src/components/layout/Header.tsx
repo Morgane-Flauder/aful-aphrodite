@@ -17,6 +17,7 @@ import BurgerMenu from "@/src/components/layout/BurgerMenu";
 import LocaleSwitcher from "@/src/components/layout/LocaleSwitcher";
 import Navbar from "@/src/components/layout/Navbar";
 import ThemeSwitcher from "@/src/components/layout/ThemeSwitcher";
+import { getRole } from "@/src/lib/roles";
 import { cn } from "@/src/lib/utils";
 import { Link, usePathname } from "@/src/navigation";
 
@@ -120,7 +121,10 @@ function UserManagement() {
     return <Loading variant="dots" />;
   }
 
-  const role = user ? user.publicMetadata.role : "tous";
+  const role =
+    user && user.publicMetadata.role
+      ? getRole(user.publicMetadata.role)
+      : "all";
 
   return (
     <>

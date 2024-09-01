@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 
 import { getCategoryInfos } from "@/sanity/queries/getCategoryInfos";
-import { Visibility } from "@/src/lib/types";
+import { Role } from "@/src/lib/types";
 
 export async function GET(request: NextRequest) {
   const URLSearchParams = request.nextUrl.searchParams;
@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
 
   const res = await getCategoryInfos({
     locale: locale ?? "fr",
-    visibility: (visibility ?? "tous") as Visibility,
+    visibility: (visibility ?? "all") as Role,
   });
 
   return Response.json(JSON.stringify(res));

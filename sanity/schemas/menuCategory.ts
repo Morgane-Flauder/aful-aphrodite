@@ -18,7 +18,12 @@ export default defineType({
       title: "Visibilité",
       type: "string",
       options: {
-        list: ["tous", "copropriétaire", "comité"],
+        list: [
+          { title: "Tous", value: "all" },
+          { title: "Copropriétaire", value: "coowner" },
+          { title: "Délégué", value: "representative" },
+          { title: "Comité", value: "committee" },
+        ],
         layout: "radio",
       },
     }),

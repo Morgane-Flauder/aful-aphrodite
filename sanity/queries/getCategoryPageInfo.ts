@@ -3,11 +3,11 @@ import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
 import { getLocalizedField, getVisibility } from "@/sanity/queries/groqUtils";
-import { Visibility } from "@/src/lib/types";
+import { Role } from "@/src/lib/types";
 
 export type CategoryPageInfo = {
   title: string;
-  visibility: Visibility;
+  visibility: Role;
   slug: string;
   staticPages: {
     title: string;

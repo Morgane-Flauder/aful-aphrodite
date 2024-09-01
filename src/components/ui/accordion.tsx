@@ -4,7 +4,7 @@ import * as React from "react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDown } from "lucide-react";
 
-import { DaisyuiColors } from "@/src/lib/types";
+import { DaisyuiColor } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 
 const Accordion = React.forwardRef<
@@ -26,7 +26,7 @@ AccordionItem.displayName = "AccordionItem";
 const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> & {
-    color?: DaisyuiColors;
+    color?: DaisyuiColor;
     selected?: boolean;
   }
 >(({ className, color, selected, children, ...props }, ref) => (

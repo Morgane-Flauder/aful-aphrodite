@@ -4,7 +4,7 @@ import { auth, clerkClient } from "@clerk/nextjs/server";
 import { ClerkAPIResponseError } from "@clerk/shared";
 import { z } from "zod";
 
-import { isAdmin } from "@/src/lib/roles";
+import { getRole, hasAccess } from "@/src/lib/roles";
 
 const payload = z.object({
   invitationId: z.string(),
@@ -16,7 +16,12 @@ export async function POST(request: NextRequest) {
   // If there is no signed in user, this will return a 404 error
   authObject.protect();
 
-  if (!isAdmin(authObject)) {
+  if (
+    !hasAccess({
+      role: getRole(authObject.sessionClaims?.metadata.role),
+      visibility: "admin",
+    })
+  ) {
     return new NextResponse("Unauthorized", { status: 401 });
   }
 
