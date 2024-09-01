@@ -20,6 +20,7 @@ import SubTitle from "@/src/components/ui/SubTitle";
 import { api } from "@/src/lib/api";
 import { useZodForm } from "@/src/lib/hooks";
 import { cn } from "@/src/lib/utils";
+import { useRouter } from "@/src/navigation";
 
 const schema = z.object({
   email: z
@@ -33,6 +34,7 @@ const schema = z.object({
 
 export default function InvitationForm() {
   const t = useTranslations("UserManagement.invitation.form");
+  const router = useRouter();
 
   const form = useZodForm({
     schema,
@@ -46,10 +48,11 @@ export default function InvitationForm() {
     mutationFn: ({ formData }: { formData: z.infer<typeof schema> }) => {
       return api.post({ ...formData }, "/invitation/invite").res();
     },
+    onSuccess: () => router.refresh(),
   });
 
   const onSubmitForm = form.handleSubmit((props) => {
-    form.reset();
+    form.resetField("email");
     inviteMutation.mutate({ formData: props });
   });
 
