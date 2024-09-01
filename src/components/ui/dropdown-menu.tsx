@@ -4,7 +4,7 @@ import * as React from "react";
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronDown, ChevronRight, Circle } from "lucide-react";
 
-import { DaisyuiColors, DaisyuiSizes } from "@/src/lib/types";
+import { DaisyuiColor, DaisyuiSize } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
@@ -20,8 +20,8 @@ const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
 const DropdownMenuTrigger = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger> & {
-    color?: DaisyuiColors;
-    size?: DaisyuiSizes;
+    color?: DaisyuiColor;
+    size?: DaisyuiSize;
     selected?: boolean;
   }
 >(({ className, color, size, selected, children, ...props }, ref) => (

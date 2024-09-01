@@ -4,12 +4,12 @@ import { getTranslations } from "next-intl/server";
 import ErrorPage from "@/src/components/ui/ErrorPage";
 import Page from "@/src/components/ui/Page";
 import SignInButton from "@/src/components/user-management/SignInButton";
-import { isAdmin, isCommitte, isCoowner } from "@/src/lib/roles";
-import { Visibility } from "@/src/lib/types";
+import { getRole, hasAccess } from "@/src/lib/roles";
+import { Role } from "@/src/lib/types";
 
 type ProtectedPageProps = {
   title?: string;
-  visibility: Visibility;
+  visibility: Role;
   children: React.ReactNode;
 } & React.HTMLAttributes<HTMLDivElement>;
 
@@ -22,25 +22,14 @@ export default async function ProtectedPage({
   const t = await getTranslations("Error");
   const authObject = auth();
 
-  if (visibility === "copropriétaire" && !isCoowner(authObject)) {
+  if (
+    !hasAccess({
+      role: getRole(authObject.sessionClaims?.metadata.role),
+      visibility,
+    })
+  ) {
     return (
-      <ErrorPage errorMessage={t("unauthorizedCoowner")} {...props}>
-        {!authObject.userId && <SignInButton />}
-      </ErrorPage>
-    );
-  }
-
-  if (visibility === "comité" && !isCommitte(authObject)) {
-    return (
-      <ErrorPage errorMessage={t("unauthorizedCommittee")} {...props}>
-        {!authObject.userId && <SignInButton />}
-      </ErrorPage>
-    );
-  }
-
-  if (visibility === "admin" && !isAdmin(authObject)) {
-    return (
-      <ErrorPage errorMessage={t("unauthorizedAdmin")} {...props}>
+      <ErrorPage errorMessage={t(`unauthorized_${visibility}`)} {...props}>
         {!authObject.userId && <SignInButton />}
       </ErrorPage>
     );

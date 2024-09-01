@@ -7,14 +7,15 @@ import { Button, Loading } from "react-daisyui";
 import { FiCheck, FiRepeat, FiX, FiXCircle } from "rocketicons/fi";
 
 import { api } from "@/src/lib/api";
-import { Visibility } from "@/src/lib/types";
+import { roleColor } from "@/src/lib/constants";
+import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 import { useRouter } from "@/src/navigation";
 
 type Invitation = {
   id: string;
   emailAddress: string;
-  publicMetadata: { role?: Visibility };
+  publicMetadata: { role?: Role };
   createdAt: number;
   updatedAt: number;
   status: "pending" | "accepted" | "revoked";
@@ -92,10 +93,6 @@ function Invitation({ invitation }: InvitationProps) {
   const t = useTranslations("UserManagement");
 
   const createdAt = new Date(invitation.createdAt);
-  const role =
-    invitation.publicMetadata.role === "copropriétaire"
-      ? "coowner"
-      : "committee";
 
   return (
     <div className="grid grid-cols-8 gap-1 sm:grid-cols-7 sm:gap-2">
@@ -105,17 +102,17 @@ function Invitation({ invitation }: InvitationProps) {
       <div
         className={cn(
           "badge my-auto hidden sm:flex",
-          role === "coowner" && "badge-primary",
-          role === "committee" && "badge-secondary",
+          invitation.publicMetadata.role &&
+            `badge-${roleColor[invitation.publicMetadata.role]}`,
         )}
       >
         <div
           className={cn(
-            role === "coowner" && "text-primary-content",
-            role === "committee" && "text-secondary-content",
+            invitation.publicMetadata.role &&
+              `text-${roleColor[invitation.publicMetadata.role]}-content`,
           )}
         >
-          {t(`role.${role}`)}
+          {t(`role.${invitation.publicMetadata.role}`)}
         </div>
       </div>
       <div

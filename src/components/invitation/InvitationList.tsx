@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import Invitations from "@/src/components/invitation/Invitations";
 import SubTitle from "@/src/components/ui/SubTitle";
-import { Visibility } from "@/src/lib/types";
+import { getRole } from "@/src/lib/roles";
 
 export default async function InvitationList() {
   const t = await getTranslations("UserManagement.invitation.list");
@@ -20,8 +20,8 @@ export default async function InvitationList() {
         status: clerkInvitation.status as "pending" | "accepted" | "revoked",
         publicMetadata: {
           role: clerkInvitation.publicMetadata
-            ? (clerkInvitation.publicMetadata["role"] as Visibility)
-            : "copropriétaire",
+            ? getRole(clerkInvitation.publicMetadata["role"] as string)
+            : "all",
         },
       };
     },

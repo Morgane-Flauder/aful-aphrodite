@@ -1,6 +1,10 @@
-export type Visibility = "tous" | "copropriétaire" | "comité" | "admin";
+import { roleName } from "@/src/lib/constants";
 
-export type DaisyuiColors =
+export type Role = keyof typeof roleName;
+
+export type RoleNames = (typeof roleName)[keyof typeof roleName];
+
+export type DaisyuiColor =
   | "neutral"
   | "primary"
   | "secondary"
@@ -11,4 +15,4 @@ export type DaisyuiColors =
   | "warning"
   | "error";
 
-export type DaisyuiSizes = "xs" | "sm" | "md" | "lg" | "xl";
+export type DaisyuiSize = "xs" | "sm" | "md" | "lg" | "xl";

@@ -14,7 +14,9 @@ import {
   AccordionTrigger,
 } from "@/src/components/ui/accordion";
 import { api } from "@/src/lib/api";
-import { Visibility } from "@/src/lib/types";
+import { roleColor } from "@/src/lib/constants";
+import { getRole } from "@/src/lib/roles";
+import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 import { Link, usePathname } from "@/src/navigation";
 
@@ -28,12 +30,12 @@ import {
 type NavigationLink = {
   title: string;
   href: string;
-  visibility: Visibility;
+  visibility: Role;
 };
 
 type NavigationCategory = {
   title: string;
-  visibility: Visibility;
+  visibility: Role;
   slug: string;
   links: NavigationLink[];
 };
@@ -47,8 +49,8 @@ export default function Navbar() {
   const { isLoaded, user } = useUser();
 
   const initialNavigationItems: NavigationItem[] = [
-    { title: t("news"), href: "/actualites", visibility: "tous" },
-    { title: t("contact"), href: "/contact", visibility: "tous" },
+    { title: t("news"), href: "/actualites", visibility: "all" },
+    { title: t("contact"), href: "/contact", visibility: "all" },
   ];
 
   const {
@@ -62,7 +64,10 @@ export default function Navbar() {
         .query(
           {
             locale,
-            visibility: user ? user.publicMetadata.role : "tous",
+            visibility:
+              user && user.publicMetadata.role
+                ? getRole(user.publicMetadata.role)
+                : "all",
           },
           false,
           true,
@@ -99,13 +104,11 @@ export default function Navbar() {
   );
 
   const navigationItemsGeneral = allNavigationItems.filter(
-    (menuItem) => menuItem.visibility === "tous",
+    (menuItem) => menuItem.visibility === "all",
   );
 
   const navigationItemsLoggedIn = allNavigationItems.filter(
-    (menuItem) =>
-      menuItem.visibility === "copropriétaire" ||
-      menuItem.visibility === "comité",
+    (menuItem) => menuItem.visibility !== "all",
   );
 
   return (
@@ -141,7 +144,7 @@ function NavigationElement({ navigationItem }: NavigationElementProps) {
         <div className="hidden md:flex">
           <DropdownMenu>
             <DropdownMenuTrigger
-              color={getColorFromVisibility(navigationItem.visibility)}
+              color={roleColor[navigationItem.visibility]}
               selected={pathname.startsWith(`/${navigationItem.slug}`)}
             >
               {navigationItem.title}
@@ -162,7 +165,7 @@ function NavigationElement({ navigationItem }: NavigationElementProps) {
           <Accordion type="single" collapsible className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger
-                color={getColorFromVisibility(navigationItem.visibility)}
+                color={roleColor[navigationItem.visibility]}
                 selected={pathname.startsWith(`/${navigationItem.slug}`)}
               >
                 {navigationItem.title}
@@ -187,7 +190,7 @@ function NavigationElement({ navigationItem }: NavigationElementProps) {
 
 type MenuLinkProps = {
   navigationLink: NavigationLink;
-  visibility?: Visibility;
+  visibility?: Role;
   className?: string;
 };
 
@@ -203,7 +206,7 @@ const MenuLink = forwardRef<
       {...props}
       className={cn(
         "btn btn-sm flex items-center justify-start text-base font-normal md:text-sm lg:text-base",
-        visibility ? `btn-${getColorFromVisibility(visibility)}` : "btn-ghost",
+        visibility ? `btn-${roleColor[visibility]}` : "btn-ghost",
         pathname === navigationLink.href
           ? "outline outline-1 outline-offset-2 hover:outline-1"
           : "hover:outline-none",
@@ -216,11 +219,3 @@ const MenuLink = forwardRef<
   );
 });
 MenuLink.displayName = "MenuLink";
-
-function getColorFromVisibility(visibility?: Visibility) {
-  return visibility === "copropriétaire"
-    ? "primary"
-    : visibility === "comité"
-      ? "secondary"
-      : "ghost";
-}

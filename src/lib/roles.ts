@@ -1,32 +1,27 @@
-import { ClerkMiddlewareAuthObject } from "@clerk/nextjs/server";
+import { roleName as roleNameDict, roleVisibility } from "@/src/lib/constants";
+import { Role } from "@/src/lib/types";
 
-import { Visibility } from "@/src/lib/types";
+export function getRole(roleName?: string) {
+  return roleName
+    ? (Object.fromEntries(
+        Object.entries(roleNameDict).map(([role, roleName]) => [
+          roleName,
+          role,
+        ]),
+      )[roleName] as Role)
+    : "all";
+}
 
-export function checkRole({
-  authObject,
+export function hasAccess({
   role,
+  visibility,
 }: {
-  authObject: ClerkMiddlewareAuthObject;
-  role: Visibility;
+  role: Role;
+  visibility: Role;
 }) {
-  return authObject.sessionClaims?.metadata.role === role;
-}
-
-export function isAdmin(authObject: ClerkMiddlewareAuthObject) {
-  return checkRole({ authObject, role: "admin" });
-}
-
-export function isCommitte(authObject: ClerkMiddlewareAuthObject) {
-  return (
-    checkRole({ authObject, role: "admin" }) ||
-    checkRole({ authObject, role: "comité" })
-  );
-}
-
-export function isCoowner(authObject: ClerkMiddlewareAuthObject) {
-  return (
-    checkRole({ authObject, role: "admin" }) ||
-    checkRole({ authObject, role: "comité" }) ||
-    checkRole({ authObject, role: "copropriétaire" })
-  );
+  // Everyone can access pages with visibility "all"
+  if (visibility === "all") {
+    return true;
+  }
+  return roleVisibility[role].includes(visibility);
 }

@@ -15,7 +15,7 @@ export function getLocalizedField({
 
 export function getVisibility(): string {
   return `select(
-      visibility == null => "tous",
+      visibility == null => "all",
       visibility
       )`;
 }

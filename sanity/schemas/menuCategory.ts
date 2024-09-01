@@ -17,10 +17,17 @@ export default defineType({
       name: "visibility",
       title: "Visibilité",
       type: "string",
+      initialValue: "all",
       options: {
-        list: ["tous", "copropriétaire", "comité"],
+        list: [
+          { title: "Tous", value: "all" },
+          { title: "Copropriétaire", value: "coowner" },
+          { title: "Délégué", value: "representative" },
+          { title: "Comité", value: "committee" },
+        ],
         layout: "radio",
       },
+      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "staticPages",

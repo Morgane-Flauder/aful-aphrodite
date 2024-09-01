@@ -3,26 +3,26 @@ import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
 import { getLocalizedField, getVisibility } from "@/sanity/queries/groqUtils";
-import { Visibility } from "@/src/lib/types";
+import { roleVisibility } from "@/src/lib/constants";
+import { Role } from "@/src/lib/types";
 
 export type NavigationItemInfo = {
   title: string;
   slug: string;
-  visibility: Visibility;
+  visibility: Role;
   staticPages: { title: string; slug: string }[];
 };
 
 export async function getCategoryInfos({
   locale,
   visibility,
-}: { locale?: string; visibility?: Visibility } = {}) {
+}: { locale?: string; visibility?: Role } = {}) {
   const currentLocale = locale ? locale : await getLocale();
 
   const query = groq`*[_type == "menuCategory"
                                 && count(staticPages) > 0
-                                && (visibility == "tous"
-                                    ${visibility === "copropriétaire" || visibility === "comité" || visibility === "admin" ? ` || visibility == "copropriétaire"` : ""}
-                                    ${visibility === "comité" || visibility === "admin" ? ` || visibility == "comité"` : ""}
+                                && (visibility == "all"
+                                    ${visibility && visibility !== "all" ? roleVisibility[visibility].map((role) => ` || visibility == "${role}"`).join("") : ""}
                                     )
                               ]
   {

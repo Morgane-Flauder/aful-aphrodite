@@ -19,15 +19,18 @@ import { RadioGroup, RadioGroupItem } from "@/src/components/ui/radio-group";
 import SubTitle from "@/src/components/ui/SubTitle";
 import { api } from "@/src/lib/api";
 import { useZodForm } from "@/src/lib/hooks";
+import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 import { useRouter } from "@/src/navigation";
+
+const availableRoles: Role[] = ["coowner", "representative", "committee"];
 
 const schema = z.object({
   email: z
     .string()
     .min(1, { message: "required" })
     .email({ message: "email.valid" }),
-  role: z.enum(["copropriétaire", "comité"], {
+  role: z.enum(availableRoles as [string, ...string[]], {
     required_error: "required",
   }),
 });
@@ -40,7 +43,7 @@ export default function InvitationForm() {
     schema,
     defaultValues: {
       email: "",
-      role: "copropriétaire",
+      role: "coowner",
     },
   });
 
@@ -87,22 +90,21 @@ export default function InvitationForm() {
                     defaultValue={field.value}
                     className="flex flex-col space-y-1"
                   >
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <RadioGroupItem value="copropriétaire" />
-                      </FormControl>
-                      <FormLabel className="font-normal">
-                        {t("fields.role.coowner")}
-                      </FormLabel>
-                    </FormItem>
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <RadioGroupItem value="comité" />
-                      </FormControl>
-                      <FormLabel className="font-normal">
-                        {t("fields.role.committee")}
-                      </FormLabel>
-                    </FormItem>
+                    {availableRoles.map((role) => {
+                      return (
+                        <FormItem
+                          key={role}
+                          className="flex items-center space-x-3 space-y-0"
+                        >
+                          <FormControl>
+                            <RadioGroupItem value={role} />
+                          </FormControl>
+                          <FormLabel className="font-normal">
+                            {t(`fields.role.${role}`)}
+                          </FormLabel>
+                        </FormItem>
+                      );
+                    })}
                   </RadioGroup>
                 </FormControl>
                 <FormMessage />

@@ -3,7 +3,7 @@ import { getLocale } from "next-intl/server";
 import { groq } from "next-sanity";
 
 import { client } from "@/sanity/lib/client";
-import { Visibility } from "@/src/lib/types";
+import { Role } from "@/src/lib/types";
 
 import { getLocalizedField, getVisibility } from "./groqUtils";
 
@@ -11,7 +11,7 @@ export type StaticPage = {
   title: string;
   blockContent: PortableTextBlock[];
   menuCategorySlug?: string;
-  visibility: Visibility;
+  visibility: Role;
 };
 
 export async function getStaticPage({ slug }: { slug: string }) {
