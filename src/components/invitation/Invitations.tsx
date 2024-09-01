@@ -231,6 +231,7 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
             size="xs"
             startIcon={<FiXCircle className="icon-sm icon-success" />}
             onClick={() => inviteMutation.reset()}
+            className="btn-link"
           />
         </div>
       )}

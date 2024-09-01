@@ -134,6 +134,7 @@ export default function InvitationForm() {
           <Button
             startIcon={<FiXCircle className="icon-success" />}
             onClick={() => inviteMutation.reset()}
+            className="btn-link"
           />
         </div>
       )}
