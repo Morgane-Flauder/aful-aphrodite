@@ -24,7 +24,7 @@
     "title": "Error",
     "notFound": "Page not found",
     "unauthorized_coowner": "Only for co-owners",
-    "unauthorized_representative": "Only for representatives",
+    "unauthorized_delegate": "Only for delegates",
     "unauthorized_committee": "Only for AFUL committee",
     "unauthorized_admin": "Only for admins",
     "loadingError": "Loading error"
@@ -32,7 +32,7 @@
   "UserManagement": {
     "role": {
       "coowner": "Coowner",
-      "representative": "Representative",
+      "delegate": "Delegate",
       "committee": "Committee"
     },
     "signIn": {"title":  "Sign in"},
@@ -56,7 +56,7 @@
           "role": {
             "title": "Role",
             "coowner": "Coowner",
-            "representative": "Representative",
+            "delegate": "Delegate",
             "committee": "Committee"
           }
         },
