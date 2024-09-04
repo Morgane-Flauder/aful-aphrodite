@@ -24,7 +24,7 @@
     "title": "Erreur",
     "notFound": "Cette page n'existe pas",
     "unauthorized_coowner": "Réservé aux copropriétaires",
-    "unauthorized_representative": "Réservé aux délégués",
+    "unauthorized_delegate": "Réservé aux délégués",
     "unauthorized_committee": "Réservé au comité AFUL",
     "unauthorized_admin": "Réservé aux administrateurs",
     "loadingError": "Erreur de chargement"
@@ -32,8 +32,9 @@
   "UserManagement": {
     "role": {
       "coowner": "Copropriétaire",
-      "representative": "Délégué",
-      "committee": "Comité"
+      "delegate": "Délégué",
+      "committee": "Comité",
+      "test": "test"
     },
     "signIn": {"title":  "Connexion"},
     "signUp": {
@@ -56,8 +57,9 @@
           "role": {
             "title": "Rôle",
             "coowner": "Copropriétaire",
-            "representative": "Délégué",
-            "committee": "Comité"
+            "delegate": "Délégué",
+            "committee": "Comité",
+            "test":"test"
           }
         },
         "button": {

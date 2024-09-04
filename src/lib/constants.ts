@@ -13,7 +13,7 @@ export const SM_SCREEN_WIDTH = Number(
 export const roleName = {
   admin: "admin",
   committee: "comité",
-  representative: "délégué",
+  delegate: "délégué",
   coowner: "copropriétaire",
   all: "tous",
 };
@@ -21,16 +21,16 @@ export const roleName = {
 export const roleColor: Record<Role, DaisyuiColor> = {
   admin: "error",
   committee: "secondary",
-  representative: "accent",
+  delegate: "accent",
   coowner: "primary",
   all: "ghost",
 };
 
 // Key = role, value = list of what protected pages this role can access
 export const roleVisibility: Record<Role, Role[]> = {
-  admin: ["coowner", "representative", "committee", "admin"], // admins can access everything
-  committee: ["coowner", "representative", "committee"], // committee members can access everything except admin pages
-  representative: ["coowner", "representative"], // representatives can access representative and coowner pages
+  admin: ["coowner", "delegate", "committee", "admin"], // admins can access everything
+  committee: ["coowner", "delegate", "committee"], // committee members can access everything except admin pages
+  delegate: ["coowner", "delegate"], // delegates can access delegate and coowner pages
   coowner: ["coowner"], // coowners can only access coowner pages
   all: [], // non-logged in user can't access any protected page
 };

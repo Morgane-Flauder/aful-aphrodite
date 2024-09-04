@@ -22,7 +22,7 @@ export default defineType({
         list: [
           { title: "Tous", value: "all" },
           { title: "Copropriétaire", value: "coowner" },
-          { title: "Délégué", value: "representative" },
+          { title: "Délégué", value: "delegate" },
           { title: "Comité", value: "committee" },
         ],
         layout: "radio",

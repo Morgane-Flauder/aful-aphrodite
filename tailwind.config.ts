@@ -47,7 +47,7 @@ const config: Config = {
     themes: [
       {
         light: {
-          ...daisyuiThemes["winter"],
+          ...daisyuiThemes["emerald"],
           ".img-shadow": {
             "--tw-shadow-color": "#9ca3af",
             "--tw-shadow": "var(--tw-shadow-colored)",

@@ -23,7 +23,7 @@ import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 import { useRouter } from "@/src/navigation";
 
-const availableRoles: Role[] = ["coowner", "representative", "committee"];
+const availableRoles: Role[] = ["coowner", "delegate", "committee"];
 
 const schema = z.object({
   email: z
