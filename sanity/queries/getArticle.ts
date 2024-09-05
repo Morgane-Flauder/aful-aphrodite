@@ -7,18 +7,7 @@ import { client } from "@/sanity/lib/client";
 
 import { getLocalizedField } from "./groqUtils";
 
-export type Article = {
-  title: string;
-  date: Date;
-  coverImage: SanityImageSource;
-  blockContent: PortableTextBlock[];
-};
-
-export async function getArticle({
-  slug,
-}: {
-  slug: string;
-}): Promise<Article | null> {
+export async function getArticle({ slug }: { slug: string }) {
   const currentLocale = await getLocale();
 
   const query = groq`*[_type == "article" && slug.current == "${slug}"][0]
@@ -29,12 +18,17 @@ export async function getArticle({
     coverImage,
   }`;
 
-  const article = await client.fetch<{
-    title: string;
-    date: string;
-    coverImage: SanityImageSource;
-    blockContent: PortableTextBlock[];
-  } | null>(query);
-
-  return article ? { ...article, date: new Date(article.date) } : null;
+  try {
+    const article = await client.fetch<{
+      title: string;
+      date: string;
+      coverImage: SanityImageSource;
+      blockContent: PortableTextBlock[];
+    } | null>(query);
+    return {
+      data: article ? { ...article, date: new Date(article.date) } : null,
+    };
+  } catch (error: unknown) {
+    return { errors: error };
+  }
 }

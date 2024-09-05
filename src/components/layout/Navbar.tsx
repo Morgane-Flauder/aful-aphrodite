@@ -1,33 +1,13 @@
-"use client";
+import React from "react";
+import { auth } from "@clerk/nextjs/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
-import React, { forwardRef } from "react";
-import { useUser } from "@clerk/nextjs";
-import { useQuery } from "@tanstack/react-query";
-import { useLocale, useTranslations } from "next-intl";
-import { Loading } from "react-daisyui";
-
-import { NavigationItemInfo } from "@/sanity/queries/getCategoryInfos";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/src/components/ui/accordion";
-import { api } from "@/src/lib/api";
-import { roleColor } from "@/src/lib/constants";
+import { getCategoryInfos } from "@/sanity/queries/getCategoryInfos";
+import NavigationElement from "@/src/components/layout/NavigationElement";
 import { getRole } from "@/src/lib/roles";
 import { Role } from "@/src/lib/types";
-import { cn } from "@/src/lib/utils";
-import { Link, usePathname } from "@/src/navigation";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
-
-type NavigationLink = {
+export type NavigationLink = {
   title: string;
   href: string;
   visibility: Role;
@@ -40,49 +20,26 @@ type NavigationCategory = {
   links: NavigationLink[];
 };
 
-type NavigationItem = NavigationLink | NavigationCategory;
+export type NavigationItem = NavigationLink | NavigationCategory;
 
-export default function Navbar() {
-  const t = useTranslations("Navigation");
-  const tError = useTranslations("Error");
-  const locale = useLocale();
-  const { isLoaded, user } = useUser();
+export default async function Navbar() {
+  const t = await getTranslations("Navigation");
+  const locale = await getLocale();
+  const tError = await getTranslations("Error");
+
+  const authObject = auth();
+
+  const { data: navigationItemsInfos, errors } = await getCategoryInfos({
+    locale,
+    visibility: getRole(authObject.sessionClaims?.metadata.role),
+  });
 
   const initialNavigationItems: NavigationItem[] = [
     { title: t("news"), href: "/actualites", visibility: "all" },
     { title: t("contact"), href: "/contact", visibility: "all" },
   ];
 
-  const {
-    data: navigationItemsInfos,
-    isPending,
-    isError,
-  } = useQuery({
-    queryKey: ["navigation", locale, user],
-    queryFn: async (): Promise<NavigationItemInfo[]> => {
-      return await api
-        .query(
-          {
-            locale,
-            visibility:
-              user && user.publicMetadata.role
-                ? getRole(user.publicMetadata.role)
-                : "all",
-          },
-          false,
-          true,
-        )
-        .get("/navigation")
-        .json((data: string) => JSON.parse(data) as NavigationItemInfo[]);
-    },
-    enabled: isLoaded,
-  });
-
-  if (isPending) {
-    return <Loading variant="dots" />;
-  }
-
-  if (isError) {
+  if (errors) {
     return <div className="text-sm text-error">{tError("loadingError")}</div>;
   }
 
@@ -128,94 +85,3 @@ export default function Navbar() {
     </div>
   );
 }
-
-type NavigationElementProps = {
-  navigationItem: NavigationItem;
-};
-
-function NavigationElement({ navigationItem }: NavigationElementProps) {
-  const pathname = usePathname();
-
-  if ("href" in navigationItem) {
-    return <MenuLink navigationLink={navigationItem} />;
-  } else {
-    return (
-      <>
-        <div className="hidden md:flex">
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              color={roleColor[navigationItem.visibility]}
-              selected={pathname.startsWith(`/${navigationItem.slug}`)}
-            >
-              {navigationItem.title}
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              {navigationItem.links.map((link) => (
-                <DropdownMenuItem key={link.title} asChild>
-                  <MenuLink
-                    navigationLink={link}
-                    visibility={navigationItem.visibility}
-                  />
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-        <div className="flex md:hidden">
-          <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="item-1">
-              <AccordionTrigger
-                color={roleColor[navigationItem.visibility]}
-                selected={pathname.startsWith(`/${navigationItem.slug}`)}
-              >
-                {navigationItem.title}
-              </AccordionTrigger>
-              <AccordionContent>
-                {navigationItem.links.map((link) => (
-                  <MenuLink
-                    key={link.title}
-                    navigationLink={link}
-                    visibility={navigationItem.visibility}
-                    className="w-full"
-                  />
-                ))}
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </div>
-      </>
-    );
-  }
-}
-
-type MenuLinkProps = {
-  navigationLink: NavigationLink;
-  visibility?: Role;
-  className?: string;
-};
-
-const MenuLink = forwardRef<
-  React.ElementRef<typeof Link>,
-  Omit<React.ComponentPropsWithoutRef<typeof Link>, "href"> & MenuLinkProps
->(({ navigationLink, visibility, className, ...props }, ref) => {
-  const pathname = usePathname();
-
-  return (
-    <Link
-      ref={ref}
-      {...props}
-      className={cn(
-        "btn btn-sm flex items-center justify-start text-base font-normal md:text-sm lg:text-base",
-        visibility ? `btn-${roleColor[visibility]}` : "btn-ghost",
-        pathname === navigationLink.href
-          ? "outline outline-1 outline-offset-2 hover:outline-1"
-          : "hover:outline-none",
-        className,
-      )}
-      href={navigationLink.href}
-    >
-      {navigationLink.title}
-    </Link>
-  );
-});
-MenuLink.displayName = "MenuLink";

@@ -13,13 +13,17 @@ type BlogArticleProps = {
 export default async function BlogArticle({
   params: { slug },
 }: BlogArticleProps) {
-  const t = await getTranslations();
+  const t = await getTranslations("Error");
   const locale = await getLocale();
 
-  const article = await getArticle({ slug });
+  const { data: article, errors } = await getArticle({ slug });
+
+  if (errors) {
+    return <ErrorPage errorMessage={t("loadingError")} />;
+  }
 
   if (!article) {
-    return <ErrorPage errorMessage={t("NotFound")} />;
+    return <ErrorPage errorMessage={t("notFound")} />;
   }
 
   return (

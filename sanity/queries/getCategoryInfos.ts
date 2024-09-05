@@ -35,13 +35,18 @@ export async function getCategoryInfos({
                                   },
   }`;
 
-  return await client.fetch<NavigationItemInfo[]>(
-    query,
-    {},
-    {
-      next: {
-        revalidate: 30, // look for updates to revalidate cache every 30s
+  try {
+    const data = await client.fetch<NavigationItemInfo[]>(
+      query,
+      {},
+      {
+        next: {
+          revalidate: 30, // look for updates to revalidate cache every 30s
+        },
       },
-    },
-  );
+    );
+    return { data: data };
+  } catch (error: unknown) {
+    return { errors: error, data: [] };
+  }
 }

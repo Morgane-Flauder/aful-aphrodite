@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import { Button, Loading } from "react-daisyui";
 import { FiCheck, FiRepeat, FiX, FiXCircle } from "rocketicons/fi";
 
-import { api } from "@/src/lib/api";
+import { inviteUser } from "@/src/app/actions/inviteUser";
+import { revokeInvitation } from "@/src/app/actions/revokeInvitation";
 import { roleColor } from "@/src/lib/constants";
 import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
@@ -163,27 +164,19 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
   const router = useRouter();
 
   const inviteMutation = useMutation({
-    mutationFn: () => {
-      return api
-        .post(
-          {
-            role: invitation.publicMetadata.role,
-            email: invitation.emailAddress,
-            ignoreExisting: true,
-          },
-          "/invitation/invite",
-        )
-        .res();
+    mutationFn: async () => {
+      await inviteUser({
+        role: invitation.publicMetadata.role ?? "all",
+        email: invitation.emailAddress,
+        ignoreExisting: true,
+      });
     },
     onSuccess: () => router.refresh(),
   });
 
   const revokeMutation = useMutation({
-    mutationFn: () => {
-      return api
-        .post({ invitationId: invitation.id }, "/invitation/revoke")
-        .res();
-    },
+    mutationFn: async () =>
+      await revokeInvitation({ invitationId: invitation.id }),
     onSuccess: () => router.refresh(),
   });
 
@@ -194,7 +187,7 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
         variant="outline"
         size="xs"
         onClick={() => {
-          revokeMutation.mutate();
+          if (!invitation.revoked) revokeMutation.mutate();
           inviteMutation.mutate();
         }}
         loading={inviteMutation.isPending}
@@ -245,11 +238,8 @@ function RevokeInvitationButton({ invitation }: RevokeInvitationButtonProps) {
   const router = useRouter();
 
   const revokeMutation = useMutation({
-    mutationFn: () => {
-      return api
-        .post({ invitationId: invitation.id }, "/invitation/revoke")
-        .res();
-    },
+    mutationFn: async () =>
+      await revokeInvitation({ invitationId: invitation.id }),
     onSuccess: () => router.refresh(),
   });
 
