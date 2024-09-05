@@ -6,6 +6,7 @@ import { Button } from "react-daisyui";
 import { FiXCircle } from "rocketicons/fi";
 import { z } from "zod";
 
+import { inviteUser } from "@/src/app/actions/inviteUser";
 import {
   Form,
   FormControl,
@@ -17,7 +18,6 @@ import {
 import { Input } from "@/src/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/src/components/ui/radio-group";
 import SubTitle from "@/src/components/ui/SubTitle";
-import { api } from "@/src/lib/api";
 import { useZodForm } from "@/src/lib/hooks";
 import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
@@ -48,8 +48,8 @@ export default function InvitationForm() {
   });
 
   const inviteMutation = useMutation({
-    mutationFn: ({ formData }: { formData: z.infer<typeof schema> }) => {
-      return api.post({ ...formData }, "/invitation/invite").res();
+    mutationFn: async ({ formData }: { formData: z.infer<typeof schema> }) => {
+      await inviteUser(formData);
     },
     onSuccess: () => router.refresh(),
   });

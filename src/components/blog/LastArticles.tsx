@@ -10,7 +10,7 @@ import { Link } from "@/src/navigation";
 export default async function LastArticles() {
   const t = await getTranslations("Blog");
 
-  const articles = await getArticles({ numberOfArticles: 3 });
+  const { data: articles } = await getArticles({ numberOfArticles: 3 });
 
   if (articles.length === 0) {
     return null;

@@ -14,7 +14,13 @@ type PageProps = {
 export default async function Page({ params: { slug } }: PageProps) {
   const t = await getTranslations("Error");
 
-  const staticPage = await getStaticPage({ slug: slug[slug.length - 1] });
+  const { data: staticPage, errors: staticPageErrors } = await getStaticPage({
+    slug: slug[slug.length - 1],
+  });
+
+  if (staticPageErrors) {
+    return <ErrorPage errorMessage={t("loadingError")} />;
+  }
 
   if (staticPage) {
     if (
@@ -37,7 +43,14 @@ export default async function Page({ params: { slug } }: PageProps) {
     );
   }
 
-  const categoryPageInfo = await getCategoryPageInfo({ slug: slug[0] });
+  const { data: categoryPageInfo, errors: categoryPageInfoErrors } =
+    await getCategoryPageInfo({
+      slug: slug[0],
+    });
+
+  if (categoryPageInfoErrors) {
+    return <ErrorPage errorMessage={t("loadingError")} />;
+  }
 
   if (!categoryPageInfo) {
     return <ErrorPage errorMessage={t("notFound")} />;

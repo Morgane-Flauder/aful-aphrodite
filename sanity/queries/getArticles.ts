@@ -18,7 +18,7 @@ export async function getArticles({
 }: {
   locale?: string;
   numberOfArticles?: number;
-} = {}): Promise<ArticleInfos[]> {
+} = {}) {
   const currentLocale = locale ? locale : await getLocale();
 
   const query = groq`*[_type == "article"]
@@ -29,24 +29,29 @@ export async function getArticles({
     coverImage,
   } | order(date desc) ${numberOfArticles ? `[0..${numberOfArticles - 1}]` : ""}`;
 
-  const articles = await client.fetch<
-    {
-      title: string;
-      slug: string;
-      date: string;
-      coverImage: SanityImageSource;
-    }[]
-  >(
-    query,
-    {},
-    {
-      next: {
-        revalidate: 30, // look for updates to revalidate cache every 30s
+  try {
+    const articles = await client.fetch<
+      {
+        title: string;
+        slug: string;
+        date: string;
+        coverImage: SanityImageSource;
+      }[]
+    >(
+      query,
+      {},
+      {
+        next: {
+          revalidate: 30, // look for updates to revalidate cache every 30s
+        },
       },
-    },
-  );
-
-  return articles.map((article) => {
-    return { ...article, date: new Date(article.date) };
-  });
+    );
+    return {
+      data: articles.map((article) => {
+        return { ...article, date: new Date(article.date) };
+      }),
+    };
+  } catch (error: unknown) {
+    return { errors: error, data: [] };
+  }
 }

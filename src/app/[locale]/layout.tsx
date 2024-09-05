@@ -11,6 +11,7 @@ import { ThemeProvider } from "next-themes";
 
 import Footer from "@/src/components/layout/Footer";
 import Header from "@/src/components/layout/Header";
+import Navbar from "@/src/components/layout/Navbar";
 import ReactQueryProvider from "@/src/components/providers/ReactQueryProvider";
 import { cn } from "@/src/lib/utils";
 
@@ -32,6 +33,12 @@ export default function RootLayout({
   params: { locale: string };
 }>) {
   const messages = useMessages();
+  //const authObject = auth();
+
+  // const navigationItemsInfos = await getCategoryInfos({
+  //   locale,
+  //   visibility: getRole(authObject.sessionClaims?.metadata.role),
+  // });
 
   return (
     <ClerkProvider
@@ -67,17 +74,15 @@ export default function RootLayout({
       <html lang={locale} suppressHydrationWarning>
         <body className={cn(inter.className)}>
           <NextIntlClientProvider messages={messages}>
-            <ReactQueryProvider>
-              <ThemeProvider themes={["dark", "light"]}>
-                <Header />
-                <main className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-24 md:pt-32">
-                  <div className="flex w-full max-w-screen-xl flex-col items-center px-5 py-8 sm:px-8 sm:py-16">
-                    {children}
-                  </div>
-                  <Footer />
-                </main>
-              </ThemeProvider>
-            </ReactQueryProvider>
+            <ThemeProvider themes={["dark", "light"]}>
+              <Header navbar={<Navbar />} />
+              <main className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-24 md:pt-32">
+                <div className="flex w-full max-w-screen-xl flex-col items-center px-5 py-8 sm:px-8 sm:py-16">
+                  <ReactQueryProvider>{children}</ReactQueryProvider>
+                </div>
+                <Footer />
+              </main>
+            </ThemeProvider>
           </NextIntlClientProvider>
         </body>
       </html>

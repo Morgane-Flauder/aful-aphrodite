@@ -1,16 +1,17 @@
+"use server";
+
 import { revalidatePath } from "next/cache";
-import { NextRequest, NextResponse } from "next/server";
 import { auth, clerkClient } from "@clerk/nextjs/server";
 import { ClerkAPIResponseError } from "@clerk/shared";
 import { z } from "zod";
 
 import { getRole, hasAccess } from "@/src/lib/roles";
 
-const payload = z.object({
+const schema = z.object({
   invitationId: z.string(),
 });
 
-export async function POST(request: NextRequest) {
+export async function revokeInvitation(formData: z.infer<typeof schema>) {
   const authObject = auth();
 
   // If there is no signed in user, this will return a 404 error
@@ -22,29 +23,24 @@ export async function POST(request: NextRequest) {
       visibility: "admin",
     })
   ) {
-    return new NextResponse("Unauthorized", { status: 401 });
+    throw new Error("Unauthorized");
   }
 
-  const body = (await request.json()) as string;
-  const parsedBody = payload.safeParse(body);
+  const parsedBody = schema.safeParse(formData);
 
   if (!parsedBody.success) {
-    return new Response("Bad payload", { status: 422 });
+    throw new Error("Bad payload");
   }
 
   const { invitationId } = parsedBody.data;
 
   try {
     await clerkClient().invitations.revokeInvitation(invitationId);
-
-    revalidatePath("/invitation");
-
-    return NextResponse.json({}, { status: 200 });
   } catch (error: unknown) {
     if (error instanceof ClerkAPIResponseError) {
-      return new NextResponse(error.errors.map((e) => e.code).join(","), {
-        status: error.status,
-      });
+      throw new Error(error.errors.map((e) => e.code).join(","));
     }
   }
+
+  revalidatePath("/invitation");
 }

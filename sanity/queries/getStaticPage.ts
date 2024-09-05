@@ -25,5 +25,10 @@ export async function getStaticPage({ slug }: { slug: string }) {
     "visibility": *[_type == "menuCategory" && references(^._id)][0]{"visibility": ${getVisibility()}}.visibility,
   }`;
 
-  return await client.fetch<StaticPage | null>(query);
+  try {
+    const data = await client.fetch<StaticPage | null>(query);
+    return { data: data };
+  } catch (error: unknown) {
+    return { errors: error };
+  }
 }

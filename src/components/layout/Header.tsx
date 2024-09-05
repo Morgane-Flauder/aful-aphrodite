@@ -15,13 +15,16 @@ import { FiMail, FiUser } from "rocketicons/fi";
 
 import BurgerMenu from "@/src/components/layout/BurgerMenu";
 import LocaleSwitcher from "@/src/components/layout/LocaleSwitcher";
-import Navbar from "@/src/components/layout/Navbar";
 import ThemeSwitcher from "@/src/components/layout/ThemeSwitcher";
 import { getRole } from "@/src/lib/roles";
 import { cn } from "@/src/lib/utils";
 import { Link, usePathname } from "@/src/navigation";
 
-export default function Header() {
+type HeaderProps = {
+  navbar: React.ReactNode;
+};
+
+export default function Header({ navbar }: HeaderProps) {
   const pathname = usePathname();
 
   const [mobileMenuIsOpen, setMobileMenuIsOpen] = useState(false);
@@ -77,7 +80,7 @@ export default function Header() {
         </div>
         {/* Desktop Menu */}
         <div className="hidden md:flex md:grow-[4] md:basis-0 md:justify-center">
-          <Navbar />
+          {navbar}
         </div>
         <div className="hidden items-center gap-2 md:flex md:w-auto md:grow md:basis-0 md:justify-end">
           <LocaleSwitcher />
@@ -101,7 +104,7 @@ export default function Header() {
         >
           <div className="flex flex-col">
             <Divider className="m-0 h-1 w-screen p-0" />
-            <Navbar />
+            {navbar}
           </div>
           <div className="flex items-center gap-2 self-start p-6 pb-32">
             <LocaleSwitcher />
