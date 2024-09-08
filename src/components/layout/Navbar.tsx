@@ -36,7 +36,6 @@ export default async function Navbar() {
 
   const initialNavigationItems: NavigationItem[] = [
     { title: t("news"), href: "/actualites", visibility: "all" },
-    { title: t("contact"), href: "/contact", visibility: "all" },
   ];
 
   if (errors) {
