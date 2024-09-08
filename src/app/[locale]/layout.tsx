@@ -12,7 +12,6 @@ import { ThemeProvider } from "next-themes";
 import Footer from "@/src/components/layout/Footer";
 import Header from "@/src/components/layout/Header";
 import Navbar from "@/src/components/layout/Navbar";
-import ReactQueryProvider from "@/src/components/providers/ReactQueryProvider";
 import { cn } from "@/src/lib/utils";
 
 import Favicon from "/public/favicon.ico";
@@ -78,7 +77,7 @@ export default function RootLayout({
               <Header navbar={<Navbar />} />
               <main className="mx-auto flex min-h-dvh w-full flex-col items-center justify-between pt-24 md:pt-32">
                 <div className="flex w-full max-w-screen-xl flex-col items-center px-5 py-8 sm:px-8 sm:py-16">
-                  <ReactQueryProvider>{children}</ReactQueryProvider>
+                  {children}
                 </div>
                 <Footer />
               </main>

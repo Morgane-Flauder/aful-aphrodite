@@ -27,7 +27,8 @@
     "unauthorized_delegate": "Only for delegates",
     "unauthorized_committee": "Only for AFUL committee",
     "unauthorized_admin": "Only for admins",
-    "loadingError": "Loading error"
+    "loadingError": "Loading error",
+    "badPayload": "Bad payload"
   },
   "UserManagement": {
     "role": {
@@ -42,6 +43,7 @@
     },
     "invitation": {
       "title": "Invitation",
+      "profileLink": "Invite users",
       "status": {
         "accepted": {"text": "Accepted", "emoji": "✅"},
         "pending": {"text": "Pending", "emoji": "⏳"},
@@ -88,6 +90,9 @@
     "required": "Required",
     "email": {
       "valid": "Invalid email"
+    },
+    "role": {
+      "invalidType": "Invalid role"
     }
   }
 }

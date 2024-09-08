@@ -1,12 +1,12 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "react-daisyui";
+import { useFormState } from "react-dom";
 import { FiXCircle } from "rocketicons/fi";
-import { z } from "zod";
 
-import { inviteUser } from "@/src/app/actions/inviteUser";
+import { inviteUser } from "@/src/app/[locale]/actions/inviteUser";
 import {
   Form,
   FormControl,
@@ -21,49 +21,40 @@ import SubTitle from "@/src/components/ui/SubTitle";
 import { useZodForm } from "@/src/lib/hooks";
 import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
-import { useRouter } from "@/src/navigation";
+import { ActionState, inviteUserSchema } from "@/src/lib/validation";
 
 const availableRoles: Role[] = ["coowner", "delegate", "committee"];
 
-const schema = z.object({
-  email: z
-    .string()
-    .min(1, { message: "required" })
-    .email({ message: "email.valid" }),
-  role: z.enum(availableRoles as [string, ...string[]], {
-    required_error: "required",
-  }),
-});
-
 export default function InvitationForm() {
   const t = useTranslations("UserManagement.invitation.form");
-  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
 
   const form = useZodForm({
-    schema,
+    schema: inviteUserSchema,
     defaultValues: {
       email: "",
       role: "coowner",
     },
   });
 
-  const inviteMutation = useMutation({
-    mutationFn: async ({ formData }: { formData: z.infer<typeof schema> }) => {
-      await inviteUser(formData);
-    },
-    onSuccess: () => router.refresh(),
-  });
-
-  const onSubmitForm = form.handleSubmit((props) => {
-    form.resetField("email");
-    inviteMutation.mutate({ formData: props });
-  });
+  const [state, formAction] = useFormState(inviteUser, {
+    status: "initial",
+    message: "",
+  } as ActionState);
 
   return (
     <div className="flex w-full max-w-lg flex-col gap-6">
       <SubTitle>{t("title")}</SubTitle>
       <Form {...form}>
-        <form onSubmit={onSubmitForm} className="flex flex-col gap-6">
+        <form
+          onSubmit={form.handleSubmit(() => {
+            startTransition(() => {
+              formAction(form.getValues());
+              form.reset();
+            });
+          })}
+          className="flex flex-col gap-6"
+        >
           <FormField
             control={form.control}
             name="email"
@@ -83,6 +74,7 @@ export default function InvitationForm() {
             name="role"
             render={({ field }) => (
               <FormItem>
+                <input type="hidden" name={field.name} value={field.value} />
                 <FormLabel>{t("fields.role.title")}</FormLabel>
                 <FormControl>
                   <RadioGroup
@@ -116,9 +108,10 @@ export default function InvitationForm() {
             type="submit"
             color="primary"
             className={cn("disabled:bg-base-300 disabled:text-opacity-50")}
-            loading={inviteMutation.isPending}
+            loading={isPending}
             disabled={
-              inviteMutation.isPending || !!form.formState.errors.email?.message
+              isPending ||
+              (form.formState.isSubmitted && !form.formState.isValid)
             }
           >
             {t("button.sendInvitation")}
@@ -126,27 +119,22 @@ export default function InvitationForm() {
         </form>
       </Form>
 
-      {inviteMutation.isSuccess && (
+      {state.status === "success" && (
         <div className="flex flex-row items-center">
-          <div className="text-success">
-            {t("invitationSentSuccessfully", {
-              email: inviteMutation.variables.formData.email,
-            })}
-          </div>
+          <div className="text-success">{state.message}</div>
           <Button
             startIcon={<FiXCircle className="icon-success" />}
-            onClick={() => inviteMutation.reset()}
+            onClick={() => {
+              state.status = "initial";
+              form.reset();
+            }}
             className="btn-link"
           />
         </div>
       )}
 
-      {inviteMutation.isError && (
-        <div className="text-error">
-          {t(`clerkApiError.${inviteMutation.error.message}`, {
-            email: inviteMutation.variables.formData.email,
-          })}
-        </div>
+      {state.status === "error" && (
+        <div className="text-error">{state.message}</div>
       )}
     </div>
   );

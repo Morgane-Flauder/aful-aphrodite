@@ -9,6 +9,7 @@ import {
   useUser,
 } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
+import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { Divider, Loading } from "react-daisyui";
 import { FiMail, FiUser } from "rocketicons/fi";
@@ -117,6 +118,8 @@ export default function Header({ navbar }: HeaderProps) {
 }
 
 function UserManagement() {
+  const t = useTranslations("UserManagement");
+
   const { resolvedTheme } = useTheme();
   const { isLoaded, user } = useUser();
 
@@ -153,7 +156,7 @@ function UserManagement() {
             {role === "admin" && (
               <UserButton.MenuItems>
                 <UserButton.Link
-                  label="Inviter des utilisateurs"
+                  label={t("invitation.profileLink")}
                   labelIcon={
                     <FiMail className="icon-sm icon-base-content flex" />
                   }
