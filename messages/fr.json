@@ -27,7 +27,8 @@
     "unauthorized_delegate": "Réservé aux délégués",
     "unauthorized_committee": "Réservé au comité AFUL",
     "unauthorized_admin": "Réservé aux administrateurs",
-    "loadingError": "Erreur de chargement"
+    "loadingError": "Erreur de chargement",
+    "badPayload": "Données invalides"
   },
   "UserManagement": {
     "role": {
@@ -90,6 +91,9 @@
     "required": "Champs requis",
     "email": {
       "valid": "Email invalide"
+    },
+    "role": {
+      "invalidType": "Role invalide"
     }
   }
 }

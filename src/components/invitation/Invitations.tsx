@@ -1,17 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import React, { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Button, Loading } from "react-daisyui";
 import { FiCheck, FiRepeat, FiX, FiXCircle } from "rocketicons/fi";
 
-import { inviteUser } from "@/src/app/actions/inviteUser";
-import { revokeInvitation } from "@/src/app/actions/revokeInvitation";
+import { inviteUser } from "@/src/app/[locale]/actions/inviteUser";
+import { revokeInvitation } from "@/src/app/[locale]/actions/revokeInvitation";
 import { roleColor } from "@/src/lib/constants";
 import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
-import { useRouter } from "@/src/navigation";
+import { ActionState } from "@/src/lib/validation";
 
 type Invitation = {
   id: string;
@@ -161,23 +160,11 @@ type ResendInvitationButtonProps = {
 
 function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
   const t = useTranslations("UserManagement.invitation");
-  const router = useRouter();
 
-  const inviteMutation = useMutation({
-    mutationFn: async () => {
-      await inviteUser({
-        role: invitation.publicMetadata.role ?? "all",
-        email: invitation.emailAddress,
-        ignoreExisting: true,
-      });
-    },
-    onSuccess: () => router.refresh(),
-  });
-
-  const revokeMutation = useMutation({
-    mutationFn: async () =>
-      await revokeInvitation({ invitationId: invitation.id }),
-    onSuccess: () => router.refresh(),
+  const [isPending, startTransition] = useTransition();
+  const [actionState, setActionState] = useState<ActionState>({
+    status: "initial",
+    message: "",
   });
 
   return (
@@ -187,13 +174,22 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
         variant="outline"
         size="xs"
         onClick={() => {
-          if (!invitation.revoked) revokeMutation.mutate();
-          inviteMutation.mutate();
+          startTransition(async () => {
+            if (!invitation.revoked) {
+              await revokeInvitation({ invitationId: invitation.id });
+            }
+            const newActionState = await inviteUser(actionState, {
+              email: invitation.emailAddress,
+              role: invitation.publicMetadata.role ?? "all",
+              ignoreExisting: true,
+            });
+            setActionState(newActionState);
+          });
         }}
-        loading={inviteMutation.isPending}
-        disabled={inviteMutation.isPending}
+        loading={isPending}
+        disabled={isPending}
         startIcon={
-          inviteMutation.isSuccess ? (
+          actionState.status === "success" ? (
             <>
               <FiCheck className="icon-sm icon-success flex sm:hidden" />
               <FiRepeat className="icon-sm icon-primary hidden sm:flex" />
@@ -204,15 +200,15 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
         }
         className={cn(
           "px-1 sm:px-2",
-          inviteMutation.isSuccess && "btn-success sm:btn-primary",
+          actionState.status === "success" && "btn-success sm:btn-primary",
         )}
       >
         <div className="hidden sm:block">{t("list.table.actions.resend")}</div>
       </Button>
-      {inviteMutation.isError && (
-        <div className="text-xs text-error">{inviteMutation.error.message}</div>
+      {actionState.status === "error" && (
+        <div className="text-xs text-error">{actionState.message}</div>
       )}
-      {inviteMutation.isSuccess && (
+      {actionState.status === "success" && (
         <div className="hidden flex-row items-center sm:flex">
           <div className="text-xs text-success">
             {t("form.invitationSentSuccessfully")}
@@ -220,7 +216,7 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
           <Button
             size="xs"
             startIcon={<FiXCircle className="icon-sm icon-success" />}
-            onClick={() => inviteMutation.reset()}
+            onClick={() => setActionState({ status: "initial", message: "" })}
             className="btn-link"
           />
         </div>
@@ -235,12 +231,11 @@ type RevokeInvitationButtonProps = {
 
 function RevokeInvitationButton({ invitation }: RevokeInvitationButtonProps) {
   const t = useTranslations("UserManagement.invitation");
-  const router = useRouter();
 
-  const revokeMutation = useMutation({
-    mutationFn: async () =>
-      await revokeInvitation({ invitationId: invitation.id }),
-    onSuccess: () => router.refresh(),
+  const [isPending, startTransition] = useTransition();
+  const [actionState, setActionState] = useState<ActionState>({
+    status: "initial",
+    message: "",
   });
 
   return (
@@ -249,16 +244,23 @@ function RevokeInvitationButton({ invitation }: RevokeInvitationButtonProps) {
         color="error"
         variant="outline"
         size="xs"
-        onClick={() => revokeMutation.mutate()}
-        loading={revokeMutation.isPending}
-        disabled={revokeMutation.isPending}
+        onClick={() => {
+          startTransition(async () => {
+            const newActionState = await revokeInvitation({
+              invitationId: invitation.id,
+            });
+            setActionState(newActionState);
+          });
+        }}
+        loading={isPending}
+        disabled={isPending}
         startIcon={<FiX className="icon-sm icon-error" />}
         className="px-1 sm:px-2"
       >
         <div className="hidden sm:block">{t("list.table.actions.cancel")}</div>
       </Button>
-      {revokeMutation.isError && (
-        <div className="text-error">{revokeMutation.error.message}</div>
+      {actionState.status === "error" && (
+        <div className="text-error">{actionState.message}</div>
       )}
     </div>
   );
