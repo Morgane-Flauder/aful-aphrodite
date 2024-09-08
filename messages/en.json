@@ -43,6 +43,7 @@
     },
     "invitation": {
       "title": "Invitation",
+      "profileLink": "Invite users",
       "status": {
         "accepted": {"text": "Accepted", "emoji": "✅"},
         "pending": {"text": "Pending", "emoji": "⏳"},
