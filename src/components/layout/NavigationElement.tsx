@@ -32,6 +32,17 @@ export default function NavigationElement({
 
   if ("href" in navigationItem) {
     return <MenuLink navigationLink={navigationItem} />;
+  } else if (navigationItem.links.length === 1) {
+    return (
+      <MenuLink
+        navigationLink={{
+          title: navigationItem.title,
+          href: navigationItem.links[0].href,
+          visibility: navigationItem.visibility,
+        }}
+        visibility={navigationItem.visibility}
+      />
+    );
   } else {
     return (
       <>

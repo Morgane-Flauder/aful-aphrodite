@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import { getCategoryPageInfo } from "@/sanity/queries/getCategoryPageInfo";
 import { getStaticPage } from "@/sanity/queries/getStaticPage";
+import ContactCard from "@/src/components/data-display/ContactCard";
 import ErrorPage from "@/src/components/ui/ErrorPage";
 import CustomPortableText from "@/src/components/ui/portable-text/CustomPortableText";
 import ProtectedPage from "@/src/components/user-management/ProtectedPage";
@@ -38,6 +39,17 @@ export default async function Page({ params: { slug } }: PageProps) {
         title={staticPage.title}
         visibility={staticPage.visibility}
       >
+        {staticPage.contactInfos && staticPage.contactInfos.length > 0 && (
+          <div className="flex flex-col gap-4 lg:flex-row">
+            {staticPage.contactInfos.map((contactInfo, index) => (
+              <ContactCard
+                key={`${contactInfo.contactType}-${index}`}
+                type={contactInfo.contactType}
+                description={contactInfo.content}
+              />
+            ))}
+          </div>
+        )}
         <CustomPortableText blockContent={staticPage.blockContent} />
       </ProtectedPage>
     );
