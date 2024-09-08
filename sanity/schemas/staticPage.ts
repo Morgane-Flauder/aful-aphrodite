@@ -14,10 +14,15 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: "contactInfos",
+      title: "Coordonnées",
+      type: "array",
+      of: [{ type: "contactInfo" }],
+    }),
+    defineField({
       name: "blockContent",
       title: "Contenu de la page",
       type: "localeBlockContent",
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "slug",
