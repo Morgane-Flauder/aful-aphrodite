@@ -1,72 +1,25 @@
 import React from "react";
-import { auth } from "@clerk/nextjs/server";
-import { getLocale } from "next-intl/server";
 
-import { getCategoryInfos } from "@/sanity/queries/getCategoryInfos";
-import { getContactPage } from "@/sanity/queries/getContactPage";
-import { getNewsPage } from "@/sanity/queries/getNewsPage";
+import { getNavigationItems } from "@/sanity/queries/getNavigationItems";
 import NavigationElement from "@/src/components/layout/NavigationElement";
 import LoadingError from "@/src/components/ui/LoadingError";
-import { getRole } from "@/src/lib/roles";
-import { Role } from "@/src/lib/types";
-
-export type NavigationLink = {
-  title: string;
-  href: string;
-  visibility: Role;
-};
-
-type NavigationCategory = {
-  title: string;
-  visibility: Role;
-  slug: string;
-  links: NavigationLink[];
-};
-
-export type NavigationItem = NavigationLink | NavigationCategory;
+import { NavigationItem } from "@/src/lib/types";
 
 export default async function Navbar() {
-  const locale = await getLocale();
+  const { data, error } = await getNavigationItems();
 
-  const authObject = auth();
-
-  const { data: contactPage } = await getContactPage();
-  const { data: newsPage } = await getNewsPage();
-  const { data: navigationItemsInfos, errors } = await getCategoryInfos({
-    locale,
-    visibility: getRole(authObject.sessionClaims?.metadata.role),
-  });
-
-  if (errors || !contactPage || !newsPage) {
+  if (error || !data) {
     return <LoadingError />;
   }
 
-  const initialNavigationItems: NavigationItem[] = [
-    { title: newsPage.title, href: "/actualites", visibility: "all" },
-    { title: contactPage.title, href: "/contact", visibility: "all" },
+  const allNavigationItems: NavigationItem[] = [
+    ...data.navigationLinks,
+    ...data.navigationCategories,
   ];
-
-  const allNavigationItems = initialNavigationItems.concat(
-    navigationItemsInfos.map((navigationItemInfo) => {
-      return {
-        title: navigationItemInfo.title,
-        slug: navigationItemInfo.slug,
-        visibility: navigationItemInfo.visibility,
-        links: navigationItemInfo.staticPages.map((staticPage) => {
-          return {
-            title: staticPage.title,
-            href: `/${navigationItemInfo.slug}/${staticPage.slug}`,
-            visibility: navigationItemInfo.visibility,
-          };
-        }),
-      };
-    }),
-  );
 
   const navigationItemsGeneral = allNavigationItems.filter(
     (menuItem) => menuItem.visibility === "all",
   );
-
   const navigationItemsLoggedIn = allNavigationItems.filter(
     (menuItem) => menuItem.visibility !== "all",
   );

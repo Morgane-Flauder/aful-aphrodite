@@ -8,6 +8,12 @@
     "lastArticles": "Nos derniers articles",
     "seeAll": "Tout voir"
   },
+  "Footer": {
+    "doneBy": "Fait par",
+    "rights": "Tous droits réservés",
+    "general": "Général",
+    "signIn": "Connexion"
+  },
   "Error": {
     "title": "Erreur",
     "notFound": "Cette page n'existe pas",

@@ -18,3 +18,18 @@ export type DaisyuiColor =
   | "error";
 
 export type DaisyuiSize = "xs" | "sm" | "md" | "lg" | "xl";
+
+export type NavigationLink = {
+  title: string;
+  href: string;
+  visibility: Role;
+};
+
+export type NavigationCategory = {
+  title: string;
+  visibility: Role;
+  slug: string;
+  links: NavigationLink[];
+};
+
+export type NavigationItem = NavigationLink | NavigationCategory;
