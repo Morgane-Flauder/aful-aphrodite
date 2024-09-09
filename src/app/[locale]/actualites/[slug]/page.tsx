@@ -1,7 +1,9 @@
+import React from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { getArticle } from "@/sanity/queries/getArticle";
 import ErrorPage from "@/src/components/ui/ErrorPage";
+import LoadingError from "@/src/components/ui/LoadingError";
 import Page from "@/src/components/ui/Page";
 import CustomPortableText from "@/src/components/ui/portable-text/CustomPortableText";
 import SanityImage from "@/src/components/ui/SanityImage";
@@ -19,7 +21,11 @@ export default async function BlogArticle({
   const { data: article, errors } = await getArticle({ slug });
 
   if (errors) {
-    return <ErrorPage errorMessage={t("loadingError")} />;
+    return (
+      <ErrorPage>
+        <LoadingError />
+      </ErrorPage>
+    );
   }
 
   if (!article) {

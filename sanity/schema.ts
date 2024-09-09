@@ -3,6 +3,7 @@ import type { SchemaTypeDefinition } from "sanity";
 import article from "./schemas/article";
 import contactInfo from "./schemas/contactInfo";
 import fileLink from "./schemas/fileLink";
+import homePage from "./schemas/homePage";
 import {
   localeBlockContent,
   localeFile,
@@ -23,5 +24,6 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     menuCategory,
     article,
     contactInfo,
+    homePage,
   ],
 };

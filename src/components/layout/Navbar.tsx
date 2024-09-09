@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { getCategoryInfos } from "@/sanity/queries/getCategoryInfos";
 import NavigationElement from "@/src/components/layout/NavigationElement";
+import LoadingError from "@/src/components/ui/LoadingError";
 import { getRole } from "@/src/lib/roles";
 import { Role } from "@/src/lib/types";
 
@@ -25,7 +26,6 @@ export type NavigationItem = NavigationLink | NavigationCategory;
 export default async function Navbar() {
   const t = await getTranslations("Navigation");
   const locale = await getLocale();
-  const tError = await getTranslations("Error");
 
   const authObject = auth();
 
@@ -39,7 +39,7 @@ export default async function Navbar() {
   ];
 
   if (errors) {
-    return <div className="text-sm text-error">{tError("loadingError")}</div>;
+    return <LoadingError />;
   }
 
   const allNavigationItems = initialNavigationItems.concat(
