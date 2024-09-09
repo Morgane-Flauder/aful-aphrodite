@@ -8,6 +8,12 @@
     "lastArticles": "Our last articles",
     "seeAll": "See all"
   },
+  "Footer": {
+    "doneBy": "Done by",
+    "rights": "All rights reserved",
+    "general": "General",
+    "signIn": "Sign in"
+  },
   "Error": {
     "title": "Error",
     "notFound": "Page not found",

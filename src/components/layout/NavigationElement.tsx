@@ -3,7 +3,6 @@
 import React, { forwardRef } from "react";
 import { usePathname } from "next/navigation";
 
-import { NavigationItem, NavigationLink } from "@/src/components/layout/Navbar";
 import {
   Accordion,
   AccordionContent,
@@ -17,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/src/components/ui/dropdown-menu";
 import { roleColor } from "@/src/lib/constants";
-import { Role } from "@/src/lib/types";
+import { NavigationItem, NavigationLink, Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
 import { Link } from "@/src/navigation";
 
