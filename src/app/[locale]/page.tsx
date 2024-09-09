@@ -1,13 +1,13 @@
 import React from "react";
 
 import LastArticles from "@/src/components/blog/LastArticles";
-import Hero from "@/src/components/layout/Hero";
+import HomePage from "@/src/components/layout/HomePage";
 import Page from "@/src/components/ui/Page";
 
 export default function Home() {
   return (
     <Page>
-      <Hero />
+      <HomePage />
       <LastArticles />
     </Page>
   );

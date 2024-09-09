@@ -1,28 +1,28 @@
 import React from "react";
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 import Page from "@/src/components/ui/Page";
 import SubTitle from "@/src/components/ui/SubTitle";
 import { cn } from "@/src/lib/utils";
 
 type ErrorPageProps = {
-  errorMessage: string;
+  errorMessage?: string;
   children?: React.ReactNode;
 } & React.HTMLAttributes<HTMLDivElement>;
 
-export default function ErrorPage({
+export default async function ErrorPage({
   errorMessage,
   children,
   ...props
 }: ErrorPageProps) {
-  const t = useTranslations("Error");
+  const t = await getTranslations("Error");
 
   return (
     <Page
       title={t("title")}
       className={cn("max-w-xl text-error", props.className)}
     >
-      <SubTitle>{errorMessage}</SubTitle>
+      {errorMessage && <SubTitle>{errorMessage}</SubTitle>}
       {children}
     </Page>
   );

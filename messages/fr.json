@@ -1,16 +1,8 @@
 {
-  "Hero": {
-    "title": "Aphrodite Village",
-    "subtitle": "Bienvenue sur le site de l'AFUL d'Aphrodite Village !"
-  },
   "Navigation": {
-    "about": "Présentation",
-    "news": "Actualités",
-    "contact": "Contact",
-    "documents": "Documents"
+    "news": "Actualités"
   },
   "Contact": {
-    "title": "Contact",
     "phone": "Téléphone",
     "email": "Email",
     "address": "Adresse"
@@ -28,6 +20,7 @@
     "unauthorized_committee": "Réservé au comité AFUL",
     "unauthorized_admin": "Réservé aux administrateurs",
     "loadingError": "Erreur de chargement",
+    "retry": "Réessayer",
     "badPayload": "Données invalides"
   },
   "UserManagement": {

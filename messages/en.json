@@ -1,16 +1,8 @@
 {
-  "Hero": {
-    "title": "Aphrodite Village",
-    "subtitle": "Welcome!"
-  },
   "Navigation": {
-    "about": "Presentation",
-    "news": "News",
-    "contact": "Contact",
-    "documents": "Documents"
+    "news": "News"
   },
   "Contact": {
-    "title": "Contact",
     "phone": "Phone",
     "email": "Email",
     "address": "Address"
@@ -28,6 +20,7 @@
     "unauthorized_committee": "Only for AFUL committee",
     "unauthorized_admin": "Only for admins",
     "loadingError": "Loading error",
+    "retry": "Retry",
     "badPayload": "Bad payload"
   },
   "UserManagement": {

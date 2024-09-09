@@ -22,7 +22,6 @@ export default function SanityImage({
     <Image
       {...imageProps}
       alt={imageProps.src}
-      layout="responsive"
       sizes="(max-width: 800px) 100vw, 800px"
       className={cn("img-shadow rounded-md border-[1px] shadow-md", className)}
     />

@@ -1,3 +1,4 @@
+import React from "react";
 import { RedirectType } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -5,6 +6,7 @@ import { getCategoryPageInfo } from "@/sanity/queries/getCategoryPageInfo";
 import { getStaticPage } from "@/sanity/queries/getStaticPage";
 import ContactCard from "@/src/components/data-display/ContactCard";
 import ErrorPage from "@/src/components/ui/ErrorPage";
+import LoadingError from "@/src/components/ui/LoadingError";
 import CustomPortableText from "@/src/components/ui/portable-text/CustomPortableText";
 import ProtectedPage from "@/src/components/user-management/ProtectedPage";
 import { Link, redirect } from "@/src/navigation";
@@ -20,7 +22,11 @@ export default async function Page({ params: { slug } }: PageProps) {
   });
 
   if (staticPageErrors) {
-    return <ErrorPage errorMessage={t("loadingError")} />;
+    return (
+      <ErrorPage>
+        <LoadingError />
+      </ErrorPage>
+    );
   }
 
   if (staticPage) {
@@ -61,7 +67,11 @@ export default async function Page({ params: { slug } }: PageProps) {
     });
 
   if (categoryPageInfoErrors) {
-    return <ErrorPage errorMessage={t("loadingError")} />;
+    return (
+      <ErrorPage>
+        <LoadingError />
+      </ErrorPage>
+    );
   }
 
   if (!categoryPageInfo) {

@@ -1,6 +1,5 @@
 {
-  "Hero": {
-    "title": "Aphrodite Village",
-    "subtitle": "Willkommen !"
+  "Navigation": {
+    "news": "Blog"
   }
 }
