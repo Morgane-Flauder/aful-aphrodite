@@ -2,6 +2,13 @@ import { defineField, defineType } from "sanity";
 
 import { defaultLanguage } from "./localeObject";
 
+const VISIBILITY = [
+  { title: "Tous", value: "all" },
+  { title: "Copropriétaire", value: "coowner" },
+  { title: "Délégué", value: "delegate" },
+  { title: "Comité", value: "committee" },
+];
+
 export default defineType({
   name: "menuCategory",
   type: "document",
@@ -19,12 +26,7 @@ export default defineType({
       type: "string",
       initialValue: "all",
       options: {
-        list: [
-          { title: "Tous", value: "all" },
-          { title: "Copropriétaire", value: "coowner" },
-          { title: "Délégué", value: "delegate" },
-          { title: "Comité", value: "committee" },
-        ],
+        list: VISIBILITY,
         layout: "radio",
       },
       validation: (Rule) => Rule.required(),
@@ -49,6 +51,15 @@ export default defineType({
   preview: {
     select: {
       title: `title.${defaultLanguage.id}`,
+      visibility: "visibility",
+    },
+    prepare({ title, visibility }) {
+      return {
+        title: title as string,
+        subtitle: VISIBILITY.flatMap((option) =>
+          option.value === visibility ? [option.title] : [],
+        )[0],
+      };
     },
   },
 });
