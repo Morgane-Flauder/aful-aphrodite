@@ -1,3 +1,4 @@
+import { DocumentsIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 import { defaultLanguage } from "./localeObject";
@@ -6,6 +7,7 @@ export default defineType({
   name: "article",
   type: "document",
   title: "Article de blog",
+  icon: DocumentsIcon,
   fields: [
     defineField({
       name: "title",
@@ -45,6 +47,13 @@ export default defineType({
   preview: {
     select: {
       title: `title.${defaultLanguage.id}`,
+      image: "coverImage.asset",
+    },
+    prepare({ title, image }) {
+      return {
+        title: title as string,
+        media: image as string,
+      };
     },
   },
 });

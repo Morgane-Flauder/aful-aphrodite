@@ -1,3 +1,4 @@
+import { DocumentIcon } from "@sanity/icons";
 import { defineField, defineType } from "sanity";
 
 import { defaultLanguage } from "./localeObject";
@@ -6,6 +7,7 @@ export default defineType({
   name: "homePage",
   type: "document",
   title: "Page d'accueil",
+  icon: DocumentIcon,
   fields: [
     defineField({
       name: "title",
@@ -28,6 +30,7 @@ export default defineType({
       name: "blockContent",
       title: "Contenu de la page",
       type: "localeBlockContent",
+      options: { collapsible: true, collapsed: true },
     }),
   ],
   preview: {

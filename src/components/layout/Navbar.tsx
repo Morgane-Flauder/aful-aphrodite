@@ -1,8 +1,10 @@
 import React from "react";
 import { auth } from "@clerk/nextjs/server";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 
 import { getCategoryInfos } from "@/sanity/queries/getCategoryInfos";
+import { getContactPage } from "@/sanity/queries/getContactPage";
+import { getNewsPage } from "@/sanity/queries/getNewsPage";
 import NavigationElement from "@/src/components/layout/NavigationElement";
 import LoadingError from "@/src/components/ui/LoadingError";
 import { getRole } from "@/src/lib/roles";
@@ -24,23 +26,25 @@ type NavigationCategory = {
 export type NavigationItem = NavigationLink | NavigationCategory;
 
 export default async function Navbar() {
-  const t = await getTranslations("Navigation");
   const locale = await getLocale();
 
   const authObject = auth();
 
+  const { data: contactPage } = await getContactPage();
+  const { data: newsPage } = await getNewsPage();
   const { data: navigationItemsInfos, errors } = await getCategoryInfos({
     locale,
     visibility: getRole(authObject.sessionClaims?.metadata.role),
   });
 
-  const initialNavigationItems: NavigationItem[] = [
-    { title: t("news"), href: "/actualites", visibility: "all" },
-  ];
-
-  if (errors) {
+  if (errors || !contactPage || !newsPage) {
     return <LoadingError />;
   }
+
+  const initialNavigationItems: NavigationItem[] = [
+    { title: newsPage.title, href: "/actualites", visibility: "all" },
+    { title: contactPage.title, href: "/contact", visibility: "all" },
+  ];
 
   const allNavigationItems = initialNavigationItems.concat(
     navigationItemsInfos.map((navigationItemInfo) => {
