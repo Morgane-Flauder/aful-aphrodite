@@ -43,7 +43,7 @@ export default function ContactCard({
   const Icon = contactCardDisplay[type].icon;
 
   return (
-    <Card bordered className={cn("-z-10 bg-base-300", className)}>
+    <Card bordered className={cn("-z-10 bg-base-200", className)}>
       <Card.Body>
         <Icon className="icon-primary-xl" />
         <Card.Title>{contactCardDisplay[type].title}</Card.Title>

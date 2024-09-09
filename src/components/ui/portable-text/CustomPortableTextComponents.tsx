@@ -26,6 +26,9 @@ export const customPortableTextComponents: PortableTextComponents = {
       if (asset.extension === "pdf") {
         return <AllPagesPDFViewer pdfUrl={asset.url} />;
       }
+      if (asset.extension === "mp4") {
+        return <video src={asset.url} controls></video>;
+      }
     },
     fileLink: ({
       value,
