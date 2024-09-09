@@ -21,7 +21,7 @@ export default async function ArticleCard({
       key={article.slug}
       href={`/actualites/${article.slug}`}
       className={cn(
-        "img-shadow flex flex-col rounded-md bg-base-300 shadow-md",
+        "img-shadow flex flex-col rounded-md bg-base-200 shadow-md",
         className,
       )}
     >
