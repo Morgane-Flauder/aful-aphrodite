@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "react-daisyui";
 
 import BulkInvitationForm from "@/src/components/invitation/BulkInvitationForm";
 import SingleInvitationForm from "@/src/components/invitation/SingleInvitationForm";
 
 export default function InvitationForms() {
+  const t = useTranslations("UserManagement.invitation");
+
   const [formType, setFormType] = useState<"single" | "bulk">("single");
 
   return (
@@ -18,7 +21,7 @@ export default function InvitationForms() {
           variant="outline"
           onClick={() => setFormType("single")}
         >
-          Envoyer une invitation
+          {t("form.title")}
         </Button>
         <Button
           active={formType === "bulk"}
@@ -26,7 +29,7 @@ export default function InvitationForms() {
           variant="outline"
           onClick={() => setFormType("bulk")}
         >
-          Envoyer plusieurs invitations
+          {t("bulkForm.title")}
         </Button>
       </div>
       {formType === "single" ? (

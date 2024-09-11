@@ -67,9 +67,9 @@
         "invitationSentSuccessfully": "✅ Invitation sent!"
       },
       "bulkForm": {
-        "title": "Send invitations",
+        "title": "Send multiple invitations",
         "fields": {
-          "email": {
+          "emailFile": {
             "title": "Emails file",
             "description": "Text file (.txt) with a list of emails, with one email per line and/or separated by commas"
           },
