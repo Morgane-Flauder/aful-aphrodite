@@ -61,9 +61,33 @@
           "sendInvitation": "Send invitation"
         },
         "clerkApiError": {
-          "duplicate_record": "Error: invitation already sent to {email}"
+          "duplicate_record": "❌ Error: invitation already sent to {email}",
+          "form_identifier_exists": "❌ Error : account already created for email : {email}"
         },
-        "invitationSentSuccessfully": "Invitation sent! ✅"
+        "invitationSentSuccessfully": "✅ Invitation sent!"
+      },
+      "bulkForm": {
+        "title": "Send multiple invitations",
+        "fields": {
+          "emailFile": {
+            "title": "Emails file",
+            "description": "Text file (.txt) with a list of emails, with one email per line and/or separated by commas"
+          },
+          "role": {
+            "title": "Role",
+            "coowner": "Coowner",
+            "delegate": "Delegate",
+            "committee": "Committee"
+          }
+        },
+        "button": {
+          "sendInvitations": "Send invitations"
+        },
+        "clerkApiError": {
+          "duplicate_record": "❌ Error: invitation already sent to {email}",
+          "form_identifier_exists": "❌ Error : account already created for email : {email}"
+        },
+        "invitationsSentSuccessfully": "✅ Invitations sent to the following emails: "
       },
       "list": {
         "title": "All invitations",
@@ -88,6 +112,14 @@
     },
     "role": {
       "invalidType": "Invalid role"
+    },
+    "file": {
+      "required": "File required",
+      "parsingerror": "Impossible to read the file",
+      "invalidemails": "Invalid emails in file"
+    },
+    "emails": {
+      "invalid": "Error: the following emails are invalid and were ignored : {emails}"
     }
   }
 }

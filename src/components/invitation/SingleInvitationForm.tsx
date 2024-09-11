@@ -25,7 +25,7 @@ import { ActionState, inviteUserSchema } from "@/src/lib/validation";
 
 const availableRoles: Role[] = ["coowner", "delegate", "committee"];
 
-export default function InvitationForm() {
+export default function SingleInvitationForm() {
   const t = useTranslations("UserManagement.invitation.form");
   const [isPending, startTransition] = useTransition();
 

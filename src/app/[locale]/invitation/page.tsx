@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
-import InvitationForm from "@/src/components/invitation/InvitationForm";
+import ClientOnly from "@/src/components/invitation/ClientOnly";
+import InvitationForms from "@/src/components/invitation/InvitationForms";
 import InvitationList from "@/src/components/invitation/InvitationList";
 import ProtectedPage from "@/src/components/user-management/ProtectedPage";
 
@@ -9,7 +10,9 @@ export default async function InvitationPage() {
 
   return (
     <ProtectedPage title={t("title")} visibility="admin">
-      <InvitationForm />
+      <ClientOnly>
+        <InvitationForms />
+      </ClientOnly>
       <InvitationList />
     </ProtectedPage>
   );
