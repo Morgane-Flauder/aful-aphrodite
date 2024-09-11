@@ -55,17 +55,40 @@
             "title": "Rôle",
             "coowner": "Copropriétaire",
             "delegate": "Délégué",
-            "committee": "Comité",
-            "test":"test"
+            "committee": "Comité"
           }
         },
         "button": {
           "sendInvitation": "Envoyer une invitation"
         },
         "clerkApiError": {
-          "duplicate_record": "Erreur : une invitation a déjà été envoyée à {email}"
+          "duplicate_record": "❌ Erreur : une invitation a déjà été envoyée à {email}",
+          "form_identifier_exists": "❌ Erreur : l'email suivant a déjà créé un compte : {email}"
         },
-        "invitationSentSuccessfully": "Invitation envoyée ! ✅"
+        "invitationSentSuccessfully": "✅ Invitation envoyée !"
+      },
+      "bulkForm": {
+        "title": "Envoyer plusieurs invitations",
+        "fields": {
+          "emailFile": {
+            "title": "Fichier d'emails",
+            "description": "Fichier texte (.txt) listant des emails, avec un email par ligne et/ou séparés par des virgules"
+          },
+          "role": {
+            "title": "Rôle",
+            "coowner": "Copropriétaire",
+            "delegate": "Délégué",
+            "committee": "Comité"
+          }
+        },
+        "button": {
+          "sendInvitations": "Envoyer les invitations"
+        },
+        "clerkApiError": {
+          "duplicate_record": "❌ Erreur : une invitation a déjà été envoyée à {email}",
+          "form_identifier_exists": "❌ Erreur : l'email suivant a déjà créé un compte : {email}"
+        },
+        "invitationsSentSuccessfully": "✅ Invitations envoyées aux emails suivants : "
       },
       "list": {
         "title": "Toutes les invitations",
@@ -90,6 +113,14 @@
     },
     "role": {
       "invalidType": "Role invalide"
+    },
+    "file": {
+      "required": "Fichier requis",
+      "parsingerror": "Impossible de lire le ficher",
+      "invalidemails": "Emails du fichier invalides"
+    },
+    "emails": {
+      "invalid": "Erreur : les emails suivant sont invalides et ont été ignorés : {emails}"
     }
   }
 }
