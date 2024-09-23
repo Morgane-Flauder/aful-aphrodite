@@ -25,8 +25,7 @@ export default function DevContact() {
             href="https://www.linkedin.com/in/morgane-f-055b9541/"
           >
             Morgane Flauder
-          </Link>{" "}
-          · {t("rights")}
+          </Link>
         </div>
       </div>
     </div>
