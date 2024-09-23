@@ -9,9 +9,12 @@ export default async function InvitationList() {
   const t = await getTranslations("UserManagement.invitation.list");
 
   const { data: clerkInvitations } =
-    await clerkClient().invitations.getInvitationList();
+    await clerkClient().invitations.getInvitationList({ limit: 500 });
   const { data: revokedClerkInvitations } =
-    await clerkClient().invitations.getInvitationList({ status: "revoked" });
+    await clerkClient().invitations.getInvitationList({
+      status: "revoked",
+      limit: 500,
+    });
 
   const invitations = [...clerkInvitations, ...revokedClerkInvitations].map(
     (clerkInvitation) => {
