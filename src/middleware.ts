@@ -25,7 +25,7 @@ export const config = {
   // Match only internationalized pathnames
   matcher: [
     "/",
-    "/((?!_next|_vercel|admin|staging|.*\\..*).*)",
+    "/((?!_next|_vercel|admin|staging|sitemap|.*\\..*).*)",
     "/(en|fr|de)/:path*",
     "/api/(.*)",
   ],
