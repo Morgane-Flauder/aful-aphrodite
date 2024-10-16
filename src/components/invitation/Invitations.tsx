@@ -18,7 +18,7 @@ type Invitation = {
   publicMetadata: { role?: Role };
   createdAt: number;
   updatedAt: number;
-  status: "pending" | "accepted" | "revoked";
+  status: "pending" | "accepted" | "revoked" | "expired";
   revoked?: boolean | undefined;
 };
 
@@ -120,7 +120,9 @@ function Invitation({ invitation }: InvitationProps) {
           "badge col-span-2 mx-auto my-auto w-fit sm:col-span-1 sm:w-full",
           invitation.status === "accepted" && "badge-success",
           invitation.status === "pending" && "badge-warning",
-          invitation.status === "revoked" && "badge-error",
+          (invitation.status === "revoked" ||
+            invitation.status === "expired") &&
+            "badge-error",
         )}
       >
         <div
@@ -128,7 +130,9 @@ function Invitation({ invitation }: InvitationProps) {
             "flex flex-row gap-1",
             invitation.status === "accepted" && "text-success-content",
             invitation.status === "pending" && "text-warning-content",
-            invitation.status === "revoked" && "text-error-content",
+            (invitation.status === "revoked" ||
+              invitation.status === "expired") &&
+              "text-error-content",
           )}
         >
           <div className="hidden sm:flex">

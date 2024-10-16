@@ -20,7 +20,11 @@ export default async function InvitationList() {
     (clerkInvitation) => {
       return {
         ...clerkInvitation,
-        status: clerkInvitation.status as "pending" | "accepted" | "revoked",
+        status: clerkInvitation.status as
+          | "pending"
+          | "accepted"
+          | "revoked"
+          | "expired",
         publicMetadata: {
           role: clerkInvitation.publicMetadata
             ? getRole(clerkInvitation.publicMetadata["role"] as string)
