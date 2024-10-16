@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Avatar } from "react-daisyui";
 
 import { Link } from "@/src/navigation";
 
@@ -12,11 +12,12 @@ export default function DevContact() {
   return (
     <div className="flex flex-col justify-between gap-2 sm:flex-row">
       <div className="flex items-center gap-1 sm:gap-2">
-        <Avatar
+        <Image
           src="/assets/images/photo-morgane.jpg"
-          shape="circle"
-          size={22}
-          className="-z-10"
+          alt="Picture of Morgane Flauder"
+          className="rounded-full"
+          width={22}
+          height={22}
         />
         <div className="prose-sm">
           {t("doneBy")}{" "}

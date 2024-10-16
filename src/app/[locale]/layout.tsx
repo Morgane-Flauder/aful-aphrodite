@@ -16,7 +16,7 @@ import { cn } from "@/src/lib/utils";
 
 import Favicon from "/public/favicon.ico";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], adjustFontFallback: false });
 
 export const metadata: Metadata = {
   title: "Aphrodite",
@@ -32,12 +32,6 @@ export default function RootLayout({
   params: { locale: string };
 }>) {
   const messages = useMessages();
-  //const authObject = auth();
-
-  // const navigationItemsInfos = await getCategoryInfos({
-  //   locale,
-  //   visibility: getRole(authObject.sessionClaims?.metadata.role),
-  // });
 
   return (
     <ClerkProvider
