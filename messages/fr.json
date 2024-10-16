@@ -42,7 +42,8 @@
       "status": {
         "accepted": {"text": "Acceptée", "emoji": "✅"},
         "pending": {"text": "En attente", "emoji": "⏳"},
-        "revoked": {"text": "Annulée", "emoji": "❌"}
+        "revoked": {"text": "Annulée", "emoji": "❌"},
+        "expired": {"text": "Expirée", "emoji": "📆"}
       },
       "form": {
         "title": "Envoyer une invitation",
