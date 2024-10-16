@@ -28,6 +28,7 @@ export default async function ArticleCard({
       <SanityImage
         sanityImageSource={article.coverImage}
         className="aspect-[1.4] rounded-b-none border-none object-cover shadow-none"
+        alt={article.title}
       />
       <div className="flex grow flex-col justify-between gap-2 p-4 text-base-content">
         <h2 className="text-lg font-bold">{article.title}</h2>

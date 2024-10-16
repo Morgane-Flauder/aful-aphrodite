@@ -38,7 +38,10 @@ export default async function BlogArticle({
         <div className="text-sm">
           {formatArticleDate({ date: article.date, locale })}
         </div>
-        <SanityImage sanityImageSource={article.coverImage} />
+        <SanityImage
+          sanityImageSource={article.coverImage}
+          alt={article.title}
+        />
       </div>
 
       <CustomPortableText blockContent={article.blockContent} />
