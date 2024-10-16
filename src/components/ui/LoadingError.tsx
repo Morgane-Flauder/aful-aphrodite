@@ -3,9 +3,9 @@
 import React, { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Button } from "react-daisyui";
 
 import H2 from "@/src/components/ui/H2";
+import Loader from "@/src/components/ui/Loader";
 
 export default function LoadingError() {
   const t = useTranslations("Error");
@@ -19,15 +19,9 @@ export default function LoadingError() {
   return (
     <div className="flex flex-col items-center gap-3 text-error">
       <H2>{t("loadingError")}</H2>
-      <Button
-        size="sm"
-        onClick={retry}
-        loading={isPending}
-        disabled={isPending}
-        className="w-fit"
-      >
-        {t("retry")}
-      </Button>
+      <button onClick={retry} disabled={isPending} className="btn btn-sm w-fit">
+        {isPending ? <Loader /> : t("retry")}
+      </button>
     </div>
   );
 }

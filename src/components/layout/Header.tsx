@@ -11,12 +11,12 @@ import {
 import { dark } from "@clerk/themes";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { Divider, Loading } from "react-daisyui";
 import { FiMail, FiUser } from "rocketicons/fi";
 
 import BurgerMenu from "@/src/components/layout/BurgerMenu";
 import LocaleSwitcher from "@/src/components/layout/LocaleSwitcher";
 import ThemeSwitcher from "@/src/components/layout/ThemeSwitcher";
+import Loader from "@/src/components/ui/Loader";
 import { getRole } from "@/src/lib/roles";
 import { cn } from "@/src/lib/utils";
 import { Link, usePathname } from "@/src/navigation";
@@ -89,7 +89,7 @@ export default function Header({ navbar }: HeaderProps) {
           <UserManagement />
         </div>
       </div>
-      <Divider className="m-0 h-1 w-screen p-0" />
+      <div className="divider m-0 h-1 w-screen p-0" />
       {/* Mobile Menu */}
       {mobileMenuIsInDom && ( // Removing menu from DOM when closing it reset its state (close accordions)
         <div
@@ -104,7 +104,7 @@ export default function Header({ navbar }: HeaderProps) {
           )}
         >
           <div className="flex flex-col">
-            <Divider className="m-0 h-1 w-screen p-0" />
+            <div className="divider m-0 h-1 w-screen p-0" />
             {navbar}
           </div>
           <div className="flex items-center gap-2 self-start p-6 pb-32">
@@ -124,7 +124,7 @@ function UserManagement() {
   const { isLoaded, user } = useUser();
 
   if (!isLoaded) {
-    return <Loading variant="dots" />;
+    return <Loader variant="dots" />;
   }
 
   const role =

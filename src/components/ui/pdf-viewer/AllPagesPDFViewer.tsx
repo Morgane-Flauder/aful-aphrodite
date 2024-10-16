@@ -1,15 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import "./pdfViewerStyles.css";
 
-import { Loading } from "react-daisyui";
-
-import { SM_SCREEN_WIDTH } from "@/src/lib/constants";
+import Loader from "@/src/components/ui/Loader";
+import { useIsOnDesktop } from "@/src/lib/hooks";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
@@ -18,22 +17,18 @@ type AllPagesProps = {
 };
 export default function AllPagesPDFViewer({ pdfUrl }: AllPagesProps) {
   const [numPages, setNumPages] = useState<number | null>(null);
-  const [isOnDesktop, setIsOnDesktop] = useState<boolean | undefined>();
-
-  useEffect(() => {
-    setIsOnDesktop(window.innerWidth >= SM_SCREEN_WIDTH);
-  }, []);
+  const isOnDesktop = useIsOnDesktop();
 
   function onDocumentLoadSuccess({ numPages }: { numPages: number }) {
     setNumPages(numPages);
   }
 
   return isOnDesktop === undefined ? (
-    <Loading />
+    <Loader />
   ) : (
     <Document
       file={pdfUrl}
-      loading={<Loading />}
+      loading={<Loader />}
       onLoadSuccess={onDocumentLoadSuccess}
       className="mx-auto w-fit"
     >

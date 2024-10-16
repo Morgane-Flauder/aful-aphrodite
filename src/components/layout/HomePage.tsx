@@ -25,7 +25,7 @@ export default async function HomePage() {
       {homePage.subTitle && <H2>{homePage.subTitle}</H2>}
       <SanityImage
         sanityImageSource={homePage.coverImage}
-        priority={true}
+        priority
         alt={homePage.title}
       />
       {homePage.blockContent && (

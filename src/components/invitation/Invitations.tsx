@@ -2,11 +2,11 @@
 
 import React, { useEffect, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Button, Loading } from "react-daisyui";
 import { FiCheck, FiRepeat, FiX, FiXCircle } from "rocketicons/fi";
 
 import { inviteUser } from "@/src/app/[locale]/actions/inviteUser";
 import { revokeInvitation } from "@/src/app/[locale]/actions/revokeInvitation";
+import Loader from "@/src/components/ui/Loader";
 import { roleColor } from "@/src/lib/constants";
 import { Role } from "@/src/lib/types";
 import { cn } from "@/src/lib/utils";
@@ -36,7 +36,7 @@ export default function Invitations({ invitations }: InvitationsProps) {
   }, []);
 
   if (!hasMounted) {
-    return <Loading className="self-center" />;
+    return <Loader className="self-center" />;
   }
 
   const invitationsByEmail = invitations.reduce<Record<string, Invitation[]>>(
@@ -173,10 +173,7 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <Button
-        color="primary"
-        variant="outline"
-        size="xs"
+      <button
         onClick={() => {
           startTransition(async () => {
             if (!invitation.revoked) {
@@ -190,25 +187,31 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
             setActionState(newActionState);
           });
         }}
-        loading={isPending}
         disabled={isPending}
-        startIcon={
-          actionState.status === "success" ? (
-            <>
-              <FiCheck className="icon-sm icon-success flex sm:hidden" />
-              <FiRepeat className="icon-sm icon-primary hidden sm:flex" />
-            </>
-          ) : (
-            <FiRepeat className="icon-sm icon-primary" />
-          )
-        }
         className={cn(
+          "btn btn-outline btn-primary btn-xs",
           "px-1 sm:px-2",
           actionState.status === "success" && "btn-success sm:btn-primary",
         )}
       >
-        <div className="hidden sm:block">{t("list.table.actions.resend")}</div>
-      </Button>
+        <div className="hidden sm:block">
+          {isPending ? (
+            <Loader />
+          ) : (
+            <div className="flex flex-row items-center gap-1">
+              {actionState.status === "success" ? (
+                <>
+                  <FiCheck className="icon-sm icon-success flex sm:hidden" />
+                  <FiRepeat className="icon-sm icon-primary hidden sm:flex" />
+                </>
+              ) : (
+                <FiRepeat className="icon-sm icon-primary" />
+              )}
+              {t("list.table.actions.resend")}
+            </div>
+          )}
+        </div>
+      </button>
       {actionState.status === "error" && (
         <div className="text-xs text-error">{actionState.message}</div>
       )}
@@ -217,12 +220,12 @@ function ResendInvitationButton({ invitation }: ResendInvitationButtonProps) {
           <div className="text-xs text-success">
             {t("form.invitationSentSuccessfully")}
           </div>
-          <Button
-            size="xs"
-            startIcon={<FiXCircle className="icon-sm icon-success" />}
+          <button
             onClick={() => setActionState({ status: "initial", message: "" })}
-            className="btn-link"
-          />
+            className="btn btn-link btn-xs"
+          >
+            <FiXCircle className="icon-sm icon-success" />
+          </button>
         </div>
       )}
     </div>
@@ -244,10 +247,7 @@ function RevokeInvitationButton({ invitation }: RevokeInvitationButtonProps) {
 
   return (
     <div className="flex flex-col items-center gap-1">
-      <Button
-        color="error"
-        variant="outline"
-        size="xs"
+      <button
         onClick={() => {
           startTransition(async () => {
             const newActionState = await revokeInvitation({
@@ -256,13 +256,20 @@ function RevokeInvitationButton({ invitation }: RevokeInvitationButtonProps) {
             setActionState(newActionState);
           });
         }}
-        loading={isPending}
         disabled={isPending}
-        startIcon={<FiX className="icon-sm icon-error" />}
-        className="px-1 sm:px-2"
+        className="btn btn-outline btn-error btn-xs px-1 sm:px-2"
       >
-        <div className="hidden sm:block">{t("list.table.actions.cancel")}</div>
-      </Button>
+        <div className="hidden sm:block">
+          {isPending ? (
+            <Loader />
+          ) : (
+            <div>
+              <FiX className="icon-sm icon-error" />
+              {t("list.table.actions.cancel")}
+            </div>
+          )}
+        </div>
+      </button>
       {actionState.status === "error" && (
         <div className="text-error">{actionState.message}</div>
       )}

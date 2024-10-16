@@ -2,7 +2,6 @@
 
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "react-daisyui";
 import { useFormState } from "react-dom";
 import { FiXCircle } from "rocketicons/fi";
 
@@ -16,6 +15,7 @@ import {
   FormMessage,
 } from "@/src/components/ui/form";
 import { Input } from "@/src/components/ui/input";
+import Loader from "@/src/components/ui/Loader";
 import { RadioGroup, RadioGroupItem } from "@/src/components/ui/radio-group";
 import SubTitle from "@/src/components/ui/SubTitle";
 import { useZodForm } from "@/src/lib/hooks";
@@ -104,32 +104,33 @@ export default function SingleInvitationForm() {
             )}
           />
 
-          <Button
+          <button
             type="submit"
-            color="primary"
-            className={cn("disabled:bg-base-300 disabled:text-opacity-50")}
-            loading={isPending}
+            className={cn(
+              "btn btn-primary disabled:bg-base-300 disabled:text-opacity-50",
+            )}
             disabled={
               isPending ||
               (form.formState.isSubmitted && !form.formState.isValid)
             }
           >
-            {t("button.sendInvitation")}
-          </Button>
+            {isPending ? <Loader /> : t("button.sendInvitation")}
+          </button>
         </form>
       </Form>
 
       {state.status === "success" && (
         <div className="flex flex-row items-center">
           <div className="text-success">{state.message}</div>
-          <Button
-            startIcon={<FiXCircle className="icon-success" />}
+          <button
             onClick={() => {
               state.status = "initial";
               form.reset();
             }}
-            className="btn-link"
-          />
+            className="btn btn-link"
+          >
+            <FiXCircle className="icon-success" />
+          </button>
         </div>
       )}
 

@@ -25,7 +25,8 @@ export default function SanityImage({
             Math.min(options.originalImageDimensions.width, 1500),
         )
         .quality(options.quality || 75)
-        .fit("clip");
+        .fit("clip")
+        .format("webp");
     },
   });
 
