@@ -3,7 +3,6 @@
 import React from "react";
 import { PortableTextBlock } from "@portabletext/react";
 import { useTranslations } from "next-intl";
-import { Card } from "react-daisyui";
 import type { IconType } from "rocketicons";
 import { FiMail, FiMapPin, FiPhone } from "rocketicons/fi";
 
@@ -43,12 +42,12 @@ export default function ContactCard({
   const Icon = contactCardDisplay[type].icon;
 
   return (
-    <Card bordered className={cn("-z-10 bg-base-200", className)}>
-      <Card.Body>
+    <div className={cn("card card-bordered -z-10 bg-base-200", className)}>
+      <div className="card-body">
         <Icon className="icon-primary-xl" />
-        <Card.Title>{contactCardDisplay[type].title}</Card.Title>
+        <div className="card-title">{contactCardDisplay[type].title}</div>
         <CustomPortableText blockContent={description} className="not-prose" />
-      </Card.Body>
-    </Card>
+      </div>
+    </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "react-daisyui";
 import { useFormState } from "react-dom";
 import { FiXCircle } from "rocketicons/fi";
 import { z } from "zod";
@@ -18,6 +17,7 @@ import {
   FormMessage,
 } from "@/src/components/ui/form";
 import { Input } from "@/src/components/ui/input";
+import Loader from "@/src/components/ui/Loader";
 import { RadioGroup, RadioGroupItem } from "@/src/components/ui/radio-group";
 import SubTitle from "@/src/components/ui/SubTitle";
 import { roleName } from "@/src/lib/constants";
@@ -173,18 +173,18 @@ export default function BulkInvitationForm() {
             )}
           />
 
-          <Button
+          <button
             type="submit"
-            color="primary"
-            className={cn("disabled:bg-base-300 disabled:text-opacity-50")}
-            loading={isPending}
+            className={cn(
+              "btn btn-primary disabled:bg-base-300 disabled:text-opacity-50",
+            )}
             disabled={
               isPending ||
               (form.formState.isSubmitted && !form.formState.isValid)
             }
           >
-            {t("button.sendInvitations")}
-          </Button>
+            {isPending ? <Loader /> : t("button.sendInvitations")}
+          </button>
         </form>
       </Form>
 
@@ -197,14 +197,15 @@ export default function BulkInvitationForm() {
           <div className="whitespace-pre-line text-success">
             {state.message}
           </div>
-          <Button
-            startIcon={<FiXCircle className="icon-success" />}
+          <button
             onClick={() => {
               state.status = "initial";
               form.reset();
             }}
-            className="btn-link"
-          />
+            className="btn btn-link"
+          >
+            <FiXCircle className="icon-success" />
+          </button>
         </div>
       )}
 
