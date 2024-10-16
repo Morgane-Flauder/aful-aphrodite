@@ -19,6 +19,7 @@ export default function ThemeSwitcher() {
       onClick={toggleTheme}
       rotate
       className="btn btn-ghost"
+      aria-label="Toggle theme"
     />
   );
 }

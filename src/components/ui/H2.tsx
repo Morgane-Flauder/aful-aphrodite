@@ -5,9 +5,9 @@ type SubTitleProps = {
   children: React.ReactNode;
 } & React.HTMLAttributes<HTMLHeadingElement>;
 
-export default function H3({ className, children, ...props }: SubTitleProps) {
+export default function H2({ className, children, ...props }: SubTitleProps) {
   return (
-    <h3
+    <h2
       {...props}
       className={cn(
         "text-center text-2xl tracking-tighter sm:text-3xl",
@@ -15,6 +15,6 @@ export default function H3({ className, children, ...props }: SubTitleProps) {
       )}
     >
       {children}
-    </h3>
+    </h2>
   );
 }

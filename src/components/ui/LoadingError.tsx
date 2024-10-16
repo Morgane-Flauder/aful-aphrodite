@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "react-daisyui";
 
-import H3 from "@/src/components/ui/H3";
+import H2 from "@/src/components/ui/H2";
 
 export default function LoadingError() {
   const t = useTranslations("Error");
@@ -18,7 +18,7 @@ export default function LoadingError() {
 
   return (
     <div className="flex flex-col items-center gap-3 text-error">
-      <H3>{t("loadingError")}</H3>
+      <H2>{t("loadingError")}</H2>
       <Button
         size="sm"
         onClick={retry}

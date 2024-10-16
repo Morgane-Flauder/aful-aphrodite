@@ -136,13 +136,13 @@ function UserManagement() {
     <>
       <SignedOut>
         <SignInButton>
-          <button className="btn btn-ghost flex flex-col">
+          <button className="btn btn-ghost flex flex-col" aria-label="Sign in">
             <FiUser className="icon-base-content" />
           </button>
         </SignInButton>
       </SignedOut>
       <SignedIn>
-        <div className="btn btn-ghost">
+        <div className="btn btn-ghost" aria-label="User">
           <UserButton
             appearance={{
               ...(resolvedTheme === "dark" && { baseTheme: dark }),

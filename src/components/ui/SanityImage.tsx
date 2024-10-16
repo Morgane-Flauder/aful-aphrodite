@@ -20,7 +20,7 @@ export default function SanityImage({
   const sanityImageProps = useNextSanityImage(client, sanityImageSource, {
     imageBuilder: (imageUrlBuilder, options) => {
       return imageUrlBuilder
-        .width(Math.min(options.originalImageDimensions.width, 800))
+        .width(Math.min(options.originalImageDimensions.width, 1500))
         .quality(options.quality || 75)
         .fit("clip");
     },
@@ -33,6 +33,7 @@ export default function SanityImage({
       className={cn("img-shadow rounded-md border-[1px] shadow-md", className)}
       {...props}
       alt={sanityImageProps.src}
+      unoptimized
     />
   );
 }
