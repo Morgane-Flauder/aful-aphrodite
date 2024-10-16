@@ -10,7 +10,7 @@ import { cn } from "@/src/lib/utils";
 type SanityImageProps = {
   sanityImageSource: SanityImageSource;
   className?: string;
-} & Omit<Omit<ImageProps, "src">, "alt">;
+} & Omit<ImageProps, "src">;
 
 export default function SanityImage({
   sanityImageSource,
@@ -20,7 +20,10 @@ export default function SanityImage({
   const sanityImageProps = useNextSanityImage(client, sanityImageSource, {
     imageBuilder: (imageUrlBuilder, options) => {
       return imageUrlBuilder
-        .width(Math.min(options.originalImageDimensions.width, 1500))
+        .width(
+          options.width ||
+            Math.min(options.originalImageDimensions.width, 1500),
+        )
         .quality(options.quality || 75)
         .fit("clip");
     },
@@ -28,12 +31,13 @@ export default function SanityImage({
 
   return (
     <Image
-      {...sanityImageProps}
+      src={sanityImageProps.src}
+      width={sanityImageProps.width}
+      height={sanityImageProps.height}
       sizes="(max-width: 800px) 100vw, 800px"
       className={cn("img-shadow rounded-md border-[1px] shadow-md", className)}
       {...props}
-      alt={sanityImageProps.src}
-      unoptimized
+      alt={props.alt}
     />
   );
 }

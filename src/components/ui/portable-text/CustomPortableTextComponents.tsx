@@ -19,7 +19,7 @@ const AllPagesPDFViewer = dynamic(
 export const customPortableTextComponents: PortableTextComponents = {
   types: {
     image: ({ value }: { value: SanityImageSource }) => {
-      return <SanityImage sanityImageSource={value} />;
+      return <SanityImage sanityImageSource={value} alt="Image" />;
     },
     file: ({ value }: { value: SanityFileSource }) => {
       const asset = getFileAsset(value, { projectId, dataset });

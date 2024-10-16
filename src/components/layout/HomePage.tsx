@@ -23,7 +23,11 @@ export default async function HomePage() {
   return (
     <Page title={homePage.title}>
       {homePage.subTitle && <H2>{homePage.subTitle}</H2>}
-      <SanityImage sanityImageSource={homePage.coverImage} priority={true} />
+      <SanityImage
+        sanityImageSource={homePage.coverImage}
+        priority={true}
+        alt={homePage.title}
+      />
       {homePage.blockContent && (
         <CustomPortableText blockContent={homePage.blockContent} />
       )}
