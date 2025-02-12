@@ -2,14 +2,17 @@
   "Contact": {
     "phone": "Téléphone",
     "email": "Email",
-    "address": "Adresse"
+    "address": "Adresse",
+    "aful": "L'AFUL",
+    "website": "Gestion du site"
   },
   "Blog": {
     "lastArticles": "Nos derniers articles",
     "seeAll": "Tout voir"
   },
   "Footer": {
-    "doneBy": "Fait par",
+    "createdBy": "Site créé par ",
+    "developedBy": " et développé par ",
     "general": "Général",
     "signIn": "Connexion"
   },
