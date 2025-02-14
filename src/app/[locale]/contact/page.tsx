@@ -38,7 +38,7 @@ export default async function ContactPage() {
         <CustomPortableText blockContent={contactPage.blockContent} />
       )}
       <SubTitle>{t("website")}</SubTitle>
-      <WebsiteContact />
+      <WebsiteContact displayEmail />
     </Page>
   );
 }

@@ -10,11 +10,7 @@ export default async function DevContact() {
       <div className="flex items-center gap-1 sm:gap-2">
         <div className="prose-sm">
           {t("createdBy")}{" "}
-          <Link
-            className="link"
-            href="mailto:gflauder1@gmail.com"
-            target="_blank"
-          >
+          <Link className="link" href="/contact">
             Guy Flauder
           </Link>
           {t("developedBy")}{" "}
