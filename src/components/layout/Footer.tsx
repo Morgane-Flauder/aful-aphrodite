@@ -14,9 +14,11 @@ export default function Footer() {
     <div className="w-screen">
       <div className="divider m-0 h-fit p-0"></div>
       <div className="mx-auto flex max-w-screen-xl flex-col-reverse justify-center gap-10 p-6 sm:flex-row sm:gap-20 sm:p-8">
-        <div className="my-auto flex flex-col gap-4 sm:gap-6">
+        <div className="mx-auto flex w-fit flex-col gap-4 sm:gap-6">
           <H2>Contact</H2>
-          <WebsiteContact />
+          <Link href="/contact">
+            <WebsiteContact photoSize={80} />
+          </Link>
         </div>
         <FooterNavigation />
       </div>
